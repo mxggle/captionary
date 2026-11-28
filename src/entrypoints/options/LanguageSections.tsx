@@ -5,6 +5,7 @@ import type { Settings } from '@/lib/settings';
 import { HINT_SCALES, hintLevelFor, type HintScale } from '@/lib/text/hints';
 import { Note, PageHead, Segment, SettingRow, SettingsCard, Switch } from '@/ui/controls';
 import { useSettings } from '@/ui/form';
+import { JapaneseReadingRow } from './JapaneseReadingRow';
 
 type Update = (fn: (s: Settings) => void) => void;
 
@@ -79,7 +80,7 @@ function JapaneseModule({ s, set }: { s: Settings; set: Update }) {
     <>
       <SettingsCard title={t.readingCard}>
         <ReadingRow s={s} set={set} title={t.jaReading} help={t.jaReadingHelp} />
-        {/* Japanese reading script (romaji / hiragana / katakana) goes here. */}
+        <JapaneseReadingRow settings={s} set={set} />
       </SettingsCard>
       <SettingsCard title={t.hintsCard}>
         <HintLevelRow scale="jlpt" s={s} set={set} help={t.hintLevelHelp('JLPT')} />

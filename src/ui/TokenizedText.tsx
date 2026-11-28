@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { isRtl } from '@/lib/languages';
 import type { WordStatusHighlight } from '@/lib/settings';
+import { rubyPieces, type JapaneseReadingScript, type RubySpan } from '@/lib/text/furigana';
 import { frequencyClass, frequencyRank } from '@/lib/text/frequency-map';
 import type { LineHints } from '@/lib/text/hints';
 import { findPhrases, normalizeWord, tokenize } from '@/lib/text/tokenize';
@@ -43,6 +44,9 @@ interface Props {
    * hint are underlined (by rarity), and none while the line's hints are still loading.
    */
   hintsOn?: boolean;
+  /** Japanese readings over the words (furigana, or romaji), written in `rubyScript`. */
+  ruby?: RubySpan[];
+  rubyScript?: JapaneseReadingScript;
 }
 
 function unionRect(a: DOMRect, b: DOMRect): AnchorRect {
@@ -72,6 +76,8 @@ export const TokenizedText = memo(function TokenizedText({
   spaceIsPlayback,
   hints,
   hintsOn,
+  ruby,
+  rubyScript = 'hiragana',
 }: Props) {
   const { m } = useI18n();
   const tokens = useMemo(() => tokenize(text, lang), [text, lang]);
@@ -163,6 +169,23 @@ export const TokenizedText = memo(function TokenizedText({
   const lo = drag ? Math.min(drag.start, drag.end) : (selected?.[0] ?? -1);
   const hi = drag ? Math.max(drag.start, drag.end) : (selected?.[1] ?? -1);
 
+  // A word's text with its reading over it, where there is one.
+  const reading = (t: (typeof tokens)[number]): React.ReactNode => {
+    if (!ruby?.length) return t.text;
+    const pieces = rubyPieces(text, t.index, t.index + t.text.length, ruby, rubyScript);
+    if (pieces.every((p) => !p.reading)) return t.text;
+    return pieces.map((p, k) =>
+      p.reading ? (
+        <ruby key={k} className="cap-furi">
+          {p.text}
+          <rt className="cap-furi__text">{p.reading}</rt>
+        </ruby>
+      ) : (
+        p.text
+      ),
+    );
+  };
+
   const nodes = tokens.map((t, i) => {
     const inPhrase = phraseOf.get(i);
     if (!t.word) {
@@ -216,11 +239,11 @@ export const TokenizedText = memo(function TokenizedText({
       >
         {gloss ? (
           <ruby className="cap-hint">
-            {t.text}
+            {reading(t)}
             <rt className="cap-hint__text">{gloss}</rt>
           </ruby>
         ) : (
-          t.text
+          reading(t)
         )}
       </span>
     );
