@@ -4,7 +4,8 @@ import { dirname, join } from 'node:path';
 import { defineConfig } from 'wxt';
 
 // kuromoji's Japanese dictionary (IPAdic), read by the background to put readings over kanji.
-const jaDict = join(dirname(createRequire(import.meta.url).resolve('kuromoji/package.json')), 'dict');
+const kuromojiDir = dirname(createRequire(import.meta.url).resolve('kuromoji/package.json'));
+const jaDict = join(kuromojiDir, 'dict');
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
@@ -40,6 +41,9 @@ export default defineConfig({
     'build:publicAssets': (_wxt, files) => {
       for (const name of readdirSync(jaDict).filter((n) => n.endsWith('.dat.gz'))) {
         files.push({ absoluteSrc: join(jaDict, name), relativeDest: `dict/ja/${name}` });
+      }
+      for (const name of ['NOTICE.md', 'LICENSE-2.0.txt']) {
+        files.push({ absoluteSrc: join(kuromojiDir, name), relativeDest: `dict/ja/${name}` });
       }
     },
   },
