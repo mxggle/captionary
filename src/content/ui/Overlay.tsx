@@ -302,6 +302,7 @@ export function Overlay({ controller }: { controller: SessionController }) {
                 highlight={subtitles.highlight}
                 freq={subtitles.frequencyColors ? s.frequency : null}
                 hints={hintsApply(s) ? s.hints[s.activeIndex] : undefined}
+                hintsOn={hintsApply(s)}
                 ruby={subtitles.showRomanization ? s.readings[s.activeIndex] : undefined}
                 rubyScript={subtitles.japaneseReading}
                 selected={selected}
