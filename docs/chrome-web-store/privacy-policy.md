@@ -1,6 +1,6 @@
 # Captionary Privacy Policy
 
-Last updated October 25, 2026.
+Last updated December 19, 2026.
 
 Captionary helps you learn languages from video subtitles and reading material. This policy describes how the extension handles that material, your study data, and optional AI requests.
 
@@ -16,13 +16,13 @@ Captionary does not use Chrome Sync for this data. The current extension does no
 
 On supported video sites, Captionary reads subtitle tracks and playback information to display subtitles, look up words, and provide study controls. When you explicitly open a page in the reader, it reads the selected or readable page text, title, URL, and language. It does not read Chrome's browsing-history database. Source information may be retained with your saved vocabulary or imported reading material.
 
-Local video and text files are opened for the reader or local video feature. Captionary does not upload the video file as part of playback. If you use cloud AI on text or subtitles from a local file, that text can be sent to the configured AI service.
+When you save a word or line from a local video, Captionary stores the file name, size and modification time locally to match it to that video. Captionary does not upload the video file as part of playback. If you use cloud AI on text or subtitles from a local file, that text can be sent to the configured AI service.
 
 ## Requests to other services
 
 - Video platforms and their subtitle hosts receive the requests required to obtain the subtitles you study.
 - Wiktionary lookup is on by default. While it is enabled, the word or phrase you look up is sent to Wiktionary for definitions.
-- When word-frequency coloring is enabled, Captionary downloads a frequency list for the relevant language from a GitHub-hosted dataset.
+- When word-frequency coloring or definition hints are enabled, Captionary downloads a frequency list for the relevant language from a GitHub-hosted dataset.
 - External dictionary and search links open the selected service with the lookup term in the URL when you choose them.
 - Pronunciation uses the browser's speech-synthesis voices. Some voices may use an online service; processing depends on the voice and browser.
 
@@ -36,7 +36,7 @@ If you choose a fallback provider, a request the main provider cannot answer (fo
 
 Captionary asks Chrome for access to each AI service's site when you add the service, and removes that access when you remove the service, unless another configured service uses the same site.
 
-After configuration, optional automatic explanations or AI subtitle translation can make requests as you use those features. Review your settings before studying private material. Avoid sending sensitive personal information to a provider unless you intend to do so.
+Automatic explanations, AI translation and AI definition hints can send requests automatically. AI hints send batches of subtitle lines, including upcoming lines, to your selected provider. In local video mode, automatic AI requests require your permission for each file. Review your settings before studying private material. Avoid sending sensitive personal information to a provider unless you intend to do so.
 
 You can change the explanation context scope and title-sharing setting, choose another provider, disable automatic explanations, or use a local AI service instead. Supported Chrome on-device AI and translation process supported tasks on your device, although setup may require model or language-pack downloads. A localhost provider runs through the service you configure; that service's own configuration determines whether it makes further network requests.
 

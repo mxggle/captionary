@@ -108,6 +108,7 @@ export function PlayerMenu({ controller, boundsRef }: { controller: SessionContr
       theme: st.theme,
       settings: st.settings,
       site: st.site,
+      localAIAllowed: st.localAIAllowed,
       tracks: st.tracks,
       originalTrackId: st.originalTrackId,
       translationSource: st.translationSource,
@@ -127,7 +128,10 @@ export function PlayerMenu({ controller, boundsRef }: { controller: SessionContr
     if (s.menuOpen) setClearance(measureClearance(playerOf(boundsRef.current), controller.adapter.controlBars));
   }, [s.menuOpen, s.menuAnchor]);
   const ref = useRef<HTMLDivElement>(null);
-  const choices = useMemo(() => translationChoices(s), [s.tracks, s.originalTrackId, s.site, s.settings, s.aiStatus, locale]);
+  const choices = useMemo(
+    () => translationChoices(s),
+    [s.tracks, s.originalTrackId, s.site, s.localAIAllowed, s.settings, s.aiStatus, locale],
+  );
   const learning = useMemo(
     () => Object.values(s.vocab).filter((v) => v.status === 'learning' && (!s.lang || sameLang(v.lang, s.lang))).length,
     [s.vocab, s.lang],

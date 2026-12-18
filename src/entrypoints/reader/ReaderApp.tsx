@@ -23,6 +23,7 @@ import { useAIStatus, useVocabMap } from '@/ui/useVocab';
 import { useVocabIndex } from '@/ui/vocab-index';
 import { ModeSwitch, type ReaderMode } from './mode';
 import { VideoMode } from './VideoMode';
+import { readInBatches } from './readings';
 
 interface ReaderDoc {
   title: string;
@@ -125,12 +126,20 @@ function TextMode({ onMode, titleRef }: { onMode: (m: ReaderMode) => void; title
     let alive = true;
     const lines = sentences.map((s) => s.text);
     const romanize = () =>
-      bg({ type: 'text.romanize', lang: doc.lang, lines })
+      readInBatches(
+        lines,
+        (batch) => bg({ type: 'text.romanize', lang: doc.lang, lines: batch }),
+        () => alive,
+      )
         .then((out) => alive && setRomanized(out))
         .catch(() => undefined);
     // Japanese readings go over the words; without the dictionary, romanized kana on a line of its own.
     if (baseLang(doc.lang) === 'ja')
-      bg({ type: 'text.furigana', lines })
+      readInBatches(
+        lines,
+        (batch) => bg({ type: 'text.furigana', lines: batch }),
+        () => alive,
+      )
         .then((out) => alive && setReadings(out))
         .catch(romanize);
     else void romanize();

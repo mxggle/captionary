@@ -901,7 +901,7 @@
       },
       privacyPage: {
         h1: 'Captionary Privacy Policy',
-        updated: 'Last updated October 25, 2026.',
+        updated: 'Last updated December 19, 2026.',
         intro:
           'Captionary helps you learn languages from video subtitles and reading material. This policy describes how the extension handles that material, your study data, and optional AI requests.',
         storedH2: 'Data stored in your browser',
@@ -915,13 +915,13 @@
         contentP1:
           'On supported video sites, Captionary reads subtitle tracks and playback information to display subtitles, look up words, and provide study controls. When you explicitly open a page in the reader, it reads the selected or readable page text, title, URL, and language. It does not read Chrome’s browsing-history database. Source information may be retained with your saved vocabulary or imported reading material.',
         contentP2:
-          'Local video and text files are opened for the reader or local video feature. Captionary does not upload the video file as part of playback. If you use cloud AI on text or subtitles from a local file, that text can be sent to the configured AI service.',
+          'When you save a word or line from a local video, Captionary stores the file name, size and modification time locally to match it to that video. Captionary does not upload the video file as part of playback. If you use cloud AI on text or subtitles from a local file, that text can be sent to the configured AI service.',
         requestsH2: 'Requests to other services',
         requestsLi1: 'Video platforms and their subtitle hosts receive the requests required to obtain the subtitles you study.',
         requestsLi2:
           'Wiktionary lookup is on by default. While it is enabled, the word or phrase you look up is sent to Wiktionary for definitions.',
         requestsLi3:
-          'When word-frequency coloring is enabled, Captionary downloads a frequency list for the relevant language from a GitHub-hosted dataset.',
+          'When word-frequency coloring or definition hints are enabled, Captionary downloads a frequency list for the relevant language from a GitHub-hosted dataset.',
         requestsLi4: 'External dictionary and search links open the selected service with the lookup term in the URL when you choose them.',
         requestsLi5:
           'Pronunciation uses the browser’s speech-synthesis voices. Some voices may use an online service; processing depends on the voice and browser.',
@@ -931,7 +931,7 @@
         aiP1: 'No cloud AI provider is configured by default. If you add one and use an AI feature, Captionary sends the relevant word, phrase, sentence, subtitle text, prompt, or chat to that provider. Requests can also contain your selected languages and learning level. Depending on the task and your privacy settings, requests may include nearby subtitle lines, an existing translation, or the media title. Title sharing is on by default; in the reader, the title is the web page’s title. The “In the show” tab is off by default; if you turn it on and open it for a name or term in a video, that request also includes the episode’s subtitle lines that mention it (only lines up to where you are watching, unless you allow spoilers). Follow-up chat includes recent conversation turns; subtitle translation sends batches of subtitle lines.',
         aiP2: 'If you choose a fallback provider, a request the main provider cannot answer (for example during an outage, a rate limit, or a usage limit) is sent to the fallback provider instead, with the same content.',
         aiP3: 'Captionary asks Chrome for access to each AI service’s site when you add the service, and removes that access when you remove the service, unless another configured service uses the same site.',
-        aiP4: 'After configuration, optional automatic explanations or AI subtitle translation can make requests as you use those features. Review your settings before studying private material. Avoid sending sensitive personal information to a provider unless you intend to do so.',
+        aiP4: 'Automatic explanations, AI translation and AI definition hints can send requests automatically. AI hints send batches of subtitle lines, including upcoming lines, to your selected provider. In local video mode, automatic AI requests require your permission for each file. Review your settings before studying private material. Avoid sending sensitive personal information to a provider unless you intend to do so.',
         aiP5: 'You can change the explanation context scope and title-sharing setting, choose another provider, disable automatic explanations, or use a local AI service instead. Supported Chrome on-device AI and translation process supported tasks on your device, although setup may require model or language-pack downloads. A localhost provider runs through the service you configure; that service’s own configuration determines whether it makes further network requests.',
         aiP6: 'Each cloud provider controls its own retention, training, account, and billing practices. Captionary cannot delete data that a provider has already received. Consult that provider’s policy and account controls.',
         chatgptH2: 'Optional ChatGPT account sign-in',
@@ -1159,7 +1159,7 @@
       },
       privacyPage: {
         h1: 'Captionary 隐私政策',
-        updated: '最后更新于 2026 年 10 月 25 日。',
+        updated: '最后更新于 2026 年 12 月 19 日。',
         intro: 'Captionary 帮助你通过视频字幕与阅读材料学习外语。本政策说明扩展程序如何处理这些学习材料、你的学习数据以及可选的 AI 请求。',
         storedH2: '保存在<wbr>浏览器中的<wbr>数据',
         storedP1:
@@ -1172,11 +1172,11 @@
         contentP1:
           '在受支持的视频网站上，Captionary 会读取字幕轨道与播放状态，用于显示双语字幕、查询词义及提供学习播放控制。当你主动在阅读器中打开某个网页时，扩展会读取你所选定或页面可提取的正文文本、标题、网址与语言信息。扩展不会读取 Chrome 的浏览历史数据库。来源信息可能会随你收藏的生词或导入的阅读材料保存在本地。',
         contentP2:
-          '使用阅读器或本地视频播放功能时，扩展会在本地打开你选择的视频和文本文件。Captionary 在播放过程中不会上传你的本地视频文件。如果你对本地文件的文本或字幕调用了云端 AI 功能，相关文本会发送给你所配置的 AI 服务。',
+          '从本地视频保存单词或台词时，扩展会在本机记录文件名、大小和修改时间，用来匹配视频。Captionary 在播放过程中不会上传你的本地视频文件。如果你对本地文件的文本或字幕调用了云端 AI 功能，相关文本会发送给你所配置的 AI 服务。',
         requestsH2: '向其他服务<wbr>发起的请求',
         requestsLi1: '视频平台及其字幕服务器会收到获取当前学习字幕所需的正常网络请求。',
         requestsLi2: '维基词典（Wiktionary）查询默认开启。开启期间，你查询的单词或词组会发送至 Wiktionary 以获取词典释义。',
-        requestsLi3: '启用词频颜色标记时，Captionary 会从托管在 GitHub 上的数据集中下载对应语言的词频表。',
+        requestsLi3: '启用词频颜色标记或词义提示时，Captionary 会从托管在 GitHub 上的数据集中下载对应语言的词频表。',
         requestsLi4: '当你主动点击外部词典或搜索链接时，浏览器会打开对应服务并将查询词带入网址中。',
         requestsLi5:
           '发音朗读功能调用浏览器自带的语音合成（Speech Synthesis）声音；部分语音可能由浏览器通过在线服务合成，具体处理方式取决于所选语音和浏览器。',
@@ -1185,7 +1185,7 @@
         aiP1: '扩展默认不配置任何云端 AI 服务商。如果你自行添加了服务商并使用 AI 功能，Captionary 会将相关的单词、词组、句子、字幕文本、提示词或对话发送给该服务商。请求中还可能包含你设置的语言与学习水平。根据具体任务及你的隐私设置，请求可能附带相邻的几句字幕、现有译文或媒体标题。标题分享默认开启；在阅读器中，标题即网页标题。“剧中”标签默认关闭；如果你开启它，并在视频里为某个人名或专有名词打开它，这次请求还会附带本集提到它的字幕行（除非你允许剧透，否则只包含播放到当前位置之前的台词）。追问对话会包含最近的几轮对话记录；字幕翻译则会按批次发送字幕行。',
         aiP2: '如果你设置了备用服务商（Fallback），当主服务商无法响应（如服务故障、触发速率限制或配额耗尽）时，扩展会将相同内容的请求改发给备用服务商。',
         aiP3: '当你添加某项 AI 服务时，Captionary 会向 Chrome 申请访问该服务商域名的权限；移除该服务时会自动交还权限（除非你配置的另一项服务仍在使用同一域名）。',
-        aiP4: '完成配置后，可选的自动讲解或 AI 字幕翻译会在你使用相应功能时发起请求。在学习涉及个人隐私的材料前，请先检查你的设置；除非你明确知情并同意，否则请勿将敏感个人信息发送给云端服务商。',
+        aiP4: '自动讲解、AI 字幕翻译和 AI 词义提示可自动发起请求。AI 词义提示会将包含后续台词的多行字幕分批发送给你选定的服务商。播放本地视频时，只有为当前文件启用自动使用 AI 后，才会自动发起这些请求。在学习涉及个人隐私的材料前，请先检查你的设置；除非你明确知情并同意，否则请勿将敏感个人信息发送给云端服务商。',
         aiP5: '你可以随时调整讲解请求附带的上下文范围与标题分享开关、更换服务商、关闭自动讲解，或改用本地 AI 服务。受支持的 Chrome 端侧 AI 与端侧翻译会在你的设备本地完成处理（首次配置可能需要下载模型或语言包）。本地接口（localhost）服务通过你自行配置本机程序运行，其是否会进一步联网取决于该程序自身的配置。',
         aiP6: '各家云端 AI 服务商自行决定其数据保留、模型训练、账号管理与计费规则。Captionary 无法撤回或删除服务商已经收到的数据，请查阅对应服务商的隐私政策与账号设置。',
         chatgptH2: '可选的 ChatGPT 账号登录',
@@ -1411,7 +1411,7 @@
       },
       privacyPage: {
         h1: 'Captionary 隱私權<wbr>政策',
-        updated: '最後更新日期：2026 年 10 月 25 日。',
+        updated: '最後更新日期：2026 年 12 月 19 日。',
         intro: 'Captionary 協助你透過影片字幕與閱讀材料學習外語。本政策說明擴充功能如何處理這些材料、你的學習資料以及選用的 AI 請求。',
         storedH2: '儲存在<wbr>瀏覽器中的<wbr>資料',
         storedP1:
@@ -1424,11 +1424,11 @@
         contentP1:
           '在支援的影音網站上，Captionary 會讀取字幕軌道與播放資訊，以顯示字幕、查詢字詞並提供學習控制功能。當你主動在閱讀器中開啟某個網頁時，它會讀取所選取或可擷取的頁面文字、標題、網址與語言。它不會讀取 Chrome 的瀏覽紀錄資料庫。來源資訊可能會隨你儲存的單字或匯入的閱讀材料一併保留。',
         contentP2:
-          '本機影片與文字檔會在閱讀器或本機影片功能中開啟。Captionary 在播放過程中不會上傳你的影片檔案。若你針對本機檔案中的文字或字幕使用雲端 AI 功能，該段文字會傳送至你所設定的 AI 服務。',
+          '從本機影片儲存單字或台詞時，擴充功能會在本機記錄檔名、大小及修改時間，以便比對影片。Captionary 在播放過程中不會上傳你的影片檔案。若你針對本機檔案中的文字或字幕使用雲端 AI 功能，該段文字會傳送至你所設定的 AI 服務。',
         requestsH2: '對其他服務<wbr>發出的請求',
         requestsLi1: '影音平台及其字幕主機會收到取得你所學習之字幕所需的連線請求。',
         requestsLi2: '維基詞典（Wiktionary）查詢預設為開啟。開啟期間，你查詢的單字或片語會傳送至 Wiktionary 以取得定義。',
-        requestsLi3: '啟用詞頻顏色標示時，Captionary 會從託管於 GitHub 的資料集下載對應語言的詞頻清單。',
+        requestsLi3: '啟用詞頻顏色標示或詞義提示時，Captionary 會從託管於 GitHub 的資料集下載對應語言的詞頻清單。',
         requestsLi4: '當你點選外部字典或搜尋連結時，瀏覽器會開啟所選服務並將查詢字詞帶入網址中。',
         requestsLi5: '發音功能使用瀏覽器的語音合成（speech-synthesis）語音。部分語音可能會透過線上服務處理，具體取決於所選語音與瀏覽器。',
         requestsP: '這些外部服務可能會收到一般網路資訊（例如你的 IP 位址），並適用各自的隱私權政策。',
@@ -1436,7 +1436,7 @@
         aiP1: '預設不會設定任何雲端 AI 服務商。若你自行新增服務商並使用 AI 功能，Captionary 會將相關的單字、片語、句子、字幕文字、提示詞或對話傳送給該服務商。請求中也可能包含你選擇的語言與學習程度。視任務類型與你的隱私設定而定，請求可能包含鄰近的字幕行、現有翻譯或媒體標題。標題分享預設為開啟；在閱讀器中，標題即為網頁標題。「劇中」分頁預設為關閉；若你開啟它，並在影片中為某個人名或專有名詞打開它，該次請求還會附上本集提到它的字幕行（除非你選擇不防雷，否則只包含播放到目前位置之前的台詞）。延伸提問對話會包含近期對話紀錄；字幕翻譯則會分批傳送字幕行。',
         aiP2: '若你選擇了備援服務商（fallback provider），當主服務商無法回答請求時（例如服務中斷、達到速率限制或用量上限），該請求會以相同內容改送往備援服務商。',
         aiP3: '當你新增 AI 服務時，Captionary 會向 Chrome 請求存取該服務商網站的權限，並在你移除該服務時歸還權限（除非已設定的另一個服務也使用同一個網站）。',
-        aiP4: '完成設定後，選用的自動解說或 AI 字幕翻譯會在你使用這些功能時發出請求。在學習私人材料前請先檢視你的設定；除非你有意為之，否則請避免將敏感個人資訊傳送給服務商。',
+        aiP4: '自動解說、AI 字幕翻譯及 AI 詞義提示可以自動發出請求。AI 詞義提示會將含後續台詞的多行字幕分批傳送給你選擇的服務商。播放本機影片時，須逐檔允許自動使用 AI 才會自動發出這些請求。在學習私人材料前請先檢視你的設定；除非你有意為之，否則請避免將敏感個人資訊傳送給服務商。',
         aiP5: '你可以更改解說的前後文範圍與標題分享設定、改選其他服務商、停用自動解說，或改用本機 AI 服務。受支援的 Chrome 裝置端 AI 與翻譯會在你的裝置上處理支援的任務（但初次設定可能需要下載模型或語言包）。localhost 服務商會透過你設定的本機服務執行；該服務是否會發出進一步的網路請求，取決於其自身的設定。',
         aiP6: '各雲端服務商自行控制其資料保留、模型訓練、帳號與計費方式。Captionary 無法刪除服務商已經收到的資料。請參閱該服務商的政策與帳號控制項。',
         chatgptH2: '選用的 ChatGPT 帳號登入',
@@ -1673,7 +1673,7 @@
       },
       privacyPage: {
         h1: 'Captionary プライバシー<wbr>ポリシー',
-        updated: '最終更新日：2026年10月25日',
+        updated: '最終更新日：2026年12月19日',
         intro:
           'Captionary は、動画の字幕や読み物から言語を学ぶための拡張機能です。本ポリシーでは、当拡張機能がそれらの教材、学習データ、および任意の AI リクエストをどのように取り扱うかを説明します。',
         storedH2: 'ブラウザ内に<wbr>保存される<wbr>データ',
@@ -1687,13 +1687,13 @@
         contentP1:
           '対応する動画サイトにおいて、Captionary は字幕トラックと再生情報を読み取り、字幕の表示、単語の検索、学習用コントロールの提供を行います。リーダーで明示的にページを開いた場合は、選択されたテキストまたは読み取り可能な本文、タイトル、URL、言語を読み取ります。Chrome の閲覧履歴データベースを読み取ることはありません。出典情報は、保存した語彙やインポートした読み物とともに保持される場合があります。',
         contentP2:
-          'ローカルの動画ファイルおよびテキストファイルは、リーダー機能またはローカル動画再生機能のために開かれます。再生に伴って Captionary が動画ファイルを外部へアップロードすることはありません。ローカルファイルのテキストや字幕に対してクラウド AI を使用した場合、そのテキストは設定した AI サービスへ送信されます。',
+          'ローカル動画の単語や字幕を保存すると、動画を識別するためにファイル名、サイズ、更新日時が端末に保存されます。再生に伴って Captionary が動画ファイルを外部へアップロードすることはありません。ローカルファイルのテキストや字幕に対してクラウド AI を使用した場合、そのテキストは設定した AI サービスへ送信されます。',
         requestsH2: '外部サービスへの<wbr>リクエスト',
         requestsLi1: '動画プラットフォームおよびその字幕配信サーバーには、学習する字幕を取得するために必要な通信リクエストが送信されます。',
         requestsLi2:
           'Wiktionary（ウィクショナリー）検索は初期設定でオンになっています。有効な間、調べた単語やフレーズは定義を取得するため Wiktionary に送信されます。',
         requestsLi3:
-          '単語の頻度による色分けを有効にすると、Captionary は GitHub 上でホストされているデータセットから該当言語の頻度リストをダウンロードします。',
+          '単語の頻度による色分けや語義のヒントを有効にすると、Captionary は GitHub 上でホストされているデータセットから該当言語の頻度リストをダウンロードします。',
         requestsLi4: '外部の辞書や検索リンクを選択した場合、検索語句を URL に含めて該当サービスを開きます。',
         requestsLi5:
           '発音の読み上げにはブラウザの音声合成（speech-synthesis）機能を使用します。一部の音声はオンラインサービスを利用する場合があり、処理方法は選択した音声とブラウザに依存します。',
@@ -1703,7 +1703,7 @@
         aiP1: '初期設定ではクラウド AI プロバイダーは設定されていません。プロバイダーを追加して AI 機能を使用すると、Captionary は該当する単語、フレーズ、文、字幕テキスト、プロンプト、またはチャット内容をそのプロバイダーに送信します。リクエストには選択した言語や学習レベルも含まれる場合があります。タスクの種類やプライバシー設定に応じて、前後の字幕行、既存の翻訳、メディアのタイトルが含まれることがあります。タイトルの共有は初期設定でオンになっています（リーダーではウェブページのタイトルが該当します）。「作中」タブは初期設定でオフです。オンにして動画内の人名や用語でタブを開くと、そのリクエストにはこのエピソードでその語が出てくる字幕行も含まれます（ネタバレを許可しない限り、再生位置までのセリフのみ）。追加質問チャットには直近のやり取りが含まれ、字幕翻訳では字幕行がまとめて送信されます。',
         aiP2: '予備のプロバイダー（フォールバック）を設定している場合、メインのプロバイダーが応答できないリクエスト（障害、レート制限、利用上限など）は、同じ内容のまま予備のプロバイダーへ送信されます。',
         aiP3: 'Captionary は AI サービスを追加する際にそのサイトへのアクセス許可を Chrome に求め、サービスを削除すると（別の設定済みサービスが同じサイトを使用していない限り）そのアクセス権を返上します。',
-        aiP4: '設定後、任意の自動解説や AI 字幕翻訳を有効にしていると、機能の利用に伴ってリクエストが発生します。プライベートな教材で学習する前に設定をご確認ください。意図しない限り、機密性の高い個人情報をプロバイダーへ送信しないようご注意ください。',
+        aiP4: '自動解説、AI 字幕翻訳、AI による語義のヒントでは自動的にリクエストが発生します。AI による語義のヒントは、これから再生される部分を含む複数行の字幕をまとめて選択したサービスに送信します。ローカル動画の場合、ファイルごとに AI の自動利用を許可する必要があります。プライベートな教材で学習する前に設定をご確認ください。意図しない限り、機密性の高い個人情報をプロバイダーへ送信しないようご注意ください。',
         aiP5: '解説に含める文脈の範囲やタイトル共有の設定の変更、別のプロバイダーへの切り替え、自動解説の無効化、またはローカル AI サービスの利用が可能です。対応する Chrome のオンデバイス AI および翻訳機能は端末上でタスクを処理します（初回セットアップ時にモデルや言語パックのダウンロードが必要な場合があります）。localhost プロバイダーはご自身が設定したローカルサービス経由で動作し、さらに外部へ通信するかどうかはそのサービス側の設定に依存します。',
         aiP6: 'データの保持、モデル学習への利用、アカウント管理、課金に関する運用は各クラウドプロバイダーが管理しています。プロバイダーがすでに受け取ったデータを Captionary から削除することはできません。各プロバイダーのポリシーとアカウント設定をご確認ください。',
         chatgptH2: '任意の ChatGPT&nbsp;アカウント<wbr>サインイン',

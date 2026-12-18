@@ -121,6 +121,7 @@ export class SessionController {
   private armed = -1;
   private pausedByHover = false;
   private generation = 0;
+  private translationRevision = 0;
   private translationAbort: AbortController | null = null;
   private cleanups: (() => void)[] = [];
   /** The learner's last input was a key, not the pointer: what it opens takes focus. */
@@ -135,7 +136,7 @@ export class SessionController {
   async init(): Promise<void> {
     const settings = await getSettings();
     syncUILocaleFromSettings(settings);
-    setSession({ settings, site: this.adapter.site });
+    setSession({ settings, site: this.adapter.site, localAIAllowed: false });
     this.applyNativeHidden();
     // The host's captions follow everything that decides whether Captionary draws its own.
     this.cleanups.push(
@@ -152,6 +153,7 @@ export class SessionController {
         }
         if (
           next.settings !== prev.settings ||
+          next.localAIAllowed !== prev.localAIAllowed ||
           next.cues !== prev.cues ||
           next.lang !== prev.lang ||
           next.activeIndex !== prev.activeIndex ||
@@ -170,8 +172,13 @@ export class SessionController {
         const prev = getSession().settings;
         syncUILocaleFromSettings(next);
         setSession({ settings: next });
+        if (!this.siteEnabled(next)) {
+          this.suspendTasks();
+          return;
+        }
         const engine = next.subtitles.translationEngine;
         if (
+          !this.siteEnabled(prev) ||
           prev.nativeLanguage !== next.nativeLanguage ||
           prev.targetLanguage !== next.targetLanguage ||
           // A new engine picked in the player menu is already showing.
@@ -218,7 +225,10 @@ export class SessionController {
     this.detachVideo();
     this.cleanups.forEach((c) => c());
     this.cleanups = [];
+    this.generation++;
+    this.translationRevision++;
     this.translationAbort?.abort();
+    this.hints.cancel();
     clearTimeout(this.hoverTimer);
     // Without Captionary the host's own captions come back.
     this.adapter.setNativeSubtitlesHidden(false);
@@ -428,9 +438,33 @@ export class SessionController {
   setOff(off: boolean) {
     const { drawerOpen, originalTrackId, status } = getSession();
     setSession({ off, popup: null, drawerOpen: off ? false : drawerOpen });
-    if (off) return;
+    if (off) {
+      this.suspendTasks();
+      return;
+    }
     if (this.adapter.hostCaptionsOn?.() === false) this.adapter.showHostCaptions?.();
     if (originalTrackId && (status === 'idle' || status === 'error')) void this.selectOriginalTrack(originalTrackId);
+    else if (status === 'ready' && getSession().translationStatus === 'idle' && getSession().translationSource.type !== 'none') {
+      void this.selectTranslation(getSession().translationSource);
+    }
+  }
+
+  private suspendTasks() {
+    this.translationAbort?.abort();
+    this.hints.cancel();
+    if (getSession().translationStatus === 'loading') setSession({ translationStatus: 'idle' });
+  }
+
+  /** Never persist permission to automatically send a local file's text to a tutor. */
+  setLocalAIAllowed(allowed: boolean) {
+    if (this.adapter.site !== 'local' || getSession().localAIAllowed === allowed) return;
+    if (!allowed && getSession().translationSource.type === 'ai') this.translationAbort?.abort();
+    setSession({ localAIAllowed: allowed });
+    if (getSession().status === 'ready') void this.selectDefaultTranslation();
+  }
+
+  private canUseAI() {
+    return this.adapter.site !== 'local' || getSession().localAIAllowed;
   }
 
   /**
@@ -573,6 +607,7 @@ export class SessionController {
       translation: translations[i],
       title: media?.title,
       url: media?.url ?? location.href,
+      ...(site === 'local' && media ? { mediaId: media.id } : {}),
       time: cues[i]?.start,
       site,
     };
@@ -744,7 +779,7 @@ export class SessionController {
       this.sync();
       void this.loadRomanizations(gen);
       void this.loadFrequency();
-      await this.selectTranslation(await this.defaultTranslationSource(), gen);
+      await this.selectDefaultTranslation();
     } catch (err) {
       if (gen !== this.generation) return;
       const raw = (err as Error)?.message;
@@ -821,13 +856,13 @@ export class SessionController {
     // A human subtitle track in the learner's language always comes first.
     const human = tracks.find((t) => !t.forced && !t.auto && t.id !== originalTrackId && sameLang(t.lang, native));
     if (human) return { type: 'track', trackId: human.id };
-    if (engine === 'ai') return { type: 'ai', lang: native };
+    if (engine === 'ai') return this.canUseAI() ? { type: 'ai', lang: native } : { type: 'none' };
     if (engine === 'chrome') return { type: 'chrome', lang: native };
     // 'platform': platform MT → on-device → AI
     if (this.adapter.loadPlatformTranslation) return { type: 'platform-mt', lang: native };
     // Only when the language pack is already on the device: downloading one needs a click.
     if ((await chromeTranslatorState(lang, native)) === 'available') return { type: 'chrome', lang: native };
-    if (aiStatus?.configured) return { type: 'ai', lang: native };
+    if (aiStatus?.configured && this.canUseAI()) return { type: 'ai', lang: native };
     return { type: 'none' };
   }
 
@@ -853,6 +888,7 @@ export class SessionController {
    * in the learner's language still comes first elsewhere.
    */
   async chooseTranslation(source: TranslationSource) {
+    if (source.type === 'ai' && !this.canUseAI()) return;
     const { settings } = getSession();
     const current = settings.subtitles.translationEngine;
     // A subtitle track has no engine of its own: after "off" it brings back the engine last used.
@@ -872,19 +908,29 @@ export class SessionController {
     await this.selectTranslation(source);
   }
 
+  private async selectDefaultTranslation() {
+    const gen = this.generation;
+    const revision = ++this.translationRevision;
+    const source = await this.defaultTranslationSource();
+    if (revision === this.translationRevision && gen === this.generation) await this.selectTranslation(source, gen);
+  }
+
   async selectTranslation(source: TranslationSource, gen = this.generation) {
+    if (gen !== this.generation || (source.type === 'ai' && !this.canUseAI())) return;
+    this.translationRevision++;
     this.translationAbort?.abort();
     const abort = new AbortController();
     this.translationAbort = abort;
     const { cues, lang, originalTrackId, settings } = getSession();
     const m = getMessages(resolveUILocale(settings));
+    const paused = getSession().off || !this.siteEnabled(settings);
     setSession({
       translationSource: source,
       translations: new Array(cues.length).fill(undefined),
-      translationStatus: source.type === 'none' ? 'idle' : 'loading',
+      translationStatus: paused || source.type === 'none' ? 'idle' : 'loading',
       translationMessage: undefined,
     });
-    if (source.type === 'none' || !cues.length) return;
+    if (paused || source.type === 'none' || !cues.length) return;
     const stale = () => abort.signal.aborted || gen !== this.generation;
     try {
       if (source.type === 'track') {
@@ -930,7 +976,7 @@ export class SessionController {
       const track = this.pickOriginalTrack(tracks, getSession().originalTrackId, settings);
       if (track && track.id !== getSession().originalTrackId) return this.selectOriginalTrack(track.id);
     }
-    await this.selectTranslation(await this.defaultTranslationSource());
+    await this.selectDefaultTranslation();
   }
 
   // ---------- vocabulary ----------

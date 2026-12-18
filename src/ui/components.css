@@ -1805,6 +1805,14 @@ textarea.cap-input {
   color: var(--caption-roman);
   opacity: 1;
 }
+/* Keep adjacent Latin readings distinguishable even in a narrow subtitle list. */
+.cap-furi[data-script='romaji'] {
+  ruby-overhang: none;
+}
+.cap-furi[data-script='romaji'] > .cap-furi__text {
+  padding-inline: 0.16em;
+  font-size: max(12px, 0.5em);
+}
 /* Definition hints: a short gloss under a difficult word, set as ruby under the word. */
 .cap-hint {
   ruby-position: under;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { sameLang } from '@/lib/languages';
 import { bg } from '@/lib/messaging';
@@ -17,7 +17,7 @@ import {
   IconSearch,
   IconSpark,
 } from '@/ui/icons';
-import { TokenizedText } from '@/ui/TokenizedText';
+import { Highlighted, TokenizedText } from '@/ui/TokenizedText';
 import { useVocabIndex } from '@/ui/vocab-index';
 import { keyName, toast, type SessionController } from '../controller';
 import { useMenuKeys } from './focus';
@@ -35,24 +35,6 @@ import {
   useFollowPlayback,
   useSubtitleData,
 } from './subtitles';
-
-function Highlighted({ text, query }: { text: string; query: string }) {
-  const q = query.toLowerCase();
-  const parts: ReactNode[] = [];
-  let at = 0;
-  const lower = text.toLowerCase();
-  for (let i = lower.indexOf(q); q && i >= 0; i = lower.indexOf(q, i + q.length)) {
-    parts.push(
-      text.slice(at, i),
-      <strong key={i} className="cap-cue__match">
-        {text.slice(i, i + q.length)}
-      </strong>,
-    );
-    at = i + q.length;
-  }
-  parts.push(text.slice(at));
-  return <>{parts}</>;
-}
 
 export function FrequencyLegend({ className = '' }: { className?: string }) {
   const { m } = useI18n();
@@ -126,13 +108,23 @@ export function SubtitlePanel({
     return all.filter((i) => s.cues[i].text.toLowerCase().includes(q) || s.translations[i]?.toLowerCase().includes(q));
   }, [query, s.cues, s.translations]);
 
-  const choices = useMemo(() => translationChoices(s), [s.tracks, s.originalTrackId, s.site, s.settings, s.aiStatus, locale]);
+  const choices = useMemo(
+    () => translationChoices(s),
+    [s.tracks, s.originalTrackId, s.site, s.settings, s.aiStatus, s.localAIAllowed, locale],
+  );
   const savedHere = useMemo(() => {
-    const id = s.media?.id;
+    const media = s.media;
+    if (!media) return [];
     return Object.values(s.vocab)
-      .filter((v) => sameLang(v.lang, s.lang) && (!id || v.context?.url?.includes(id)))
+      .filter(({ lang, context }) => {
+        if (!sameLang(lang, s.lang) || !context) return false;
+        if (s.site !== 'local') return context.url?.includes(media.id);
+        if (context.site !== 'local') return false;
+        // Older local saves have an empty URL and only the displayed file title.
+        return context.mediaId ? context.mediaId === media.id : !!media.title && context.title === media.title;
+      })
       .sort((a, b) => (a.context?.time ?? 0) - (b.context?.time ?? 0));
-  }, [s.vocab, s.lang, s.media]);
+  }, [s.vocab, s.lang, s.media, s.site]);
 
   const page = variant === 'page';
   const chip = page ? 'cap-chip cap-chip--sm' : 'cap-nchip';
@@ -316,30 +308,27 @@ export function SubtitlePanel({
                 </button>
                 <div className="cap-cue__body">
                   <div className="cap-cue__text" lang={s.lang}>
-                    {query.trim() ? (
-                      <Highlighted text={cue.text} query={query.trim()} />
-                    ) : (
-                      <TokenizedText
-                        text={cue.text}
-                        lang={s.lang}
-                        index={index}
-                        highlight={settings.subtitles.highlight}
-                        freq={settings.subtitles.frequencyColors ? s.frequency : null}
-                        ruby={settings.subtitles.showRomanization ? s.readings[i] : undefined}
-                        rubyScript={settings.subtitles.japaneseReading}
-                        selected={selected}
-                        onSelect={(sel) =>
-                          controller.openPopup({
-                            kind: 'word',
-                            text: sel.text,
-                            cueIndex: i,
-                            rect: sel.rect,
-                            surface: 'sidebar',
-                            tokenRange: sel.range,
-                          })
-                        }
-                      />
-                    )}
+                    <TokenizedText
+                      text={cue.text}
+                      searchQuery={query.trim()}
+                      lang={s.lang}
+                      index={index}
+                      highlight={settings.subtitles.highlight}
+                      freq={settings.subtitles.frequencyColors ? s.frequency : null}
+                      ruby={settings.subtitles.showRomanization ? s.readings[i] : undefined}
+                      rubyScript={settings.subtitles.japaneseReading}
+                      selected={selected}
+                      onSelect={(sel) =>
+                        controller.openPopup({
+                          kind: 'word',
+                          text: sel.text,
+                          cueIndex: i,
+                          rect: sel.rect,
+                          surface: 'sidebar',
+                          tokenRange: sel.range,
+                        })
+                      }
+                    />
                   </div>
                   {roman && <div className="cap-cue__roman">{roman}</div>}
                   {showTr &&

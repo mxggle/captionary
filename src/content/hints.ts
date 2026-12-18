@@ -30,7 +30,8 @@ function overlaps(a: { start: number; end: number }, list: { start: number; end:
 /** Whether definition hints apply to this video: on, and the video is in the language being learned. */
 export function hintsApply(s: Pick<SessionState, 'settings' | 'lang'>): boolean {
   const { settings, lang } = s;
-  if (!settings.subtitles.definitionHints || !lang || sameLang(lang, settings.nativeLanguage)) return false;
+  if (!settings.subtitles.showOriginal || !settings.subtitles.definitionHints || !lang || sameLang(lang, settings.nativeLanguage))
+    return false;
   return settings.targetLanguage === 'auto' || sameLang(lang, settings.targetLanguage);
 }
 
@@ -82,8 +83,17 @@ export class HintLoader {
   /** Problems already told to the learner, so a toast shows once per setting. */
   private told = new Set<string>();
   private busy = false;
+  private abort?: AbortController;
 
   constructor(private toast: (text: string) => void) {}
+
+  cancel() {
+    this.generation++;
+    this.abort?.abort();
+    this.abort = undefined;
+    this.pending.clear();
+    this.busy = false;
+  }
 
   /** Called on every session change; cheap when nothing new is needed. */
   update() {
@@ -94,16 +104,20 @@ export class HintLoader {
       this.key = key;
       this.cues = s.cues;
       this.frequency = s.frequency;
-      this.generation++;
-      this.pending.clear();
-      this.busy = false;
+      this.cancel();
       if (Object.keys(s.hints).length) {
         setSession({ hints: {} });
         s = getSession();
       }
     }
-    if (!hintsApply(s) || s.status !== 'ready' || s.off || !s.frequency || !s.cues.length || this.busy) return;
     const source = s.settings.subtitles.hintSource;
+    const enabled = s.settings.enabled && (s.site === 'local' || s.site === 'reader' || s.settings.sites[s.site]);
+    const blocked = s.site === 'local' && source === 'ai' && !s.localAIAllowed;
+    if (!enabled || blocked || !hintsApply(s) || s.status !== 'ready' || s.off || !s.frequency || !s.cues.length) {
+      if (this.busy) this.cancel();
+      return;
+    }
+    if (this.busy) return;
     const from = Math.max(0, s.activeIndex >= 0 ? s.activeIndex : s.lastIndex);
     const ahead = AHEAD[source];
     // The tutor is asked in batches: once fewer than half the lines ahead are ready, for up to twice
@@ -187,6 +201,7 @@ export class HintLoader {
     try {
       if (source === 'chrome') {
         const state = await chromeTranslatorState(lang, native);
+        if (gen !== this.generation) return;
         if (state === 'unsupported' || state === 'unavailable') {
           this.tell(`chrome:${lang}`, m.content.playerMenu.hintsUnavailable(`${languageName(lang)} → ${languageName(native)}`));
           for (const l of work) out.set(l.i, fallback(l));
@@ -217,12 +232,17 @@ export class HintLoader {
           out.set(l.i, { words, phrases });
         }
       } else {
-        const result = await runJob({
-          task: 'hint',
-          items: work.map((l) => ({ line: l.line, words: l.words })),
-          targetLang: lang,
-          level: hintLevelLabel(settings, lang),
-        });
+        this.abort = new AbortController();
+        const result = await runJob(
+          {
+            task: 'hint',
+            items: work.map((l) => ({ line: l.line, words: l.words })),
+            targetLang: lang,
+            level: hintLevelLabel(settings, lang),
+          },
+          undefined,
+          this.abort.signal,
+        );
         if (gen !== this.generation) return;
         const parsed = parseGlosses(
           result.text,
@@ -247,6 +267,7 @@ export class HintLoader {
         });
       }
     } catch (err) {
+      if (gen !== this.generation) return;
       const code = (err as { code?: string }).code;
       if (source === 'ai' && (code === 'not_configured' || code === 'disabled')) this.tell('ai', m.content.playerMenu.hintsNeedAi);
       else if (source === 'chrome') {
@@ -256,6 +277,7 @@ export class HintLoader {
       for (const l of work) if (!out.has(l.i)) out.set(l.i, fallback(l));
     } finally {
       if (gen === this.generation) {
+        this.abort = undefined;
         this.busy = false;
         done(out);
         // More lines may have come into range while this batch ran.

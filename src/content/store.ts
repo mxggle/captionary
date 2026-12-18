@@ -56,6 +56,8 @@ export interface SessionState {
   site: 'youtube' | 'netflix' | 'appletv' | 'local' | 'reader';
   settings: Settings;
   aiStatus: AIStatus | null;
+  /** Automatic AI processing is opt-in for each local video and original subtitle file. */
+  localAIAllowed: boolean;
   media: MediaInfo | null;
   tracks: TrackInfo[];
   originalTrackId: string | null;
@@ -110,6 +112,7 @@ export const sessionStore = createStore<SessionState>(() => ({
   site: 'youtube',
   settings: DEFAULT_SETTINGS,
   aiStatus: null,
+  localAIAllowed: false,
   media: null,
   tracks: [],
   originalTrackId: null,

@@ -131,6 +131,7 @@ async function streamOnce(
   let text = '';
   let usage: AIUsage | undefined;
   const run = async (ctx: ProviderContext) => {
+    req.signal.throwIfAborted();
     for await (const chunk of adapter.stream(ctx, req)) {
       if (chunk.type === 'text') {
         text += chunk.text;
@@ -226,6 +227,7 @@ export async function runJob(job: AIJob, opts: RunOptions = {}): Promise<AIResul
         return hit;
       }
     }
+    signal.throwIfAborted();
     await assertWithinLimit(ai.dailyRequestLimit);
     const { text, usage } = await streamWithParamFallback(conn, req, opts.onDelta);
     void recordRequest(model, usage, false);

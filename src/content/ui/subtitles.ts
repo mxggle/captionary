@@ -14,6 +14,7 @@ export function useSubtitleData() {
     useShallow((st) => ({
       settings: st.settings,
       site: st.site,
+      localAIAllowed: st.localAIAllowed,
       cues: st.cues,
       translations: st.translations,
       romanizations: st.romanizations,
@@ -82,7 +83,7 @@ export function pickTranslation(controller: SessionController, choice: Translati
 
 /** Translation sources for this video, the learner's language first. */
 export function translationChoices(
-  s: Pick<SessionState, 'tracks' | 'originalTrackId' | 'site' | 'settings' | 'aiStatus'>,
+  s: Pick<SessionState, 'tracks' | 'originalTrackId' | 'site' | 'settings' | 'aiStatus'> & { localAIAllowed?: boolean },
 ): TranslationChoice[] {
   const locale = resolveUILocale(s.settings);
   const m = getMessages(locale);
@@ -110,14 +111,15 @@ export function translationChoices(
   }
   out.push({ key: 'chrome', label: m.content.subtitles.choiceOnDevice, source: { type: 'chrome', lang: native }, primary: true });
   const setup = aiNeedsSetup(s.aiStatus);
-  out.push({
-    key: 'ai',
-    label: m.content.subtitles.choiceAi,
-    meta: setup ? m.content.subtitles.metaAiNeedsSetup : undefined,
-    source: { type: 'ai', lang: native },
-    primary: true,
-    setup,
-  });
+  if (s.site !== 'local' || s.localAIAllowed || setup)
+    out.push({
+      key: 'ai',
+      label: m.content.subtitles.choiceAi,
+      meta: setup ? m.content.subtitles.metaAiNeedsSetup : undefined,
+      source: { type: 'ai', lang: native },
+      primary: true,
+      setup,
+    });
   for (const t of tracks.filter((t) => !sameLang(t.lang, native))) {
     out.push({ key: `track:${t.id}`, label: trackLabel(t), source: { type: 'track', trackId: t.id }, primary: false });
   }

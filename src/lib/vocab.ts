@@ -9,6 +9,8 @@ export interface VocabContext {
   translation?: string;
   title?: string;
   url?: string;
+  /** Local media has no URL. Keep its file identifier separate from external links. */
+  mediaId?: string;
   /** Seconds into the video. */
   time?: number;
   site?: string;

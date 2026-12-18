@@ -134,14 +134,23 @@ export function streamJob(job: AIJob, handlers: StreamHandlers): () => void {
 /** Promise wrapper around streamJob for callers that only want the final text. */
 export function runJob(job: AIJob, onDelta?: (text: string) => void, signal?: AbortSignal): Promise<AIResult> {
   return new Promise((resolve, reject) => {
+    const cancelled = () => new AIError('aborted', getMessages(getCurrentUILocale()).runtime.ai.requestCancelled);
+    if (signal?.aborted) return reject(cancelled());
+    const abort = () => {
+      cancel();
+      reject(cancelled());
+    };
     const cancel = streamJob(job, {
       onDelta,
-      onDone: resolve,
-      onError: (e) => reject(new AIError(e.code, e.message, e.status)),
+      onDone: (result) => {
+        signal?.removeEventListener('abort', abort);
+        resolve(result);
+      },
+      onError: (e) => {
+        signal?.removeEventListener('abort', abort);
+        reject(new AIError(e.code, e.message, e.status));
+      },
     });
-    signal?.addEventListener('abort', () => {
-      cancel();
-      reject(new AIError('aborted', getMessages(getCurrentUILocale()).runtime.ai.requestCancelled));
-    });
+    signal?.addEventListener('abort', abort, { once: true });
   });
 }

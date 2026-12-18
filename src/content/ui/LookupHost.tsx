@@ -17,11 +17,12 @@ interface Props {
 
 /** Connects the native look-up card to the session store for the surfaces drawn in one shadow root. */
 export function LookupHost({ controller, surfaces, hostRef }: Props) {
-  const { popup, settings, aiStatus, vocab, media, frequency, cues } = useSession(
+  const { popup, settings, aiStatus, blockAutoAI, vocab, media, frequency, cues } = useSession(
     useShallow((s) => ({
       popup: s.popup,
       settings: s.settings,
       aiStatus: s.aiStatus,
+      blockAutoAI: s.site === 'local' && !s.localAIAllowed,
       vocab: s.vocab,
       media: s.media,
       frequency: s.frequency,
@@ -51,7 +52,7 @@ export function LookupHost({ controller, surfaces, hostRef }: Props) {
       key={`${popup.kind}:${popup.text}:${popup.cueIndex}`}
       target={popup}
       settings={settings}
-      aiStatus={aiStatus}
+      aiStatus={blockAutoAI && aiStatus ? { ...aiStatus, autoExplain: false } : aiStatus}
       vocab={vocab}
       place={(width) => placeCard(width, { anchor: popup.rect, avoid, bounds, side })}
       fixed={!host}

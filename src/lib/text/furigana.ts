@@ -93,13 +93,15 @@ export function lineReading(tokens: MorphToken[], script: JapaneseReadingScript)
     const reading = t.reading && t.reading !== '*' ? toHiragana(t.reading) : toHiragana(surface);
     if (script === 'romaji') {
       const said = t.pos === '助詞' && surface === 'は' ? 'わ' : t.pos === '助詞' && surface === 'へ' ? 'え' : reading;
-      const roman = romanizeKana(said);
-      if (words.length && joinsPrevious(t) && /[a-z]$/.test(words[words.length - 1])) words[words.length - 1] += roman;
-      else words.push(roman);
+      // Join the kana before romanizing so a trailing っ still sees the next syllable (行っ|た → itta).
+      const prev = words.at(-1);
+      if (prev && (prev.endsWith('っ') || (joinsPrevious(t) && /[ぁ-ゖーa-z]$/.test(prev)))) words[words.length - 1] += said;
+      else words.push(said);
     } else words.push(script === 'katakana' ? toKatakana(reading) : reading);
   }
   if (script !== 'romaji') return words.join('');
   return words
+    .map((word) => romanizeKana(word))
     .join(' ')
     .replace(/ ?([、。！？])/g, (_, p: string) => ({ '、': ',', '。': '.', '！': '!', '？': '?' })[p] ?? p)
     .replace(/ +([,.!?])/g, '$1');
@@ -129,7 +131,8 @@ export function rubyPieces(
     }
     kana += text.slice(Math.min(at, end), end);
     const piece = text.slice(start, end);
-    const roman = /[぀-ヿ々-〇㐀-鿿]/.test(piece) ? romanizeKana(toHiragana(kana)) : '';
+    const following = /[っッ]$/.test(kana) ? (spans.find((s) => s.start === end)?.reading ?? text.slice(end, end + 1)) : '';
+    const roman = /[぀-ヿ々-〇㐀-鿿]/.test(piece) ? romanizeKana(kana, following) : '';
     return [{ text: piece, reading: roman && roman !== piece ? roman : undefined }];
   }
   const out: { text: string; reading?: string }[] = [];
@@ -144,4 +147,32 @@ export function rubyPieces(
   }
   if (at < end) out.push({ text: text.slice(at, end) });
   return out;
+}
+
+/**
+ * ICU's clickable words may split one dictionary reading (東京|大学, 頑|張).
+ * Keep those tokens separate for selection, but place their shared reading over all of them.
+ */
+export function sharedReadings(text: string, tokens: { index: number; word: boolean }[], spans: RubySpan[], script: JapaneseReadingScript) {
+  const groups = new Map<number, { start: number; end: number; reading: string }>();
+  let first = 0;
+  let spanIndex = 0;
+  for (let i = 1; i <= tokens.length; i++) {
+    const boundary = tokens[i]?.index ?? text.length;
+    while (spanIndex < spans.length && spans[spanIndex].end <= boundary) spanIndex++;
+    const span = spans[spanIndex];
+    if (tokens[i]?.word && tokens[i - 1].word) {
+      if (span && span.start < boundary) continue;
+      // A small tsu on either side of the boundary needs its neighbouring syllables.
+      if (script === 'romaji' && /[っッ]/.test(text.slice(boundary - 1, boundary + 1))) continue;
+    }
+    if (i > first + 1) {
+      const pieces = rubyPieces(text, tokens[first].index, boundary, spans, script);
+      const reading = pieces.map((p) => p.reading ?? (script === 'katakana' ? toKatakana(p.text) : toHiragana(p.text))).join('');
+      const group = { start: first, end: i - 1, reading };
+      for (let j = first; j < i; j++) groups.set(j, group);
+    }
+    first = i;
+  }
+  return groups;
 }

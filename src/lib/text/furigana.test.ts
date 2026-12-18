@@ -3,8 +3,9 @@ import { gunzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { lineFurigana, lineReading, rubyPieces, wordFurigana } from './furigana';
+import { lineFurigana, lineReading, rubyPieces, sharedReadings, wordFurigana } from './furigana';
 import { createJapaneseTokenizer, type JapaneseTokenizer } from './kuromoji';
+import { tokenize } from './tokenize';
 
 const dictDir = join(dirname(createRequire(import.meta.url).resolve('kuromoji/package.json')), 'dict');
 let tk: JapaneseTokenizer;
@@ -46,6 +47,16 @@ describe('Japanese line readings', () => {
     expect(lineReading(t, 'katakana')).toBe('ワタシハトウキョウヘイキマス。');
     expect(lineReading(t, 'romaji')).toBe('watashi wa toukyou e ikimasu.');
   });
+  it.each([
+    ['東京大学', 'とうきょうだいがく', 'トウキョウダイガク', 'toukyoudaigaku'],
+    ['頑張って', 'がんば', 'ガンバ', 'ganbatte'],
+  ])('centres a shared reading over the clickable words in %s', (text, hiragana, katakana, romaji) => {
+    const spans = lineFurigana(tk.tokenize(text));
+    const tokens = tokenize(text, 'ja');
+    expect(sharedReadings(text, tokens, spans, 'hiragana').get(0)).toEqual({ start: 0, end: 1, reading: hiragana });
+    expect(sharedReadings(text, tokens, spans, 'katakana').get(0)?.reading).toBe(katakana);
+    expect(sharedReadings(text, tokens, spans, 'romaji').get(0)).toEqual({ start: 0, end: tokens.length - 1, reading: romaji });
+  });
   it('splits a word into ruby pieces', () => {
     const text = '言葉選ばずに';
     const spans = lineFurigana(tk.tokenize(text));
@@ -65,5 +76,24 @@ describe('kana-only lines', () => {
   it('still get romaji', () => {
     expect(rubyPieces('ありがとう', 0, 5, [], 'romaji')).toEqual([{ text: 'ありがとう', reading: 'arigatou' }]);
     expect(rubyPieces('ありがとう', 0, 5, [], 'hiragana')).toEqual([{ text: 'ありがとう' }]);
+  });
+});
+
+describe('romaji across token boundaries', () => {
+  it.each([
+    ['行った', 'itta'],
+    ['わかった', 'wakatta'],
+    ['待ってください', 'mattekudasai'],
+    ['行っちゃう', 'itchau'],
+  ])('preserves small tsu in %s as a whole line and in separate ruby pieces', (text, expected) => {
+    const tokens = tk.tokenize(text);
+    expect(lineReading(tokens, 'romaji')).toBe(expected);
+    const spans = lineFurigana(tokens);
+    const boundary = text.indexOf('っ') + 1;
+    const pieces = [...rubyPieces(text, 0, boundary, spans, 'romaji'), ...rubyPieces(text, boundary, text.length, spans, 'romaji')];
+    expect(pieces.map((piece) => piece.reading).join('')).toBe(expected);
+  });
+  it('does not lose a consonant before punctuation', () => {
+    expect(lineReading(tk.tokenize('学校へ行った。'), 'romaji')).toBe('gakkou e itta.');
   });
 });

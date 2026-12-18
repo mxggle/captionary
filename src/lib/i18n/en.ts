@@ -684,8 +684,9 @@ export const en = {
       subtitlesFile: 'Subtitles (.srt, .vtt)',
       languageOfSubtitles: 'Language of the subtitles',
       translationSubtitlesOptional: 'Translation subtitles (optional)',
-      localVideoHelp: (lang: string) =>
-        `Files stay on this computer. Without a translation file, lines are translated into ${lang} on-device or by the tutor.`,
+      localVideoHelp: 'Video stays on this device. AI actions can send subtitle text to your provider.',
+      autoAI: 'Allow automatic AI for this file',
+      autoAIHelp: 'Your provider may receive subtitle text for translation, definition hints and word explanations. Charges may apply.',
       previous: 'Previous',
       repeat: 'Repeat',
       next: 'Next',

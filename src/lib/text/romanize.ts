@@ -202,7 +202,12 @@ function toHiragana(ch: string): string {
   return c >= 0x30a1 && c <= 0x30f6 ? String.fromCodePoint(c - 0x60) : ch;
 }
 
-export function romanizeKana(text: string): string {
+function doubledConsonant(syllable: string): string {
+  return syllable.startsWith('ch') ? 't' : /^[bcdfghjklmpqrstvwxyz]/.test(syllable) ? syllable[0] : '';
+}
+
+/** A final っ may belong to the next word's onset when the text is split into clickable pieces. */
+export function romanizeKana(text: string, following = ''): string {
   const chars = [...text].map(toHiragana);
   let out = '';
   let geminate = false;
@@ -235,12 +240,13 @@ export function romanizeKana(text: string): string {
       i++;
     }
     if (geminate) {
-      syl = (syl.startsWith('ch') ? 't' : syl[0]) + syl;
+      syl = doubledConsonant(syl) + syl;
       geminate = false;
     }
     if (ch === 'ん' && next && /^[aiueoy]/.test(KANA[next] ?? '')) syl = "n'";
     out += syl;
   }
+  if (geminate && following) out += doubledConsonant(KANA[toHiragana(following[0])] ?? '');
   return out;
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
-import { languageName, normalizeLang } from '@/lib/languages';
+import { normalizeLang } from '@/lib/languages';
 import { parseSubtitleFile } from '@/lib/subtitles/parse';
 import type { Cue, TrackInfo } from '@/lib/subtitles/types';
 import { detectLanguage } from '@/lib/translate';
@@ -8,7 +8,7 @@ import { keyName, SessionController, type SiteAdapter } from '@/content/controll
 import { setSession, useSession } from '@/content/store';
 import { Overlay } from '@/content/ui/Overlay';
 import { SubtitlePanel } from '@/content/ui/SubtitlePanel';
-import { Note } from '@/ui/controls';
+import { LabelledSwitch, Note } from '@/ui/controls';
 import { LanguageSelect, useSettings } from '@/ui/form';
 import { BrandMark, IconCaptions, IconFilm, IconNext, IconPrev, IconRepeat, IconSettings, IconSpark } from '@/ui/icons';
 import { ModeSwitch, type ReaderMode } from './mode';
@@ -56,9 +56,12 @@ async function readSubtitle(file: File, fallbackLang: string): Promise<SubFile> 
 
 /** The reader's local video: the same captions, list, keys and look-ups as on the video sites. */
 export function VideoMode({ onMode, titleRef }: { onMode: (m: ReaderMode) => void; titleRef: React.Ref<HTMLHeadingElement> }) {
-  const { m, locale } = useI18n();
+  const { m } = useI18n();
   const [settings] = useSettings();
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [videoId, setVideoId] = useState('');
+  const localAIAllowed = useSession((s) => s.localAIAllowed);
+  const aiReady = useSession((s) => s.aiStatus?.configured && s.aiStatus.enabled);
   const [videoName, setVideoName] = useState('');
   const [original, setOriginal] = useState<SubFile | null>(null);
   const [translation, setTranslation] = useState<SubFile | null>(null);
@@ -94,8 +97,8 @@ export function VideoMode({ onMode, titleRef }: { onMode: (m: ReaderMode) => voi
       tracks.push({ id: 'translation', lang: translation.lang, label: translation.name });
       adapter.current.tracks.set('translation', translation.cues);
     }
-    void controller.startMedia({ id: videoName || original.name, title: videoName || original.name, url: '' }, tracks, 'original');
-  }, [original, translation, ready, videoName]);
+    void controller.startMedia({ id: videoId || original.name, title: videoName || original.name, url: '' }, tracks, 'original');
+  }, [original, translation, ready, videoName, videoId]);
 
   // Fullscreen the wrapper (with our subtitles) instead of the bare <video>.
   useEffect(() => {
@@ -119,8 +122,10 @@ export function VideoMode({ onMode, titleRef }: { onMode: (m: ReaderMode) => voi
     try {
       const sub = await readSubtitle(file, which === 'original' ? fallbackLang : settings.nativeLanguage);
       if (!sub.cues.length) throw new Error(m.reader.video.noSubtitlesInFile(file.name));
-      if (which === 'original') setOriginal(sub);
-      else setTranslation(sub);
+      if (which === 'original') {
+        controller?.setLocalAIAllowed(false);
+        setOriginal(sub);
+      } else setTranslation(sub);
       setError(null);
     } catch (err) {
       setError((err as Error).message);
@@ -166,6 +171,8 @@ export function VideoMode({ onMode, titleRef }: { onMode: (m: ReaderMode) => voi
               onChange={(e) => {
                 const file = takeFile(e.target);
                 if (!file) return;
+                controller?.setLocalAIAllowed(false);
+                setVideoId(`local:${file.name}:${file.size}:${file.lastModified}`);
                 setVideoUrl(URL.createObjectURL(file));
                 setVideoName(file.name.replace(/\.[^.]+$/, ''));
               }}
@@ -192,8 +199,21 @@ export function VideoMode({ onMode, titleRef }: { onMode: (m: ReaderMode) => voi
             <input type="file" accept=".srt,.vtt,.ttml,.dfxp,.xml" onChange={(e) => void pickSub(takeFile(e.target), 'translation')} />
           </label>
           <span className="cap-spacer" />
-          <span className="cap-help">{m.reader.video.localVideoHelp(languageName(settings.nativeLanguage, locale))}</span>
+          <span className="cap-help">{m.reader.video.localVideoHelp}</span>
         </div>
+        {original && controller && (aiReady || localAIAllowed) && (
+          <div className="cap-row" style={{ marginTop: 10, gap: 12 }}>
+            <LabelledSwitch
+              label={m.reader.video.autoAI}
+              checked={localAIAllowed}
+              describedBy="local-ai-help"
+              onChange={(allowed) => controller.setLocalAIAllowed(allowed)}
+            />
+            <span id="local-ai-help" className="cap-help">
+              {m.reader.video.autoAIHelp}
+            </span>
+          </div>
+        )}
       </div>
       {error && <Note tone="danger">{error}</Note>}
 

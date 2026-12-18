@@ -88,11 +88,13 @@ function batchOrder(total: number, size: number, startIndex: number): number[] {
 }
 
 async function translateAiBatch(lines: string[], opts: BatchOptions): Promise<string[]> {
+  opts.signal?.throwIfAborted();
   const result = await runJob(
     { task: 'translate', lines, sourceLang: opts.sourceLang, targetLang: opts.targetLang },
     undefined,
     opts.signal,
   );
+  opts.signal?.throwIfAborted();
   const parsed = parseTranslations(result.text, lines.length);
   if (parsed) return parsed;
   if (lines.length > 4) {

@@ -689,8 +689,9 @@ export const ja: Messages = {
       subtitlesFile: '字幕ファイル (.srt, .vtt)',
       languageOfSubtitles: '字幕の言語',
       translationSubtitlesOptional: '翻訳字幕（任意）',
-      localVideoHelp: (lang: string) =>
-        `動画と字幕ファイルはすべてお使いのPC内で処理されます。翻訳字幕がない場合は、オンデバイスまたはAIチューターで${lang}に翻訳します。`,
+      localVideoHelp: '動画は端末に残ります。AI 機能を使うと、字幕のテキストがサービス提供元に送信される場合があります。',
+      autoAI: 'このファイルで AI の自動利用を許可',
+      autoAIHelp: '自動翻訳、語義のヒント、単語の解説のために字幕が AI サービスに送信され、料金が発生する場合があります。',
       previous: '前の行',
       repeat: 'リピート',
       next: '次の行',

@@ -2,7 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { isRtl } from '@/lib/languages';
 import type { WordStatusHighlight } from '@/lib/settings';
-import { rubyPieces, type JapaneseReadingScript, type RubySpan } from '@/lib/text/furigana';
+import { rubyPieces, sharedReadings, type JapaneseReadingScript, type RubySpan } from '@/lib/text/furigana';
 import { frequencyClass, frequencyRank } from '@/lib/text/frequency-map';
 import type { LineHints } from '@/lib/text/hints';
 import { findPhrases, normalizeWord, tokenize } from '@/lib/text/tokenize';
@@ -47,6 +47,37 @@ interface Props {
   /** Japanese readings over the words (furigana, or romaji), written in `rubyScript`. */
   ruby?: RubySpan[];
   rubyScript?: JapaneseReadingScript;
+  searchQuery?: string;
+}
+
+// Find whole-line matches first, including phrases crossing word or ruby boundaries.
+function highlighter(text: string, query?: string) {
+  if (!query) return (value: string, _offset: number) => value;
+  const pattern = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu');
+  const matches = Array.from(text.matchAll(pattern), (m) => ({ start: m.index, end: m.index + m[0].length }));
+  return (value: string, offset: number): React.ReactNode => {
+    const parts: React.ReactNode[] = [];
+    let at = 0;
+    for (const { start, end } of matches) {
+      if (start >= offset + value.length) break;
+      if (end <= offset) continue;
+      const from = Math.max(0, start - offset);
+      if (from > at) parts.push(value.slice(at, from));
+      at = end - offset;
+      parts.push(
+        <strong key={start} className="cap-cue__match">
+          {value.slice(from, at)}
+        </strong>,
+      );
+    }
+    if (!parts.length) return value;
+    if (at < value.length) parts.push(value.slice(at));
+    return parts;
+  };
+}
+
+export function Highlighted({ text, query }: { text: string; query: string }) {
+  return <>{highlighter(text, query)(text, 0)}</>;
 }
 
 function unionRect(a: DOMRect, b: DOMRect): AnchorRect {
@@ -78,9 +109,12 @@ export const TokenizedText = memo(function TokenizedText({
   hintsOn,
   ruby,
   rubyScript = 'hiragana',
+  searchQuery,
 }: Props) {
   const { m } = useI18n();
   const tokens = useMemo(() => tokenize(text, lang), [text, lang]);
+  const mark = useMemo(() => highlighter(text, searchQuery), [text, searchQuery]);
+  const groups = useMemo(() => ruby && sharedReadings(text, tokens, ruby, rubyScript), [text, tokens, ruby, rubyScript]);
   const phraseOf = useMemo(() => {
     const map = new Map<number, VocabStatus>();
     if (highlight === 'none') return map;
@@ -169,25 +203,28 @@ export const TokenizedText = memo(function TokenizedText({
   const lo = drag ? Math.min(drag.start, drag.end) : (selected?.[0] ?? -1);
   const hi = drag ? Math.max(drag.start, drag.end) : (selected?.[1] ?? -1);
 
-  // A word's text with its reading over it, where there is one.
-  const reading = (t: (typeof tokens)[number]): React.ReactNode => {
-    // No readings loaded: plain text. Romaji reads kana too, so a line without kanji still gets it.
-    if (!ruby || (!ruby.length && rubyScript !== 'romaji')) return t.text;
+  const withReading = (base: React.ReactNode, pronunciation: string, key: number) => (
+    <ruby key={key} className="cap-furi" data-script={rubyScript}>
+      {base}
+      <rt className="cap-furi__text">{pronunciation}</rt>
+    </ruby>
+  );
+
+  const reading = (i: number): React.ReactNode => {
+    const t = tokens[i];
+    // Romaji reads kana too, so a line without kanji still gets it.
+    if (!ruby || groups?.has(i) || (!ruby.length && rubyScript !== 'romaji')) return mark(t.text, t.index);
     const pieces = rubyPieces(text, t.index, t.index + t.text.length, ruby, rubyScript);
-    if (pieces.every((p) => !p.reading)) return t.text;
-    return pieces.map((p, k) =>
-      p.reading ? (
-        <ruby key={k} className="cap-furi">
-          {p.text}
-          <rt className="cap-furi__text">{p.reading}</rt>
-        </ruby>
-      ) : (
-        p.text
-      ),
-    );
+    if (pieces.every((p) => !p.reading)) return mark(t.text, t.index);
+    let offset = t.index;
+    return pieces.map((p, k) => {
+      const base = mark(p.text, offset);
+      offset += p.text.length;
+      return p.reading ? withReading(base, p.reading, k) : base;
+    });
   };
 
-  const nodes = tokens.map((t, i) => {
+  const nodes: React.ReactNode[] = tokens.map((t, i) => {
     const inPhrase = phraseOf.get(i);
     if (!t.word) {
       const between = inPhrase && phraseOf.get(i - 1) && phraseOf.get(i + 1);
@@ -196,7 +233,7 @@ export const TokenizedText = memo(function TokenizedText({
         .join(' ');
       return (
         <span key={i} className={gapCls || undefined}>
-          {t.text}
+          {mark(t.text, t.index)}
         </span>
       );
     }
@@ -240,18 +277,29 @@ export const TokenizedText = memo(function TokenizedText({
       >
         {gloss ? (
           <ruby className="cap-hint">
-            {reading(t)}
+            {reading(i)}
             <rt className="cap-hint__text">{gloss}</rt>
           </ruby>
         ) : (
-          reading(t)
+          reading(i)
         )}
       </span>
     );
   });
 
+  // Wrap the existing interactive words together without changing their token indices.
+  if (groups) {
+    for (const [i, group] of groups) {
+      if (i === group.start) nodes[i] = withReading(nodes.slice(i, group.end + 1), group.reading, i);
+      else nodes[i] = null;
+    }
+  }
+
   // A phrase hint sits under the phrase's words together (their own word hints are left out upstream).
-  const phrases = (hints?.phrases ?? []).filter((p) => p.end < tokens.length).sort((a, b) => a.start - b.start);
+  const phrases = (hints?.phrases ?? [])
+    .filter((p) => p.end < tokens.length)
+    .map((p) => ({ ...p, start: groups?.get(p.start)?.start ?? p.start, end: groups?.get(p.end)?.end ?? p.end }))
+    .sort((a, b) => a.start - b.start);
   const out: React.ReactNode[] = [];
   for (let i = 0; i < nodes.length; i++) {
     const p = phrases.find((x) => x.start === i);

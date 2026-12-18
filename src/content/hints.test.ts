@@ -76,6 +76,29 @@ describe('HintLoader', () => {
     expect(hintsApply({ settings: settings((s) => (s.subtitles.definitionHints = false)), lang: 'en' })).toBe(false);
   });
 
+  it('requires consent on local media and cancels hints when the original is hidden', async () => {
+    const enabled = settings((s) => (s.subtitles.hintSource = 'ai'));
+    setSession({ site: 'local', settings: enabled, localAIAllowed: false });
+    ai.runJob.mockImplementationOnce(
+      (_, __, signal) =>
+        new Promise((_, reject) => {
+          signal.addEventListener('abort', () => reject(new Error('cancelled')));
+        }),
+    );
+    loader.update();
+    expect(ai.runJob).not.toHaveBeenCalled();
+    setSession({ localAIAllowed: true });
+    loader.update();
+    expect(ai.runJob).toHaveBeenCalledTimes(1);
+    setSession({ settings: { ...enabled, subtitles: { ...enabled.subtitles, showOriginal: false } } });
+    loader.update();
+    await settled();
+    expect(ai.runJob.mock.calls[0][2].aborted).toBe(true);
+    expect(getSession().hints).toEqual({});
+    expect(ai.runJob).toHaveBeenCalledTimes(1);
+    setSession({ site: 'youtube', localAIAllowed: false });
+  });
+
   it('glosses difficult words on-device, a word at a time', async () => {
     loader.update();
     await vi.waitFor(() => expect(2 in getSession().hints).toBe(true));
