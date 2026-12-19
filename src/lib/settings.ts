@@ -1,3 +1,4 @@
+import type { UILocale } from './i18n/locales';
 import { storage } from '#imports';
 import type { AISettings, AITask, TaskRoute } from './ai/types';
 import { normalizeLang } from './languages';
@@ -39,7 +40,7 @@ export type WordStatusHighlight = 'learning' | 'all' | 'none';
 export type PageTheme = 'system' | 'light' | 'dark';
 
 /** Interface language for the extension's menus, buttons, and settings pages. */
-export type UILanguage = 'auto' | 'en' | 'zh-CN' | 'zh-TW' | 'ja';
+export type UILanguage = 'auto' | UILocale;
 
 export interface Settings {
   enabled: boolean;

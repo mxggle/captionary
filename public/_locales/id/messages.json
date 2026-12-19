@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Captionary"
+  },
+  "extDescription": {
+    "message": "Belajar bahasa di YouTube, Netflix, dan Apple TV+ dengan subtitel ganda, kamus, dan kartu kosakata."
+  },
+  "actionTitle": {
+    "message": "Captionary"
+  },
+  "commandToggleSidepanel": {
+    "message": "Buka panel samping tutor AI"
+  }
+}

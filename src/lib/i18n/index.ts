@@ -1,35 +1,35 @@
 import { useEffect, useState } from 'react';
 import { normalizeLang } from '../languages';
-import { getSettings, watchSettings, type Settings, type UILanguage } from '../settings';
+import { getSettings, watchSettings, type Settings } from '../settings';
 import { en, type Messages } from './en';
 import { ja } from './ja';
 import { zhCN } from './zh-CN';
 import { zhTW } from './zh-TW';
+import { de } from './de';
+import { es } from './es';
+import { fr } from './fr';
+import { id } from './id';
+import { it } from './it';
+import { ko } from './ko';
+import { pt } from './pt';
+import { isSupportedLocale, type UILocale } from './locales';
 
-export type UILocale = 'en' | 'zh-CN' | 'zh-TW' | 'ja';
+export { UI_LANGUAGE_OPTIONS, type UILocale } from './locales';
 export type { Messages };
-
-export const UI_LANGUAGE_OPTIONS: { value: UILanguage; label: string }[] = [
-  { value: 'en', label: 'English' },
-  { value: 'zh-CN', label: '简体中文' },
-  { value: 'zh-TW', label: '繁體中文' },
-  { value: 'ja', label: '日本語' },
-];
 
 const DICTIONARIES: Record<UILocale, Messages> = {
   en,
   'zh-CN': zhCN,
   'zh-TW': zhTW,
   ja,
+  de,
+  es,
+  fr,
+  id,
+  it,
+  ko,
+  pt,
 };
-
-function isSupportedLocale(code: string): code is UILocale {
-  return code === 'en' || code === 'zh-CN' || code === 'zh-TW' || code === 'ja';
-}
-
-function isNonEnglishLocale(code: string): code is Exclude<UILocale, 'en'> {
-  return code === 'zh-CN' || code === 'zh-TW' || code === 'ja';
-}
 
 export function resolveUILocale(settings?: Partial<Pick<Settings, 'uiLanguage' | 'nativeLanguage'>> | null): UILocale {
   if (settings) {
@@ -39,7 +39,7 @@ export function resolveUILocale(settings?: Partial<Pick<Settings, 'uiLanguage' |
       if (isSupportedLocale(normUI)) return normUI;
     }
     const native = normalizeLang(settings.nativeLanguage);
-    if (isNonEnglishLocale(native)) return native;
+    if (native !== 'en' && isSupportedLocale(native)) return native;
   } else {
     try {
       const cached = globalThis.localStorage?.getItem('captionary.uiLocale');
@@ -49,7 +49,7 @@ export function resolveUILocale(settings?: Partial<Pick<Settings, 'uiLanguage' |
     }
   }
   const browserLang = normalizeLang(globalThis.navigator?.language);
-  if (isNonEnglishLocale(browserLang)) return browserLang;
+  if (isSupportedLocale(browserLang)) return browserLang;
   return 'en';
 }
 

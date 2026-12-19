@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Captionary"
+  },
+  "extDescription": {
+    "message": "Aprenda com legendas duplas, dicionário e cartões de revisão no YouTube, Netflix e Apple TV+."
+  },
+  "actionTitle": {
+    "message": "Captionary"
+  },
+  "commandToggleSidepanel": {
+    "message": "Abrir o painel lateral do tutor de IA"
+  }
+}

@@ -53,10 +53,7 @@ export function GeneralSection() {
   const { m } = useI18n(s);
   if (!s) return null;
   const g = m.options.general;
-  const uiLangOptions = [
-    { value: 'auto' as UILanguage, label: g.uiLanguageAuto },
-    ...UI_LANGUAGE_OPTIONS.filter((o) => o.value !== 'auto'),
-  ];
+  const uiLangOptions = [{ value: 'auto' as UILanguage, label: g.uiLanguageAuto }, ...UI_LANGUAGE_OPTIONS];
   return (
     <>
       <PageHead title={g.title} lead={g.lead} />

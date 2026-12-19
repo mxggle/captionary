@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Captionary"
+  },
+  "extDescription": {
+    "message": "YouTube, Netflix, Apple TV+에서 이중 자막으로 외국어를 배우세요. 단어를 클릭해 뜻을 찾고 원문 예문과 함께 복습할 수 있습니다."
+  },
+  "actionTitle": {
+    "message": "Captionary"
+  },
+  "commandToggleSidepanel": {
+    "message": "AI 튜터 사이드 패널 열기"
+  }
+}

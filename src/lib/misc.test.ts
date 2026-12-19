@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { htmlToText, parseWiktionary } from './dictionary';
-import { formatAIError, getMessages, resolveUILocale } from './i18n';
+import { formatAIError, getMessages, resolveUILocale, UI_LANGUAGE_OPTIONS } from './i18n';
 import { languageName, normalizeLang, sameLang } from './languages';
 import { keyLabel } from '@/ui/controls';
 import { guessLanguage } from './text/detect';
@@ -124,7 +124,7 @@ describe('i18n', () => {
     expect(resolveUILocale({ uiLanguage: 'auto', nativeLanguage: 'zh-CN' })).toBe('zh-CN');
     expect(resolveUILocale({ uiLanguage: 'auto', nativeLanguage: 'zh-Hant-HK' })).toBe('zh-TW');
     expect(resolveUILocale({ uiLanguage: 'auto', nativeLanguage: 'ja-JP' })).toBe('ja');
-    expect(resolveUILocale({ uiLanguage: 'auto', nativeLanguage: 'es' })).toBe('en');
+    expect(resolveUILocale({ uiLanguage: 'auto', nativeLanguage: 'es' })).toBe('es');
   });
 
   it('normalizes script and region variants in uiLanguage settings', () => {
@@ -135,12 +135,27 @@ describe('i18n', () => {
     expect(resolveUILocale({ uiLanguage: 'en-US' as any })).toBe('en');
   });
 
-  it('provides complete and structural matched message catalogs across en, zh-CN, zh-TW, ja', () => {
-    const enCat = getMessages('en');
-    const zhCNCat = getMessages('zh-CN');
-    const zhTWCat = getMessages('zh-TW');
-    const jaCat = getMessages('ja');
+  it.each([
+    ['es-MX', 'es'],
+    ['fr-CA', 'fr'],
+    ['de-AT', 'de'],
+    ['pt-BR', 'pt'],
+    ['pt-PT', 'pt'],
+    ['ko-KR', 'ko'],
+    ['it-IT', 'it'],
+    ['in-ID', 'id'],
+  ])('resolves %s to %s', (input, expected) => {
+    expect(resolveUILocale({ uiLanguage: 'auto', nativeLanguage: input })).toBe(expected);
+    expect(resolveUILocale({ uiLanguage: 'ja', nativeLanguage: input })).toBe('ja');
+  });
 
+  it.each(UI_LANGUAGE_OPTIONS)('matches the English catalog for $value', ({ value }) => {
+    const enCat = getMessages('en');
+    const localized = getMessages(value);
+    if (value !== 'en') expect(localized.common.save).not.toEqual(enCat.common.save);
+    expect(localized.background.contextExplainSelection).toContain('%s');
+    expect(localized.reader.video.linesCount('clip.srt', 37)).toContain('clip.srt');
+    expect(localized.reader.video.linesCount('clip.srt', 37)).toContain('37');
     function checkCatalogStructure(base: Record<string, any>, target: Record<string, any>, path = '') {
       for (const key of Object.keys(base)) {
         const fullPath = path ? `${path}.${key}` : key;
@@ -159,9 +174,7 @@ describe('i18n', () => {
       }
     }
 
-    checkCatalogStructure(enCat, zhCNCat, 'zh-CN');
-    checkCatalogStructure(enCat, zhTWCat, 'zh-TW');
-    checkCatalogStructure(enCat, jaCat, 'ja');
+    checkCatalogStructure(enCat, localized, value);
   });
 
   it('formats AI errors into localized primary messages and diagnostics', () => {

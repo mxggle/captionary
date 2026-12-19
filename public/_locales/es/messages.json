@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Captionary"
+  },
+  "extDescription": {
+    "message": "Aprende con subtítulos dobles, diccionario y tarjetas de repaso en YouTube, Netflix y Apple TV+."
+  },
+  "actionTitle": {
+    "message": "Captionary"
+  },
+  "commandToggleSidepanel": {
+    "message": "Abrir el panel lateral del tutor de IA"
+  }
+}

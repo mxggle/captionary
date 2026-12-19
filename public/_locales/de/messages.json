@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Captionary"
+  },
+  "extDescription": {
+    "message": "Sprachen lernen mit zweisprachigen Untertiteln, Wörterbuch und Lernkarten auf YouTube, Netflix und Apple TV+."
+  },
+  "actionTitle": {
+    "message": "Captionary"
+  },
+  "commandToggleSidepanel": {
+    "message": "Seitenleiste mit dem KI-Tutor öffnen"
+  }
+}

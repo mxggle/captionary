@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Captionary"
+  },
+  "extDescription": {
+    "message": "Apprenez sur YouTube, Netflix et Apple TV+ avec des sous-titres bilingues, un dictionnaire et des fiches de révision."
+  },
+  "actionTitle": {
+    "message": "Captionary"
+  },
+  "commandToggleSidepanel": {
+    "message": "Ouvrir le panneau latéral du tuteur IA"
+  }
+}

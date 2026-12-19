@@ -6,6 +6,15 @@ using the AI provider of your choice.
 
 ## Features
 
+**Interface languages**
+
+In Settings → General → Appearance, choose the interface language independently of the
+language you study and the language used for translations. The available choices are English,
+Simplified Chinese, Traditional Chinese, Japanese, Spanish, French, German, Brazilian
+Portuguese, Korean, Italian and Indonesian. Automatic mode follows your supported non-English
+translation language, then the browser language, with English as the fallback. Wiktionary
+definitions are in English. Subtitle tracks depend on the video and platform.
+
 **Watching (YouTube, Netflix, Apple TV+)**
 - Dual subtitles on the video: the original line plus a translation (blur-until-hover option).
 - Translation sources, in order of preference: a human subtitle track in your language → YouTube

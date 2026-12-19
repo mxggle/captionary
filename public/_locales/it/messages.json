@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Captionary"
+  },
+  "extDescription": {
+    "message": "Impara le lingue su YouTube, Netflix e Apple TV+ con doppi sottotitoli, dizionario e schede di ripasso."
+  },
+  "actionTitle": {
+    "message": "Captionary"
+  },
+  "commandToggleSidepanel": {
+    "message": "Apri il pannello laterale del tutor IA"
+  }
+}

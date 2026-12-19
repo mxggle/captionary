@@ -1,3 +1,4 @@
+import { isSupportedLocale } from '@/lib/i18n/locales';
 import { setCurrentUILocale, syncUILocaleFromSettings, type UILocale } from '@/lib/i18n';
 import { getSettings, watchSettings, type PageTheme, type Settings } from '@/lib/settings';
 
@@ -19,7 +20,7 @@ export function initPageTheme() {
     const cached = localStorage.getItem(CACHE_KEY);
     if (cached === 'light' || cached === 'dark' || cached === 'system') current = cached;
     const cachedLocale = localStorage.getItem(LOCALE_CACHE_KEY);
-    if (cachedLocale === 'en' || cachedLocale === 'zh-CN' || cachedLocale === 'zh-TW' || cachedLocale === 'ja') {
+    if (isSupportedLocale(cachedLocale)) {
       setCurrentUILocale(cachedLocale);
       document.documentElement.lang = cachedLocale;
     }
