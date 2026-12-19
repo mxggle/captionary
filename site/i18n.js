@@ -1452,8 +1452,6 @@
       ogTitle: 'Captionary: look up whole phrases in the shows you watch',
       ogDesc:
         'Dual subtitles on YouTube, Netflix and Apple TV+, phrase look-up, and an AI tutor that runs on your ChatGPT plan, your own API key or a local model. Free.',
-      privacyTitle: 'Privacy policy · Captionary',
-      privacyDesc: 'How the Captionary Chrome extension handles subtitles, your study data and optional AI requests.',
       common: {
         skip: 'Skip to content',
         brandAria: 'Captionary home',
@@ -1647,68 +1645,6 @@
         finalP: 'A short setup guide asks which language you’re learning and helps you connect a tutor, or skip that for now.',
         ctaFooter: 'Add to Chrome, it’s free',
       },
-      privacyPage: {
-        h1: 'Captionary Privacy Policy',
-        updated: 'Last updated December 19, 2026.',
-        intro:
-          'Captionary helps you learn languages from video subtitles and reading material. This policy describes how the extension handles that material, your study data, and optional AI requests.',
-        storedH2: 'Data stored in your browser',
-        storedP1:
-          'Captionary stores settings, language preferences, saved words and phrases, notes, context sentences, source titles and URLs, video timestamps, configured AI services, and local usage counters in your browser’s extension storage. It may cache AI answers and downloaded word-frequency lists locally. Imported reading material and side-panel context are passed between extension pages using browser session storage. The reader also keeps the last document you opened (its title, address, language, and text) in local extension storage so you can return to it; opening another document replaces it.',
-        storedP2:
-          'Provider API keys are stored separately in local extension storage. They are excluded from settings exports and sent to the configured provider when needed to authenticate requests. Web pages cannot read extension storage, but local storage is not an encrypted credential vault. Protect your browser profile and device.',
-        storedP3:
-          'Captionary does not use Chrome Sync for this data. The current extension does not include a developer-operated account service, analytics SDK, or advertising integration.',
-        contentH2: 'Video and reading content',
-        contentP1:
-          'On supported video sites, Captionary reads subtitle tracks and playback information to display subtitles, look up words, and provide study controls. When you explicitly open a page in the reader, it reads the selected or readable page text, title, URL, and language. It does not read Chrome’s browsing-history database. Source information may be retained with your saved vocabulary or imported reading material.',
-        contentP2:
-          'When you save a word or line from a local video, Captionary stores the file name, size and modification time locally to match it to that video. Captionary does not upload the video file as part of playback. If you use cloud AI on text or subtitles from a local file, that text can be sent to the configured AI service.',
-        requestsH2: 'Requests to other services',
-        requestsLi1: 'Video platforms and their subtitle hosts receive the requests required to obtain the subtitles you study.',
-        requestsLi2:
-          'Wiktionary lookup is on by default. While it is enabled, the word or phrase you look up is sent to Wiktionary for definitions.',
-        requestsLi3:
-          'When word-frequency coloring or definition hints are enabled, Captionary downloads a frequency list for the relevant language from a GitHub-hosted dataset.',
-        requestsLi4: 'External dictionary and search links open the selected service with the lookup term in the URL when you choose them.',
-        requestsLi5:
-          'Pronunciation uses the browser’s speech-synthesis voices. Some voices may use an online service; processing depends on the voice and browser.',
-        requestsP:
-          'These services can receive ordinary network information, such as your IP address, and apply their own privacy policies.',
-        aiH2: 'Optional AI features',
-        aiP1: 'No cloud AI provider is configured by default. If you add one and use an AI feature, Captionary sends the relevant word, phrase, sentence, subtitle text, prompt, or chat to that provider. Requests can also contain your selected languages and learning level. Depending on the task and your privacy settings, requests may include nearby subtitle lines, an existing translation, or the media title. Title sharing is on by default; in the reader, the title is the web page’s title. The “In the show” tab is off by default; if you turn it on and open it for a name or term in a video, that request also includes the episode’s subtitle lines that mention it (only lines up to where you are watching, unless you allow spoilers). Follow-up chat includes recent conversation turns; subtitle translation sends batches of subtitle lines.',
-        aiP2: 'If you choose a fallback provider, a request the main provider cannot answer (for example during an outage, a rate limit, or a usage limit) is sent to the fallback provider instead, with the same content.',
-        aiP3: 'Captionary asks Chrome for access to each AI service’s site when you add the service, and removes that access when you remove the service, unless another configured service uses the same site.',
-        aiP4: 'Automatic explanations, AI translation and AI definition hints can send requests automatically. AI hints send batches of subtitle lines, including upcoming lines, to your selected provider. In local video mode, automatic AI requests require your permission for each file. Review your settings before studying private material. Avoid sending sensitive personal information to a provider unless you intend to do so.',
-        aiP5: 'You can change the explanation context scope and title-sharing setting, choose another provider, disable automatic explanations, or use a local AI service instead. Supported Chrome on-device AI and translation process supported tasks on your device, although setup may require model or language-pack downloads. A localhost provider runs through the service you configure; that service’s own configuration determines whether it makes further network requests.',
-        aiP6: 'Each cloud provider controls its own retention, training, account, and billing practices. Captionary cannot delete data that a provider has already received. Consult that provider’s policy and account controls.',
-        chatgptH2: 'Optional ChatGPT account sign-in',
-        chatgptP1:
-          'If you choose ChatGPT sign-in, Captionary opens OpenAI’s authentication page at auth.openai.com using an OAuth authorization flow with PKCE. It uses the public sign-in client that OpenAI publishes for its Codex command-line tool; OpenAI has not documented this sign-in for other apps, so it may change or stop working. Captionary is not affiliated with or endorsed by OpenAI. Captionary never sees your OpenAI password.',
-        chatgptP2:
-          'The sign-in requests the openid, profile, email, and offline_access scopes. The authorization code returns through a localhost callback URL observed in the sign-in tab, then is exchanged at OpenAI’s token endpoint. No local server is started by Captionary for that callback. Reading that callback address needs temporary access to http://localhost; Captionary gives it back as soon as the sign-in ends, unless a local AI service you configured uses localhost.',
-        chatgptP3:
-          'Captionary stores the resulting access token, refresh token, expiration time, account/workspace identifier, and any returned email, plan, or account-type metadata in local extension storage under a key separate from exported settings. Tokens are not synced or included in settings exports. The email and plan can be displayed in the provider settings. The current implementation refreshes expiring access tokens through auth.openai.com.',
-        chatgptP4:
-          'AI requests and model-list requests for this provider go only to chatgpt.com/backend-api/codex, with the access token and account identifier in request headers. They also identify Captionary to OpenAI with an “originator: captionary” header, and for accounts OpenAI marks as FedRAMP accounts, a header saying so. These requests omit browser cookies. When you connect ChatGPT or test the connection, Captionary sends one short test request (“Reply with the single word OK”), which counts toward your plan’s usage like any other request. The response request sets store to false; this request parameter is not a guarantee about OpenAI’s overall retention practices. OpenAI’s account terms, availability, usage limits, and privacy practices apply.',
-        chatgptP5:
-          'Signing out deletes the locally stored tokens and account metadata and keeps the provider, with its access to chatgpt.com and auth.openai.com, so you can sign in again. Removing the provider also deletes the tokens and gives back that site access. Neither action calls a server-side token revocation endpoint or erases OpenAI-side records; to end the session at OpenAI as well, log out of all devices in ChatGPT’s security settings. You can also manage the extension’s site permissions in Chrome.',
-        purposeH2: 'Purpose and sharing',
-        purposeP1:
-          'Captionary uses the data described here to provide its language-learning features. The current extension has no data-sale, advertising, or credit-scoring feature. It does not send your study data to a developer-operated backend. Data can leave your device through the service requests described above and through exports or links you choose to use.',
-        purposeP2:
-          'The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including its Limited Use requirements.',
-        retentionH2: 'Retention and your controls',
-        retentionP1:
-          'Saved vocabulary and settings remain in local storage until you remove them, reset extension data, or remove the browser profile or extension. Cached AI answers have a configurable retention period and can be cleared in settings. Downloaded word-frequency data may remain cached locally. Local usage counters can be reset.',
-        retentionP2:
-          '“Delete everything” under Settings → Data & backup removes settings, saved vocabulary, AI provider connections, API keys, ChatGPT sign-in tokens, the reader’s last document, cached AI answers, and downloaded word-frequency lists, and gives back the site access granted for AI services.',
-        retentionP3:
-          'You can delete saved vocabulary entries, remove AI provider connections and their stored keys, clear cached AI answers, and use the extension’s data-reset controls. Export any study data you want to keep before resetting or uninstalling. Exported files are under your control and are not automatically deleted by the extension. Removing local data does not remove data already received by third-party services.',
-        contactH2: 'Changes and contact',
-        contactP1: 'We’ll update this policy when Captionary’s data practices change and revise the date above.',
-        contactP2: 'Public support contact: <a href="https://github.com/mxggle/captionary/issues">github.com/mxggle/captionary/issues</a>.',
-      },
     },
     'zh-CN': {
       ogAlt: 'Captionary 查词卡解释西班牙语字幕中的「cuenta」。',
@@ -1717,8 +1653,6 @@
       ogTitle: 'Captionary：在看剧时直接查整个词组',
       ogDesc:
         '支持 YouTube、Netflix 与 Apple TV+ 双语字幕、整组划选查词，以及由你自选的 AI 助教（ChatGPT 订阅、自有 API 密钥或本地模型）。免费使用。',
-      privacyTitle: '隐私政策 · Captionary',
-      privacyDesc: 'Captionary Chrome 扩展如何处理字幕内容、学习数据以及可选的 AI 请求。',
       common: {
         skip: '跳至正文',
         brandAria: 'Captionary 首页',
@@ -1906,63 +1840,6 @@
         finalP: '安装后只需几步简短引导：选好你想学的语言，按需连上 AI 助教（也可以先跳过）。',
         ctaFooter: '免费添加到 Chrome',
       },
-      privacyPage: {
-        h1: 'Captionary 隐私政策',
-        updated: '最后更新于 2026 年 12 月 19 日。',
-        intro: 'Captionary 帮助你通过视频字幕与阅读材料学习外语。本政策说明扩展程序如何处理这些学习材料、你的学习数据以及可选的 AI 请求。',
-        storedH2: '保存在<wbr>浏览器中的<wbr>数据',
-        storedP1:
-          'Captionary 会将设置项、语言偏好、保存的单词与词组、笔记、例句上下文、来源标题与网址、视频时间戳、已配置的 AI 服务以及本地用量计数保存在浏览器的扩展本地存储中。扩展还可能在本地缓存 AI 回答与已下载的词频列表。导入的阅读材料与侧边栏上下文通过浏览器的会话存储（session storage）在扩展页面之间传递。阅读器还会在扩展本地存储中保留你最后打开的一篇文档（标题、网址、语言和正文）以便随时继续阅读；打开新文档时会覆盖旧记录。',
-        storedP2:
-          '各服务商的 API 密钥单独保存在扩展本地存储中，不会包含在导出的设置文件里，仅在需要验证请求时发送给你所配置的服务商。普通网页无法读取扩展存储，但浏览器本地存储并非加密凭据保险箱，请妥善保护你的浏览器配置文件与设备安全。',
-        storedP3:
-          'Captionary 不使用 Chrome 同步（Chrome Sync）传输上述数据。当前版本的扩展不包含由开发者运营的账号服务、分析统计 SDK 或广告组件。',
-        contentH2: '视频<wbr>与阅读内容',
-        contentP1:
-          '在受支持的视频网站上，Captionary 会读取字幕轨道与播放状态，用于显示双语字幕、查询词义及提供学习播放控制。当你主动在阅读器中打开某个网页时，扩展会读取你所选定或页面可提取的正文文本、标题、网址与语言信息。扩展不会读取 Chrome 的浏览历史数据库。来源信息可能会随你收藏的生词或导入的阅读材料保存在本地。',
-        contentP2:
-          '从本地视频保存单词或台词时，扩展会在本机记录文件名、大小和修改时间，用来匹配视频。Captionary 在播放过程中不会上传你的本地视频文件。如果你对本地文件的文本或字幕调用了云端 AI 功能，相关文本会发送给你所配置的 AI 服务。',
-        requestsH2: '向其他服务<wbr>发起的请求',
-        requestsLi1: '视频平台及其字幕服务器会收到获取当前学习字幕所需的正常网络请求。',
-        requestsLi2: '维基词典（Wiktionary）查询默认开启。开启期间，你查询的单词或词组会发送至 Wiktionary 以获取词典释义。',
-        requestsLi3: '启用词频颜色标记或词义提示时，Captionary 会从托管在 GitHub 上的数据集中下载对应语言的词频表。',
-        requestsLi4: '当你主动点击外部词典或搜索链接时，浏览器会打开对应服务并将查询词带入网址中。',
-        requestsLi5:
-          '发音朗读功能调用浏览器自带的语音合成（Speech Synthesis）声音；部分语音可能由浏览器通过在线服务合成，具体处理方式取决于所选语音和浏览器。',
-        requestsP: '上述外部服务在接收请求时会获取常规网络信息（如你的 IP 地址），并适用各自的隐私政策。',
-        aiH2: '可选的 AI 功能',
-        aiP1: '扩展默认不配置任何云端 AI 服务商。如果你自行添加了服务商并使用 AI 功能，Captionary 会将相关的单词、词组、句子、字幕文本、提示词或对话发送给该服务商。请求中还可能包含你设置的语言与学习水平。根据具体任务及你的隐私设置，请求可能附带相邻的几句字幕、现有译文或媒体标题。标题分享默认开启；在阅读器中，标题即网页标题。“剧中”标签默认关闭；如果你开启它，并在视频里为某个人名或专有名词打开它，这次请求还会附带本集提到它的字幕行（除非你允许剧透，否则只包含播放到当前位置之前的台词）。追问对话会包含最近的几轮对话记录；字幕翻译则会按批次发送字幕行。',
-        aiP2: '如果你设置了备用服务商（Fallback），当主服务商无法响应（如服务故障、触发速率限制或配额耗尽）时，扩展会将相同内容的请求改发给备用服务商。',
-        aiP3: '当你添加某项 AI 服务时，Captionary 会向 Chrome 申请访问该服务商域名的权限；移除该服务时会自动交还权限（除非你配置的另一项服务仍在使用同一域名）。',
-        aiP4: '自动讲解、AI 字幕翻译和 AI 词义提示可自动发起请求。AI 词义提示会将包含后续台词的多行字幕分批发送给你选定的服务商。播放本地视频时，只有为当前文件启用自动使用 AI 后，才会自动发起这些请求。在学习涉及个人隐私的材料前，请先检查你的设置；除非你明确知情并同意，否则请勿将敏感个人信息发送给云端服务商。',
-        aiP5: '你可以随时调整讲解请求附带的上下文范围与标题分享开关、更换服务商、关闭自动讲解，或改用本地 AI 服务。受支持的 Chrome 端侧 AI 与端侧翻译会在你的设备本地完成处理（首次配置可能需要下载模型或语言包）。本地接口（localhost）服务通过你自行配置本机程序运行，其是否会进一步联网取决于该程序自身的配置。',
-        aiP6: '各家云端 AI 服务商自行决定其数据保留、模型训练、账号管理与计费规则。Captionary 无法撤回或删除服务商已经收到的数据，请查阅对应服务商的隐私政策与账号设置。',
-        chatgptH2: '可选的 ChatGPT 账号登录',
-        chatgptP1:
-          '如果你选择使用 ChatGPT 登录，Captionary 会通过带 PKCE 的 OAuth 授权流程在 auth.openai.com 打开 OpenAI 官方认证页面。该流程使用 OpenAI 为其 Codex 命令行工具公开提供的客户端标识；OpenAI 并未面向第三方应用公开文档化这一登录方式，因此该功能未来可能发生变化或停止可用。Captionary 与 OpenAI 无隶属或合作关系，也绝不会接触你的 OpenAI 密码。',
-        chatgptP2:
-          '登录请求包含 openid、profile、email 和 offline_access 权限范围。授权码通过登录标签页中的 localhost 回调地址返回，随后与 OpenAI 的令牌端点交换令牌。Captionary 不会为此启动任何本地服务器。读取该回调地址需要临时申请 http://localhost 的访问权限；登录一结束，Captionary 就会立即交还该权限（除非你同时配置了使用 localhost 的本地 AI 服务）。',
-        chatgptP3:
-          'Captionary 会将获取到的访问令牌（access token）、刷新令牌（refresh token）、过期时间、账号/工作区标识符，以及返回的邮箱、订阅方案或账号类型元数据保存在扩展本地存储中，并与可导出的设置项隔离存储。令牌不会同步，也不会包含在设置导出文件中。邮箱与订阅方案可在服务商设置页中显示。当前实现会通过 auth.openai.com 自动刷新即将过期的访问令牌。',
-        chatgptP4:
-          '该渠道的 AI 请求与模型列表请求仅发送至 chatgpt.com/backend-api/codex，并在请求头中附带访问令牌与账号标识符，同时通过 “originator: captionary” 请求头向 OpenAI 标明来源（若账号被 OpenAI 标记为 FedRAMP 账号，还会附带相应标识头）。这些请求不携带浏览器 Cookie。当你连接 ChatGPT 或点击测试连接时，Captionary 会发送一条简短的测试请求（“Reply with the single word OK”），该请求与普通请求一样计入你的订阅用量。响应请求中会将 store 参数设为 false，但该请求参数并不构成对 OpenAI 整体数据保留策略的保证。使用过程适用 OpenAI 的账号条款、服务可用性、用量限制与隐私政策。',
-        chatgptP5:
-          '点击退出登录会删除本地保存的令牌与账号元数据，但会保留该服务商条目及其对 chatgpt.com 和 auth.openai.com 的站点权限，方便你再次登录；移除该服务商则会同时删除令牌并交还站点访问权限。这两种操作都不会调用服务端令牌吊销接口，也不会清除 OpenAI 服务器端的记录；如需同时在 OpenAI 端终止会话，请前往 ChatGPT 安全设置中选择退出所有设备。你也可以随时在 Chrome 的扩展程序管理页中管理站点权限。',
-        purposeH2: '数据用途<wbr>与共享',
-        purposeP1:
-          'Captionary 仅将上述数据用于提供语言学习功能。当前扩展不包含任何数据售卖、广告投放或信用评估功能，也不会将你的学习数据发送到开发者运营的后端服务器。只有在发生上述外部服务请求，或你主动使用导出功能与外部链接时，相关数据才会离开你的设备。',
-        purposeP2: '对于从 Google API 获取的信息，其使用将严格遵守《Chrome 应用商店用户数据政策》（包括其中的“有限使用”要求）。',
-        retentionH2: '数据保留<wbr>与你的控制权',
-        retentionP1:
-          '保存的生词与设置会一直保留在浏览器本地存储中，直到你主动删除它们、重置扩展数据，或删除浏览器配置文件及卸载扩展。缓存的 AI 回答设有可配置的保留期限，并可在设置中随时清空；已下载的词频数据可能保留在本地缓存中；本地用量计数器也可随时重置。',
-        retentionP2:
-          '在“设置 → 数据与备份”中点击“删除所有数据”，即可清除全部设置、生词本、AI 服务商配置、API 密钥、ChatGPT 登录令牌、阅读器最近打开的文档、AI 回答缓存以及已下载的词频列表，并同时交还授予各 AI 服务的站点访问权限。',
-        retentionP3:
-          '你可以逐条删除生词、移除 AI 服务商及其保存的密钥、清空 AI 缓存，或使用扩展的数据重置功能。在重置数据或卸载扩展前，请先导出你想保留的学习记录。导出的文件由你自行保管，扩展不会自动删除它们。清除本地数据不会删除第三方服务商此前已经收到的数据。',
-        contactH2: '政策更新<wbr>与联系方式',
-        contactP1: '当 Captionary 的数据处理方式发生变更时，我们会更新本政策，并在发布新版本时修订页面顶部的更新日期。',
-        contactP2: '公开支持与问题反馈：<a href="https://github.com/mxggle/captionary/issues">github.com/mxggle/captionary/issues</a>。',
-      },
     },
     'zh-TW': {
       ogAlt: 'Captionary 查詞卡解釋西班牙語字幕中的「cuenta」。',
@@ -1972,8 +1849,6 @@
       ogTitle: 'Captionary：在看劇時直接查整個片語',
       ogDesc:
         '支援 YouTube、Netflix 與 Apple TV+ 雙語字幕、整組片語查詢，以及由你自選的 AI 助教（ChatGPT 訂閱、自備 API 金鑰或本機模型）。免費使用。',
-      privacyTitle: '隱私權政策 · Captionary',
-      privacyDesc: 'Captionary Chrome 擴充功能如何處理字幕內容、學習資料以及選用的 AI 請求。',
       common: {
         skip: '跳至主要內容',
         brandAria: 'Captionary 首頁',
@@ -2159,62 +2034,6 @@
         finalP: '簡短的設定引導會詢問你想學的語言，並幫你連接 AI 助教（也可以先略過）。',
         ctaFooter: '免費加到 Chrome',
       },
-      privacyPage: {
-        h1: 'Captionary 隱私權<wbr>政策',
-        updated: '最後更新日期：2026 年 12 月 19 日。',
-        intro: 'Captionary 協助你透過影片字幕與閱讀材料學習外語。本政策說明擴充功能如何處理這些材料、你的學習資料以及選用的 AI 請求。',
-        storedH2: '儲存在<wbr>瀏覽器中的<wbr>資料',
-        storedP1:
-          'Captionary 會將設定、語言偏好、儲存的單字與片語、筆記、例句前後文、來源標題與網址、影片時間戳記、已設定的 AI 服務以及本機用量計數器儲存在瀏覽器的擴充功能本機儲存空間（extension storage）中。它也可能會在本機快取 AI 回答與已下載的詞頻列表。匯入的閱讀材料與側邊欄上下文會透過瀏覽器的工作階段儲存空間（session storage）在擴充功能頁面之間傳遞。閱讀器也會在本機儲存空間保留你最後開啟的文件（標題、網址、語言與內文），方便你隨時返回繼續閱讀；開啟另一份文件時會將其取代。',
-        storedP2:
-          '各服務商的 API 金鑰會單獨儲存在擴充功能的本機儲存空間中，不會包含在匯出的設定檔裡，僅在需要驗證請求時傳送給你所設定的服務商。一般網頁無法讀取擴充功能儲存空間，但本機儲存空間並非加密憑證保險箱，請妥善保護你的瀏覽器設定檔與裝置。',
-        storedP3:
-          'Captionary 不使用 Chrome 同步功能（Chrome Sync）同步上述資料。目前版本的擴充功能不包含由開發者營運的帳號服務、分析統計 SDK 或廣告整合。',
-        contentH2: '影片<wbr>與閱讀內容',
-        contentP1:
-          '在支援的影音網站上，Captionary 會讀取字幕軌道與播放資訊，以顯示字幕、查詢字詞並提供學習控制功能。當你主動在閱讀器中開啟某個網頁時，它會讀取所選取或可擷取的頁面文字、標題、網址與語言。它不會讀取 Chrome 的瀏覽紀錄資料庫。來源資訊可能會隨你儲存的單字或匯入的閱讀材料一併保留。',
-        contentP2:
-          '從本機影片儲存單字或台詞時，擴充功能會在本機記錄檔名、大小及修改時間，以便比對影片。Captionary 在播放過程中不會上傳你的影片檔案。若你針對本機檔案中的文字或字幕使用雲端 AI 功能，該段文字會傳送至你所設定的 AI 服務。',
-        requestsH2: '對其他服務<wbr>發出的請求',
-        requestsLi1: '影音平台及其字幕主機會收到取得你所學習之字幕所需的連線請求。',
-        requestsLi2: '維基詞典（Wiktionary）查詢預設為開啟。開啟期間，你查詢的單字或片語會傳送至 Wiktionary 以取得定義。',
-        requestsLi3: '啟用詞頻顏色標示或詞義提示時，Captionary 會從託管於 GitHub 的資料集下載對應語言的詞頻清單。',
-        requestsLi4: '當你點選外部字典或搜尋連結時，瀏覽器會開啟所選服務並將查詢字詞帶入網址中。',
-        requestsLi5: '發音功能使用瀏覽器的語音合成（speech-synthesis）語音。部分語音可能會透過線上服務處理，具體取決於所選語音與瀏覽器。',
-        requestsP: '這些外部服務可能會收到一般網路資訊（例如你的 IP 位址），並適用各自的隱私權政策。',
-        aiH2: '選用的 AI 功能',
-        aiP1: '預設不會設定任何雲端 AI 服務商。若你自行新增服務商並使用 AI 功能，Captionary 會將相關的單字、片語、句子、字幕文字、提示詞或對話傳送給該服務商。請求中也可能包含你選擇的語言與學習程度。視任務類型與你的隱私設定而定，請求可能包含鄰近的字幕行、現有翻譯或媒體標題。標題分享預設為開啟；在閱讀器中，標題即為網頁標題。「劇中」分頁預設為關閉；若你開啟它，並在影片中為某個人名或專有名詞打開它，該次請求還會附上本集提到它的字幕行（除非你選擇不防雷，否則只包含播放到目前位置之前的台詞）。延伸提問對話會包含近期對話紀錄；字幕翻譯則會分批傳送字幕行。',
-        aiP2: '若你選擇了備援服務商（fallback provider），當主服務商無法回答請求時（例如服務中斷、達到速率限制或用量上限），該請求會以相同內容改送往備援服務商。',
-        aiP3: '當你新增 AI 服務時，Captionary 會向 Chrome 請求存取該服務商網站的權限，並在你移除該服務時歸還權限（除非已設定的另一個服務也使用同一個網站）。',
-        aiP4: '自動解說、AI 字幕翻譯及 AI 詞義提示可以自動發出請求。AI 詞義提示會將含後續台詞的多行字幕分批傳送給你選擇的服務商。播放本機影片時，須逐檔允許自動使用 AI 才會自動發出這些請求。在學習私人材料前請先檢視你的設定；除非你有意為之，否則請避免將敏感個人資訊傳送給服務商。',
-        aiP5: '你可以更改解說的前後文範圍與標題分享設定、改選其他服務商、停用自動解說，或改用本機 AI 服務。受支援的 Chrome 裝置端 AI 與翻譯會在你的裝置上處理支援的任務（但初次設定可能需要下載模型或語言包）。localhost 服務商會透過你設定的本機服務執行；該服務是否會發出進一步的網路請求，取決於其自身的設定。',
-        aiP6: '各雲端服務商自行控制其資料保留、模型訓練、帳號與計費方式。Captionary 無法刪除服務商已經收到的資料。請參閱該服務商的政策與帳號控制項。',
-        chatgptH2: '選用的 ChatGPT 帳號登入',
-        chatgptP1:
-          '若你選擇使用 ChatGPT 登入，Captionary 會透過搭配 PKCE 的 OAuth 授權流程，在 auth.openai.com 開啟 OpenAI 的驗證頁面。它使用的是 OpenAI 為其 Codex 命令列工具公開發布的登入用戶端；OpenAI 並未針對其他應用程式公開此登入方式的文件，因此它可能會變更或停止運作。Captionary 與 OpenAI 無隸屬或合作關係，且 Captionary 絕不會看到你的 OpenAI 密碼。',
-        chatgptP2:
-          '登入流程會請求 openid、profile、email 與 offline_access 權限範圍。授權碼會透過登入分頁中觀察到的 localhost 回呼網址傳回，接著在 OpenAI 的權杖端點進行交換。Captionary 不會為了該回呼而啟動本機伺服器。讀取該回呼網址需要暫時存取 http://localhost 的權限；登入結束後 Captionary 會立即歸還該權限（除非你設定的本機 AI 服務也使用 localhost）。',
-        chatgptP3:
-          'Captionary 會將取得的存取權杖（access token）、重新整理權杖（refresh token）、到期時間、帳號／工作區識別碼，以及任何傳回的電子郵件、方案或帳號類型中繼資料，儲存在擴充功能本機儲存空間中獨立於匯出設定之外的鍵值下。權杖不會被同步，也不會包含在設定匯出檔中。電子郵件與方案可顯示於服務商設定頁面。目前的實作會透過 auth.openai.com 更新即將到期的存取權杖。',
-        chatgptP4:
-          '此服務商的 AI 請求與模型清單請求僅會傳送至 chatgpt.com/backend-api/codex，並在請求標頭中附帶存取權杖與帳號識別碼，同時以「originator: captionary」標頭向 OpenAI 標示 Captionary（針對 OpenAI 標記為 FedRAMP 的帳號則會附帶相應標頭）。這些請求不會附帶瀏覽器 Cookie。當你連接 ChatGPT 或測試連線時，Captionary 會發送一則簡短的測試請求（「Reply with the single word OK」），這會像一般請求一樣計入你方案的使用量。回應請求會將 store 設為 false；此請求參數並不保證 OpenAI 整體的資料保留作法。適用 OpenAI 的帳號條款、可用性、用量限制與隱私權作法。',
-        chatgptP5:
-          '登出會刪除本機儲存的權杖與帳號中繼資料，並保留該服務商項目及其對 chatgpt.com 與 auth.openai.com 的網站存取權，方便你再次登入。移除該服務商則會一併刪除權杖並歸還網站存取權。這兩項操作都不會呼叫伺服器端的權杖撤銷端點，也不會抹除 OpenAI 端的紀錄；若要同時在 OpenAI 端結束工作階段，請在 ChatGPT 的安全性設定中登出所有裝置。你也可以在 Chrome 中管理擴充功能的網站權限。',
-        purposeH2: '資料用途<wbr>與分享',
-        purposeP1:
-          'Captionary 僅使用此處所述的資料來提供語言學習功能。目前的擴充功能沒有資料販售、廣告或信用評分功能，也不會將你的學習資料傳送至開發者營運的後端伺服器。資料僅會透過上述的服務請求，以及你主動選擇使用的匯出或外部連結離開你的裝置。',
-        purposeP2: '從 Google API 收到的資訊之使用方式，將遵守《Chrome 線上應用程式商店使用者資料政策》（包含其中的「有限使用」規範）。',
-        retentionH2: '資料保留<wbr>與你的控制權',
-        retentionP1:
-          '儲存的單字與設定會保留在本機儲存空間中，直到你將其刪除、重設擴充功能資料，或移除瀏覽器設定檔或擴充功能為止。快取的 AI 回答具有可設定的保留期限，並可在設定中清除。下載的詞頻資料可能會保留在本機快取中。本機用量計數器可以重設。',
-        retentionP2:
-          '「設定 → 資料與備份」底下的「刪除所有資料」會移除設定、儲存的單字、AI 服務商連線、API 金鑰、ChatGPT 登入權杖、閱讀器最後開啟的文件、快取的 AI 回答以及下載的詞頻清單，並歸還授予 AI 服務的網站存取權。',
-        retentionP3:
-          '你可以刪除個別單字項目、移除 AI 服務商連線及其儲存的金鑰、清除快取的 AI 回答，以及使用擴充功能的資料重設控制項。在重設或解除安裝前，請先匯出任何你想保留的學習資料。匯出的檔案由你自行控管，擴充功能不會自動刪除。移除本機資料並不會移除第三方服務已經收到的資料。',
-        contactH2: '政策變更<wbr>與聯絡方式',
-        contactP1: '當 Captionary 的資料處理作法變更時，我們會更新本政策，並修訂上方的更新日期。',
-        contactP2: '公開支援聯絡管道：<a href="https://github.com/mxggle/captionary/issues">github.com/mxggle/captionary/issues</a>。',
-      },
     },
     ja: {
       ogAlt: 'スペイン語字幕の「cuenta」を解説する Captionary のカード。',
@@ -2224,8 +2043,6 @@
       ogTitle: 'Captionary：見ている動画のフレーズをまるごと調べる',
       ogDesc:
         'YouTube・Netflix・Apple TV+ の二言語字幕、熟語・フレーズ検索、ChatGPT や独自 API キー、ローカルモデルで動く AI チューター。無料。',
-      privacyTitle: 'プライバシーポリシー · Captionary',
-      privacyDesc: 'Captionary Chrome 拡張機能における字幕データ、学習データ、および任意の AI リクエストの取り扱いについて。',
       common: {
         skip: '本文へスキップ',
         brandAria: 'Captionary ホーム',
@@ -2422,68 +2239,6 @@
         finalP: '短いセットアップ画面で学習中の言語を選び、AI チューターを接続できます（あとで設定することも可能です）。',
         ctaFooter: 'Chrome に追加（無料）',
       },
-      privacyPage: {
-        h1: 'Captionary プライバシー<wbr>ポリシー',
-        updated: '最終更新日：2026年12月19日',
-        intro:
-          'Captionary は、動画の字幕や読み物から言語を学ぶための拡張機能です。本ポリシーでは、当拡張機能がそれらの教材、学習データ、および任意の AI リクエストをどのように取り扱うかを説明します。',
-        storedH2: 'ブラウザ内に<wbr>保存される<wbr>データ',
-        storedP1:
-          'Captionary は、設定、言語設定、保存した単語やフレーズ、メモ、文脈の例文、出典のタイトルと URL、動画のタイムスタンプ、設定済みの AI サービス、およびローカルの利用カウンターをお使いのブラウザの拡張機能ストレージ（extension storage）に保存します。また、AI の回答やダウンロードした単語頻度リストをローカルにキャッシュする場合があります。インポートした読み物やサイドパネルの文脈情報は、ブラウザのセッションストレージ（session storage）を使って拡張機能のページ間で受け渡されます。リーダー機能は、最後に開いたドキュメント（タイトル、アドレス、言語、本文）をローカルの拡張機能ストレージに保持し、いつでも続きから読めるようにします（別のドキュメントを開くと上書きされます）。',
-        storedP2:
-          '各プロバイダーの API キーはローカルの拡張機能ストレージに個別に保存されます。設定のエクスポートには含まれず、リクエストの認証に必要な場合にのみ設定したプロバイダーへ送信されます。通常のウェブページから拡張機能ストレージを読み取ることはできませんが、ローカルストレージは暗号化された資格情報保管庫ではありません。ブラウザのプロファイルと端末の管理にはご注意ください。',
-        storedP3:
-          'Captionary はこれらのデータに Chrome 同期（Chrome Sync）を使用しません。現在の拡張機能には、開発者が運営するアカウントサービス、アクセス解析 SDK、広告の組み込みはありません。',
-        contentH2: '動画および<wbr>読み物の<wbr>コンテンツ',
-        contentP1:
-          '対応する動画サイトにおいて、Captionary は字幕トラックと再生情報を読み取り、字幕の表示、単語の検索、学習用コントロールの提供を行います。リーダーで明示的にページを開いた場合は、選択されたテキストまたは読み取り可能な本文、タイトル、URL、言語を読み取ります。Chrome の閲覧履歴データベースを読み取ることはありません。出典情報は、保存した語彙やインポートした読み物とともに保持される場合があります。',
-        contentP2:
-          'ローカル動画の単語や字幕を保存すると、動画を識別するためにファイル名、サイズ、更新日時が端末に保存されます。再生に伴って Captionary が動画ファイルを外部へアップロードすることはありません。ローカルファイルのテキストや字幕に対してクラウド AI を使用した場合、そのテキストは設定した AI サービスへ送信されます。',
-        requestsH2: '外部サービスへの<wbr>リクエスト',
-        requestsLi1: '動画プラットフォームおよびその字幕配信サーバーには、学習する字幕を取得するために必要な通信リクエストが送信されます。',
-        requestsLi2:
-          'Wiktionary（ウィクショナリー）検索は初期設定でオンになっています。有効な間、調べた単語やフレーズは定義を取得するため Wiktionary に送信されます。',
-        requestsLi3:
-          '単語の頻度による色分けや語義のヒントを有効にすると、Captionary は GitHub 上でホストされているデータセットから該当言語の頻度リストをダウンロードします。',
-        requestsLi4: '外部の辞書や検索リンクを選択した場合、検索語句を URL に含めて該当サービスを開きます。',
-        requestsLi5:
-          '発音の読み上げにはブラウザの音声合成（speech-synthesis）機能を使用します。一部の音声はオンラインサービスを利用する場合があり、処理方法は選択した音声とブラウザに依存します。',
-        requestsP:
-          'これらのサービスは IP アドレスなどの通常のネットワーク情報を受け取る可能性があり、各サービスのプライバシーポリシーが適用されます。',
-        aiH2: '任意の&nbsp;AI&nbsp;機能',
-        aiP1: '初期設定ではクラウド AI プロバイダーは設定されていません。プロバイダーを追加して AI 機能を使用すると、Captionary は該当する単語、フレーズ、文、字幕テキスト、プロンプト、またはチャット内容をそのプロバイダーに送信します。リクエストには選択した言語や学習レベルも含まれる場合があります。タスクの種類やプライバシー設定に応じて、前後の字幕行、既存の翻訳、メディアのタイトルが含まれることがあります。タイトルの共有は初期設定でオンになっています（リーダーではウェブページのタイトルが該当します）。「作中」タブは初期設定でオフです。オンにして動画内の人名や用語でタブを開くと、そのリクエストにはこのエピソードでその語が出てくる字幕行も含まれます（ネタバレを許可しない限り、再生位置までのセリフのみ）。追加質問チャットには直近のやり取りが含まれ、字幕翻訳では字幕行がまとめて送信されます。',
-        aiP2: '予備のプロバイダー（フォールバック）を設定している場合、メインのプロバイダーが応答できないリクエスト（障害、レート制限、利用上限など）は、同じ内容のまま予備のプロバイダーへ送信されます。',
-        aiP3: 'Captionary は AI サービスを追加する際にそのサイトへのアクセス許可を Chrome に求め、サービスを削除すると（別の設定済みサービスが同じサイトを使用していない限り）そのアクセス権を返上します。',
-        aiP4: '自動解説、AI 字幕翻訳、AI による語義のヒントでは自動的にリクエストが発生します。AI による語義のヒントは、これから再生される部分を含む複数行の字幕をまとめて選択したサービスに送信します。ローカル動画の場合、ファイルごとに AI の自動利用を許可する必要があります。プライベートな教材で学習する前に設定をご確認ください。意図しない限り、機密性の高い個人情報をプロバイダーへ送信しないようご注意ください。',
-        aiP5: '解説に含める文脈の範囲やタイトル共有の設定の変更、別のプロバイダーへの切り替え、自動解説の無効化、またはローカル AI サービスの利用が可能です。対応する Chrome のオンデバイス AI および翻訳機能は端末上でタスクを処理します（初回セットアップ時にモデルや言語パックのダウンロードが必要な場合があります）。localhost プロバイダーはご自身が設定したローカルサービス経由で動作し、さらに外部へ通信するかどうかはそのサービス側の設定に依存します。',
-        aiP6: 'データの保持、モデル学習への利用、アカウント管理、課金に関する運用は各クラウドプロバイダーが管理しています。プロバイダーがすでに受け取ったデータを Captionary から削除することはできません。各プロバイダーのポリシーとアカウント設定をご確認ください。',
-        chatgptH2: '任意の ChatGPT&nbsp;アカウント<wbr>サインイン',
-        chatgptP1:
-          'ChatGPT サインインを選択すると、Captionary は PKCE を用いた OAuth 認可フローにより auth.openai.com の OpenAI 認証ページを開きます。これには OpenAI が Codex コマンドラインツール向けに公開しているパブリッククライアントを使用します。OpenAI はこのサインイン方式を他のアプリ向けに公式文書化していないため、仕様が変更されたり動作しなくなったりする可能性があります。Captionary は OpenAI と提携・承認関係になく、OpenAI のパスワードを知ることもありません。',
-        chatgptP2:
-          'サインインでは openid、profile、email、offline_access のスコープを要求します。認可コードはサインインタブ内で検知される localhost のコールバック URL を通じて返され、OpenAI のトークンエンドポイントで交換されます。このコールバックのために Captionary がローカルサーバーを起動することはありません。コールバックアドレスの読み取りには http://localhost への一時的なアクセス権が必要ですが、サインインが完了すると（localhost を使うローカル AI サービスを設定していない限り）ただちにアクセス権を返上します。',
-        chatgptP3:
-          'Captionary は取得したアクセストークン、リフレッシュトークン、有効期限、アカウント／ワークスペース識別子、および返されたメールアドレス、プラン、アカウント種別のメタデータを、エクスポート対象の設定とは別のキーでローカル拡張機能ストレージに保存します。トークンは同期されず、設定のエクスポートにも含まれません。メールアドレスとプランはプロバイダー設定画面に表示される場合があります。現在の実装では、期限切れが近いアクセストークンを auth.openai.com 経由で更新します。',
-        chatgptP4:
-          'このプロバイダー向けの AI リクエストおよびモデル一覧リクエストは chatgpt.com/backend-api/codex のみに送信され、リクエストヘッダーにアクセストークンとアカウント識別子を含めます。また、「originator: captionary」ヘッダーによって Captionary からの通信であることを OpenAI に示します（OpenAI が FedRAMP アカウントとしてマークしている場合はその旨のヘッダーも付与されます）。これらのリクエストにはブラウザの Cookie は含まれません。ChatGPT の接続時や接続テスト時には、短いテストリクエスト（「Reply with the single word OK」）を1回送信し、これも他のリクエストと同様にプランの利用枠にカウントされます。応答リクエストでは store パラメータを false に設定しますが、これは OpenAI 全体のデータ保持方針を保証するものではありません。OpenAI の利用規約、可用性、利用制限、プライバシー慣行が適用されます。',
-        chatgptP5:
-          'サインアウトするとローカルに保存されたトークンとアカウントメタデータが削除されますが、再度サインインできるようプロバイダー項目および chatgpt.com と auth.openai.com へのアクセス権は維持されます。プロバイダー自体を削除すると、トークンが削除されると同時にサイトへのアクセス権も返上されます。いずれの操作もサーバー側のトークン失効エンドポイントを呼び出したり OpenAI 側の記録を消去したりするものではありません。OpenAI 側でもセッションを終了するには、ChatGPT のセキュリティ設定からすべての端末でログアウトしてください。Chrome の拡張機能設定からサイトのアクセス権限を管理することもできます。',
-        purposeH2: 'データの<wbr>利用目的と<wbr>共有',
-        purposeP1:
-          'Captionary はここに記載されたデータを語学学習機能の提供のためにのみ使用します。現在の拡張機能にはデータの販売、広告、信用スコアリング機能はなく、学習データを開発者が運営するバックエンドへ送信することもありません。データが端末の外に出るのは、上記のサービスリクエスト、およびご自身で選択したエクスポートや外部リンクを利用する場合に限られます。',
-        purposeP2:
-          'Google API から受け取った情報の利用は、Limited Use（限定使用）の要件を含め、Chrome ウェブストアのユーザーデータポリシーに準拠します。',
-        retentionH2: 'データの<wbr>保持と<wbr>管理方法',
-        retentionP1:
-          '保存した語彙と設定は、削除するか、拡張機能データをリセットするか、ブラウザプロファイルまたは拡張機能を削除するまでローカルストレージに残ります。キャッシュされた AI の回答には保持期間を設定でき、設定画面からいつでも消去できます。ダウンロードした単語頻度データはローカルにキャッシュとして残る場合があります。ローカルの利用カウンターもリセット可能です。',
-        retentionP2:
-          '「設定 → データとバックアップ」にある「すべて削除」を実行すると、設定、保存した語彙、AI プロバイダー接続、API キー、ChatGPT サインイントークン、リーダーの最終ドキュメント、AI 回答キャッシュ、ダウンロード済みの単語頻度リストがすべて削除され、AI サービス用に付与されたサイトアクセス権も返上されます。',
-        retentionP3:
-          '保存した語彙の個別削除、AI プロバイダー接続と保存済みキーの削除、AI 回答キャッシュの消去、データリセット機能の利用が可能です。リセットやアンインストールの前に、残しておきたい学習データはエクスポートしてください。エクスポートしたファイルはご自身の管理下に置かれ、拡張機能が自動的に削除することはありません。ローカルデータを削除しても、第三者サービスがすでに受け取ったデータは削除されません。',
-        contactH2: '変更および<wbr>連絡先',
-        contactP1: 'Captionary のデータ取り扱いに変更があった場合は本ポリシーを更新し、新バージョンの公開時に更新日を改訂します。',
-        contactP2: '公開サポート窓口：<a href="https://github.com/mxggle/captionary/issues">github.com/mxggle/captionary/issues</a>',
-      },
     },
     'es': {
       indexTitle: 'Captionary · Aprende idiomas con YouTube, Netflix y Apple TV+',
@@ -2501,7 +2256,7 @@
         navFaq: 'Preguntas',
         langAria: 'Idioma de la página',
         ctaHeader: 'Añadir a Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Código en GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Informar de un problema</a> · <a href="privacy.html" data-preserve-lang>Privacidad (en inglés)</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Código en GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Informar de un problema</a> · <a href="privacy.html" data-preserve-lang>Privacidad</a>',
         footFine: 'Captionary es independiente. No tiene relación con YouTube, Netflix, Apple ni Dioco (Language Reactor), ni cuenta con su respaldo. Las marcas pertenecen a sus titulares.',
       },
       index: {
@@ -2667,7 +2422,7 @@
         navFaq: 'FAQ',
         langAria: 'Langue de la page',
         ctaHeader: 'Ajouter à Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Code sur GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Signaler un problème</a> · <a href="privacy.html" data-preserve-lang>Confidentialité (en anglais)</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Code sur GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Signaler un problème</a> · <a href="privacy.html" data-preserve-lang>Confidentialité</a>',
         footFine: 'Captionary est indépendant, sans affiliation ni parrainage de YouTube, Netflix, Apple ou Dioco (Language Reactor). Les marques appartiennent à leurs propriétaires respectifs.',
       },
       index: {
@@ -2833,7 +2588,7 @@
         navFaq: 'FAQ',
         langAria: 'Seitensprache',
         ctaHeader: 'Für Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Code auf GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Problem melden</a> · <a href="privacy.html" data-preserve-lang>Datenschutz (Englisch)</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Code auf GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Problem melden</a> · <a href="privacy.html" data-preserve-lang>Datenschutz</a>',
         footFine: 'Captionary ist unabhängig und wird weder von YouTube, Netflix, Apple noch von Dioco (Language Reactor) unterstützt oder betrieben. Alle Marken gehören ihren jeweiligen Inhabern.',
       },
       index: {
@@ -2999,7 +2754,7 @@
         navFaq: 'Dúvidas',
         langAria: 'Idioma da página',
         ctaHeader: 'Usar no Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Código no GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Relatar problema</a> · <a href="privacy.html" data-preserve-lang>Privacidade (em inglês)</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Código no GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Relatar problema</a> · <a href="privacy.html" data-preserve-lang>Privacidade</a>',
         footFine: 'O Captionary é independente e não tem vínculo nem apoio do YouTube, Netflix, Apple ou Dioco (Language Reactor). As marcas pertencem aos respectivos titulares.',
       },
       index: {
@@ -3165,7 +2920,7 @@
         navFaq: '자주 묻는 질문',
         langAria: '페이지 언어',
         ctaHeader: 'Chrome에 추가',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">GitHub 코드</a> · <a href="https://github.com/mxggle/captionary/issues">문제 신고</a> · <a href="privacy.html" data-preserve-lang>개인정보 처리방침(영문)</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">GitHub 코드</a> · <a href="https://github.com/mxggle/captionary/issues">문제 신고</a> · <a href="privacy.html" data-preserve-lang>개인정보 처리방침</a>',
         footFine: 'Captionary는 독립적인 확장 프로그램으로 YouTube, Netflix, Apple, Dioco(Language Reactor)와 제휴하거나 이들의 후원을 받지 않습니다. 상표권은 각 소유자에게 있습니다.',
       },
       index: {
@@ -3331,7 +3086,7 @@
         navFaq: 'FAQ',
         langAria: 'Lingua della pagina',
         ctaHeader: 'Aggiungi a Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Codice su GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Segnala un problema</a> · <a href="privacy.html" data-preserve-lang>Privacy (in inglese)</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Codice su GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Segnala un problema</a> · <a href="privacy.html" data-preserve-lang>Privacy</a>',
         footFine: 'Captionary è un progetto indipendente, senza affiliazioni né sponsorizzazioni da parte di YouTube, Netflix, Apple o Dioco (Language Reactor). I marchi appartengono ai rispettivi titolari.',
       },
       index: {
@@ -3497,7 +3252,7 @@
         navFaq: 'Tanya jawab',
         langAria: 'Bahasa halaman',
         ctaHeader: 'Tambahkan ke Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Kode di GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Laporkan masalah</a> · <a href="privacy.html" data-preserve-lang>Privasi (bahasa Inggris)</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Kode di GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Laporkan masalah</a> · <a href="privacy.html" data-preserve-lang>Privasi</a>',
         footFine: 'Captionary adalah proyek independen yang tidak berafiliasi dengan atau disponsori oleh YouTube, Netflix, Apple, maupun Dioco (Language Reactor). Setiap merek dagang adalah milik pemegangnya.',
       },
       index: {
@@ -3654,10 +3409,9 @@
     const pack = PAGE_STRINGS[validLang] || PAGE_STRINGS.en;
     const isPrivacy = document.body.dataset.page === 'privacy';
 
-    // The privacy policy is available in four languages. Keep the selected navigation
-    // language, but identify and index the English article when there is no translation.
-    const contentLang = isPrivacy && !pack.privacyPage ? 'en' : validLang;
-    const content = PAGE_STRINGS[contentLang];
+    const policy = isPrivacy ? window.CaptionaryPrivacy?.[validLang] : null;
+    // Keep the static English policy visible if the policy script failed to load.
+    const contentLang = isPrivacy && !policy ? 'en' : validLang;
     document.documentElement.lang = validLang;
     if (isPrivacy) document.querySelector('article.legal').lang = contentLang;
 
@@ -3677,14 +3431,15 @@
     }
 
     // Update <title> and <meta> tags
-    document.title = isPrivacy ? content.privacyTitle : pack.indexTitle;
+    const title = isPrivacy ? policy?.privacyTitle : pack.indexTitle;
+    if (title) document.title = title;
     const setMeta = (sel, val) => {
       const el = document.querySelector(sel);
       if (el && val) el.setAttribute('content', val);
     };
-    setMeta('meta[name="description"]', isPrivacy ? content.privacyDesc : pack.indexDesc);
-    setMeta('meta[property="og:title"]', isPrivacy ? content.privacyTitle : pack.ogTitle);
-    setMeta('meta[property="og:description"]', isPrivacy ? content.privacyDesc : pack.ogDesc);
+    setMeta('meta[name="description"]', isPrivacy ? policy?.privacyDesc : pack.indexDesc);
+    setMeta('meta[property="og:title"]', isPrivacy ? policy?.privacyTitle : pack.ogTitle);
+    setMeta('meta[property="og:description"]', isPrivacy ? policy?.privacyDesc : pack.ogDesc);
 
     // Each language's URL (?lang=, as in the hreflang links) is its own canonical page.
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -3698,20 +3453,20 @@
       } catch (_) {}
     }
     setMeta('meta[property="og:locale"]', OG_LOCALES[contentLang]);
-    setMeta('meta[property="og:image:alt"]', content.ogAlt || defaultImageAlt);
+    setMeta('meta[property="og:image:alt"]', pack.ogAlt || defaultImageAlt);
     const structured = document.querySelector('script[type="application/ld+json"]');
     if (structured) {
       const data = JSON.parse(structured.textContent);
-      structured.textContent = JSON.stringify({ ...data, inLanguage: contentLang, description: content.indexDesc });
+      structured.textContent = JSON.stringify({ ...data, inLanguage: contentLang, description: pack.indexDesc });
     }
-    const alternates = SUPPORTED.filter((l) => l !== contentLang && (!isPrivacy || PAGE_STRINGS[l].privacyPage));
+    const alternates = SUPPORTED.filter((l) => l !== contentLang);
     document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((el, i) => {
       el.setAttribute('content', OG_LOCALES[alternates[i]]);
     });
 
     const lookup = (key) => {
       if (key in pack.common) return pack.common[key];
-      const pageDict = isPrivacy ? content.privacyPage : pack.index;
+      const pageDict = isPrivacy ? policy : pack.index;
       if (pageDict && key in pageDict) return pageDict[key];
       return null;
     };
@@ -3734,6 +3489,7 @@
     // Update internal links that should preserve ?lang=
     document.querySelectorAll('a[data-preserve-lang]').forEach((a) => {
       const rawHref = a.getAttribute('href');
+      if (isPrivacy && rawHref === 'privacy.html') a.setAttribute('aria-current', 'page');
       if (!rawHref) return;
       const [baseAndQuery, hashPart] = rawHref.split('#');
       const [basePath] = baseAndQuery.split('?');

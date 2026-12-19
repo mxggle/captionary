@@ -1465,6 +1465,7 @@ kbd {
 /* ---------- privacy policy ---------- */
 .legal {
   padding-block: clamp(40px, 5vw, 72px) var(--band-pad);
+  overflow-wrap: anywhere;
 }
 .legal > * {
   max-width: 46rem;
@@ -1473,6 +1474,12 @@ kbd {
   font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
+}
+/* Fit the German compound “Datenschutzerklärung” on one line on narrow phones. */
+@media (max-width: 414px) {
+  .legal h1:lang(de) {
+    font-size: clamp(1.75rem, 8.5vw, 2.2rem);
+  }
 }
 .legal h2 {
   margin-top: 2.4em;

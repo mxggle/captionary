@@ -24,9 +24,9 @@ python3 -m http.server 4178 --directory site
   marks them). The item is private until it's published, so the link 404s until then.
 - **Domain.** Canonical, Open Graph URL, and the absolute share-image URL now use `captionary.nihongo.day`.
   The homepage and `privacy.html` URLs are saved in the Chrome Web Store submission.
-- **Privacy policy.** `privacy.html` is the text of `docs/chrome-web-store/privacy-policy.md`, linked from both
-  footers, with the GitHub issues page as the public contact. Edit the Markdown file and the page together and
-  change the "Last updated" date when the policy changes.
+- **Privacy policy.** Keep `docs/chrome-web-store/privacy-policy.md`, the English fallback in `privacy.html`,
+  and all translations in `privacy.js` in sync. Change the date in each version when data practices change.
+  The GitHub issues page is the public contact.
 
 ## Deploying to Vercel
 
@@ -67,10 +67,10 @@ saved in `localStorage` under `captionary-site-lang`, then `navigator.languages`
 Regional variants such as `fr-CA`, `pt_PT`, and `zh-HK` map to the corresponding site language.
 Non-English pages use `i18n-pending` until translated (2.5 seconds at most).
 
-List each translated homepage in `sitemap.xml`, the language selectors, and the homepage's
-`hreflang` and Open Graph alternates. The privacy policy is available in English, Simplified Chinese,
-Traditional Chinese and Japanese. For other locales, the footer labels the English policy explicitly.
-The privacy page keeps the chosen navigation language and uses the English article and canonical URL.
+The homepage and privacy policy support the same 11 languages. Only `privacy.html` loads
+`privacy.js`, before `i18n.js`. Each policy includes the page title, description and article text.
+Keep the language selectors, `hreflang` and Open Graph alternates on both pages in sync with
+`sitemap.xml`. Test a direct link, a language change, a reload and a round trip through the footer.
 
 CJK headings use `word-break: keep-all`, so they only break at spaces, punctuation and the `<wbr>`s in
 their strings. When you change a Chinese or Japanese heading, put a `<wbr>` between its phrases and check
