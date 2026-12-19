@@ -3,29 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <script>
-      // Pick the page language before the first paint, the same way detectLang() in i18n.js does
-      // (?lang=, then the saved choice, then the browser's languages); keep the two in step. A
-      // non-English page stays hidden until i18n.js has put the text in (see .i18n-pending).
-      (() => {
-        const norm = (raw) => {
-          const s = String(raw || '').trim().toLowerCase();
-          if (s === 'en' || s.startsWith('en-')) return 'en';
-          if (s === 'ja' || s.startsWith('ja-')) return 'ja';
-          if (/^zh-(mo$|hant)|-tw|-hk/.test(s)) return 'zh-TW';
-          if (s === 'zh' || s.startsWith('zh-')) return 'zh-CN';
-          return null;
-        };
-        let lang = null;
-        try {
-          lang = norm(new URLSearchParams(location.search).get('lang')) || norm(localStorage.getItem('captionary-site-lang'));
-        } catch (_) {}
-        const navs = navigator.languages?.length ? navigator.languages : [navigator.language];
-        if (!lang) lang = navs.map(norm).find(Boolean) || 'en';
-        document.documentElement.lang = lang;
-        if (lang !== 'en') document.documentElement.classList.add('i18n-pending');
-      })();
-    </script>
+    <script src="language.js"></script>
     <title>Captionary: learn languages from YouTube, Netflix and Apple TV+</title>
     <meta
       name="description"
@@ -43,12 +21,26 @@
     <link rel="alternate" hreflang="ja" href="https://captionary.nihongo.day/?lang=ja" />
     <link rel="alternate" hreflang="zh-CN" href="https://captionary.nihongo.day/?lang=zh-CN" />
     <link rel="alternate" hreflang="zh-TW" href="https://captionary.nihongo.day/?lang=zh-TW" />
+    <link rel="alternate" hreflang="es" href="https://captionary.nihongo.day/?lang=es" />
+    <link rel="alternate" hreflang="fr" href="https://captionary.nihongo.day/?lang=fr" />
+    <link rel="alternate" hreflang="de" href="https://captionary.nihongo.day/?lang=de" />
+    <link rel="alternate" hreflang="pt-BR" href="https://captionary.nihongo.day/?lang=pt-BR" />
+    <link rel="alternate" hreflang="ko" href="https://captionary.nihongo.day/?lang=ko" />
+    <link rel="alternate" hreflang="it" href="https://captionary.nihongo.day/?lang=it" />
+    <link rel="alternate" hreflang="id" href="https://captionary.nihongo.day/?lang=id" />
     <link rel="alternate" hreflang="x-default" href="https://captionary.nihongo.day/" />
     <meta property="og:url" content="https://captionary.nihongo.day/" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="id_ID" />
     <meta property="og:image" content="https://captionary.nihongo.day/og.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -194,6 +186,13 @@
             <option value="zh-CN" lang="zh-CN">简体中文</option>
             <option value="zh-TW" lang="zh-TW">繁體中文</option>
             <option value="ja" lang="ja">日本語</option>
+            <option value="es" lang="es">Español</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="it" lang="it">Italiano</option>
+            <option value="id" lang="id">Bahasa Indonesia</option>
           </select>
           <a
             class="btn btn-primary btn-sm"

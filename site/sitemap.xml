@@ -4,6 +4,36 @@
     <loc>https://captionary.nihongo.day/</loc>
   </url>
   <url>
+    <loc>https://captionary.nihongo.day/?lang=zh-CN</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=zh-TW</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=ja</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=es</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=fr</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=de</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=pt-BR</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=ko</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=it</loc>
+  </url>
+  <url>
+    <loc>https://captionary.nihongo.day/?lang=id</loc>
+  </url>
+  <url>
     <loc>https://captionary.nihongo.day/privacy.html</loc>
   </url>
 </urlset>

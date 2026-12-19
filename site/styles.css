@@ -155,6 +155,9 @@
 :lang(ja) {
   --font-cjk: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP';
 }
+:lang(ko) {
+  --font-cjk: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR';
+}
 :root,
 [lang] {
   --font-display: 'Bricolage Grotesque', 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', var(--font-cjk), sans-serif;
@@ -199,7 +202,7 @@ h3 {
 }
 /* CJK headings break only between phrases: at spaces, after punctuation and at the <wbr>s placed in
    the strings (i18n.js), never inside a word. break-word is the last resort on very narrow screens. */
-:is(:lang(zh), :lang(ja)) :is(h1, h2, h3) {
+:is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3) {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -207,7 +210,7 @@ h3 {
   line-break: strict;
 }
 /* no synthetic italics on CJK: emphasis in Chinese and Japanese is weight, not slant */
-:is(i, em):is(:lang(zh), :lang(ja)) {
+:is(i, em):is(:lang(zh), :lang(ja), :lang(ko)) {
   font-style: normal;
   font-weight: 600;
 }
@@ -457,6 +460,7 @@ kbd {
 }
 :lang(zh-CN) .hero h1,
 :lang(zh-TW) .hero h1,
+:lang(ko) .hero h1,
 :lang(ja) .hero h1 {
   max-width: 22ch;
   line-height: 1.18;
@@ -464,18 +468,22 @@ kbd {
 }
 :lang(zh-CN) .band h2,
 :lang(zh-TW) .band h2,
+:lang(ko) .band h2,
 :lang(ja) .band h2,
 :lang(zh-CN) .final h2,
 :lang(zh-TW) .final h2,
+:lang(ko) .final h2,
 :lang(ja) .final h2,
 :lang(zh-CN) .legal h1,
 :lang(zh-TW) .legal h1,
+:lang(ko) .legal h1,
 :lang(ja) .legal h1 {
   line-height: 1.22;
   letter-spacing: -0.01em;
 }
 :lang(zh-CN) body,
 :lang(zh-TW) body,
+:lang(ko) body,
 :lang(ja) body {
   line-height: 1.7;
 }
@@ -860,6 +868,7 @@ kbd {
 }
 .lk-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 2px;
   padding: 0 8px;
@@ -1044,15 +1053,19 @@ kbd {
 }
 :lang(zh-CN) .gloss-rows dt,
 :lang(zh-TW) .gloss-rows dt,
+:lang(ko) .gloss-rows dt,
 :lang(ja) .gloss-rows dt,
 :lang(zh-CN) .panel-label,
 :lang(zh-TW) .panel-label,
+:lang(ko) .panel-label,
 :lang(ja) .panel-label,
 :lang(zh-CN) .v-tag,
 :lang(zh-TW) .v-tag,
+:lang(ko) .v-tag,
 :lang(ja) .v-tag,
 :lang(zh-CN) .mark,
 :lang(zh-TW) .mark,
+:lang(ko) .mark,
 :lang(ja) .mark {
   font-family: var(--font-sans);
   letter-spacing: 0.02em;
@@ -1593,7 +1606,7 @@ kbd {
   }
 }
 /* below this the header's store button no longer fits; the hero's own button follows right after */
-@media (max-width: 439px) {
+@media (max-width: 539px) {
   .head-end .btn {
     display: none;
   }
@@ -1622,12 +1635,20 @@ kbd {
     gap: 8px;
   }
   .lang-select {
+    max-width: 44vw;
     padding: 0 24px 0 9px;
     font-size: 0.8125rem;
   }
   .grid3 {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
+  }
+  .btn-lg {
+    max-width: 100%;
+    padding-inline: 12px;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
   }
   .cta-row .btn {
     width: 100%;
@@ -1693,6 +1714,17 @@ kbd {
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+}
+
+@media (max-width: 375px) {
+  .brand {
+    gap: 6px;
+    font-size: 1.125rem;
+  }
+  .lk-btn {
+    gap: 4px;
+    padding-inline: 5px;
   }
 }
 

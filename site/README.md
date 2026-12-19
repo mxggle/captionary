@@ -49,22 +49,28 @@ section intro when you do. Captionary claims follow the main README; update both
 
 ## Hero demo
 
-`demo.js` holds the two sample lines (Spanish, Japanese) with hand-written glosses and explanations. It
+`demo.js` uses Spanish and Japanese samples with hand-written glosses and explanations from `i18n.js`. It
 mirrors the extension's native look-up card: Save / Known / Explain, the "Phrase" suggestion the tutor
 makes, and saving under the dictionary form. Keep it in step with `src/content/ui/LookupCard.tsx` when
 the card changes.
 
 ## Localization
 
-`i18n.js` provides client-side localization for `index.html`, `privacy.html`, and `demo.js` in English (`en`),
-Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), and Japanese (`ja`). It supports `?lang=` URL
-parameters (including aliases like `zh` and `zh-HK`), persists the user's choice in `localStorage`
-(`captionary-site-lang`), and falls back to `navigator.languages` when no explicit choice is set.
+`i18n.js` provides 11 languages for the homepage, navigation, demo explanations and controls.
+The supported locales are English (`en`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`),
+Japanese (`ja`), Spanish (`es`), French (`fr`), German (`de`), Brazilian Portuguese (`pt-BR`),
+Korean (`ko`), Italian (`it`) and Indonesian (`id`). The Spanish and Japanese study lines stay in
+their original language. Keep `PAGE_STRINGS` and `DEMO_TRANSLATIONS` in sync for every locale.
 
-A small inline script in each page's `<head>` repeats that detection before the first paint: it sets
-`<html lang>` and, for a non-English page, the `i18n-pending` class that keeps the page hidden until
-`i18n.js` has put the text in (2.5 s at most). Change it together with `detectLang()`. Each language's
-`?lang=` URL is listed as an `hreflang` alternate, and `i18n.js` points the canonical link at it.
+Both pages load `language.js` before first paint. It checks the `?lang=` parameter, then the choice
+saved in `localStorage` under `captionary-site-lang`, then `navigator.languages`, defaulting to English.
+Regional variants such as `fr-CA`, `pt_PT`, and `zh-HK` map to the corresponding site language.
+Non-English pages use `i18n-pending` until translated (2.5 seconds at most).
+
+List each translated homepage in `sitemap.xml`, the language selectors, and the homepage's
+`hreflang` and Open Graph alternates. The privacy policy is available in English, Simplified Chinese,
+Traditional Chinese and Japanese. For other locales, the footer labels the English policy explicitly.
+The privacy page keeps the chosen navigation language and uses the English article and canonical URL.
 
 CJK headings use `word-break: keep-all`, so they only break at spaces, punctuation and the `<wbr>`s in
 their strings. When you change a Chinese or Japanese heading, put a `<wbr>` between its phrases and check

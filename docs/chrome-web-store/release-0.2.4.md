@@ -1,6 +1,8 @@
 # Captionary 0.2.4 release candidate
 
-Prepared for Chrome Web Store review with manual publishing. The multilingual rebuild below supersedes the initial draft.
+Submitted the multilingual build from `8b9e01d` for Chrome Web Store review on December 19, 2026 (JST). Automatic publishing was disabled. The dashboard showed 0.2.4 awaiting review and 0.2.3 still published. The receipt gives 30 days after approval to publish manually.
+
+Before submission, all 11 saved listings were reopened to verify the localized descriptions and the order of five distinct screenshots per language. The multilingual build below supersedes the initial draft.
 
 ## Changes since 0.2.3
 
