@@ -27,7 +27,7 @@
       speech: 'es-ES',
       hint: 'Try it. Click a word in the top line, or drag across “se dio cuenta”.',
       translation: 'In the end, my brother realized I was right.',
-      start: 6,
+      startPhrase: 'cuenta',
       line: [
         W('Al', 'contraction', 'to the; at the', 'A contraction of *a* + *el*. With *final* it makes *al final*, “in the end”.', {
           chunk: 'alfinal',
@@ -115,7 +115,7 @@
       speech: 'ja-JP',
       hint: 'Try it. Click a word in the top line, or drag across “気がついたら”.',
       translation: 'Before I knew it, it was already morning.',
-      start: 0,
+      startPhrase: 'kigatsuku',
       line: [
         W(
           '気',
@@ -191,11 +191,13 @@
   const card = $('lk');
   const live = $('lk-live');
   const hint = $('demo-hint');
-  if (!demo || !player || !orig || !trLine || !card) return;
+  const modes = demo?.querySelector('.demo-modes');
+  if (!demo || !player || !orig || !trLine || !card || !modes) return;
 
   const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
   const state = {
-    lang: 'es',
+    lang: getSiteLang() === 'es' ? 'ja' : 'es',
+    mode: 'full',
     sel: null, // [first, last] word index
     fromChunk: false,
     entry: null,
@@ -206,6 +208,9 @@
   let words = []; // word objects for the current line, in order
   let buttons = []; // their buttons
   let gaps = []; // the text between words
+  const gloss = document.createElement('button');
+  gloss.type = 'button';
+  gloss.className = 'phrase-hint';
 
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // *term* is a word of the sample line, in its language; _word_ is stress in the page's own language.
@@ -219,11 +224,18 @@
   function renderLine() {
     const pack = getPack();
     const d = pack[state.lang];
+    if (live) live.textContent = '';
     orig.lang = d.lang;
+    player.dataset.sample = d.lang;
+    $('example-translation').textContent = pack.ja.translation;
     orig.textContent = '';
     words = [];
     buttons = [];
     gaps = [];
+    const { range, tr, brief = tr } = d.phrases[d.startPhrase];
+    const phrase = document.createElement('span');
+    phrase.className = 'sample-phrase';
+    const phraseWords = phrase.appendChild(document.createElement('span'));
     for (const part of d.line) {
       if (typeof part === 'string') {
         // The text between two words, so a selection or an underline can run across it.
@@ -232,7 +244,13 @@
         g.textContent = part;
         g.dataset.after = String(words.length - 1);
         gaps.push(g);
-        orig.append(g);
+        const inPhrase = words.length > range[0] && words.length <= range[1];
+        if (words.length === range[1] + 1 && part === '、') {
+          // Keep the Japanese comma on the same line as its phrase, outside the underline.
+          const run = orig.appendChild(document.createElement('span'));
+          run.className = 'phrase-run';
+          run.append(phrase, g);
+        } else (inPhrase ? phraseWords : orig).append(g);
         continue;
       }
       const i = words.length;
@@ -243,8 +261,13 @@
       b.dataset.i = String(i);
       words.push(part);
       buttons.push(b);
-      orig.append(b);
+      if (i === range[0]) orig.append(phrase);
+      (i >= range[0] && i <= range[1] ? phraseWords : orig).append(b);
     }
+    gloss.textContent = brief;
+    gloss.lang = getSiteLang();
+    gloss.setAttribute('aria-label', pack.ui.lookupAria(textOf(range)) + ' · ' + brief);
+    phrase.append(gloss);
     trLine.textContent = d.translation;
     trLine.lang = getSiteLang();
     if (hint) hint.textContent = d.hint;
@@ -252,6 +275,10 @@
   }
 
   function paintLine() {
+    const sample = getPack()[state.lang];
+    const phrase = sample.phrases[sample.startPhrase];
+    gloss.hidden = state.mode !== 'hints' || state.saved[state.lang][phrase.base]?.status === 'known';
+    trLine.hidden = state.mode !== 'full';
     const learning = Object.values(state.saved[state.lang]).filter((s) => s.status === 'learning');
     const sel = state.sel;
     buttons.forEach((b, i) => {
@@ -352,7 +379,7 @@
     state.explain = explain || fromChunk;
     paintLine();
     renderCard(!quiet);
-    if (!quiet && live) {
+    if (live && !quiet) {
       const e = state.entry;
       live.textContent = `${getPack().ui.lookupAria(e.text)}. ${e.tr}`;
     }
@@ -363,6 +390,7 @@
     if (card.contains(document.activeElement) && state.sel) buttons[state.sel[0]]?.focus();
     state.sel = null;
     state.entry = null;
+    if (live) live.textContent = '';
     card.hidden = true;
     paintLine();
   }
@@ -379,7 +407,7 @@
     const known = saved?.status === 'known';
     const showChunk = state.explain && e.chunk;
 
-    let html = '<div class="lk-body">';
+    let html = '<div class="lk-body"><div class="lk-entry">';
     html += '<div class="lk-head">';
     html += `<span class="lk-word" lang="${d.lang}">${esc(e.text)}</span>`;
     if (canSpeak)
@@ -403,14 +431,15 @@
     if (saved && e.base !== e.text) {
       html += `<p class="lk-note">${ui.savedAs(`<b lang="${d.lang}">${esc(e.base)}</b>`)}</p>`;
     }
+    html += '</div>';
     if (state.explain) {
-      html += '<div class="lk-sep"></div><div class="lk-ai">';
+      html += '<div class="lk-ai">';
       html += `<p>${md(e.ex, d.lang)}</p>`;
       if (e.warn) html += `<p class="lk-warn">⚠ ${md(e.warn, d.lang)}</p>`;
       if (e.kind !== 'other') html += `<p class="lk-meta">${esc(ui.sampleAnswer)}</p>`;
       html += '</div>';
     }
-    html += '</div><span class="lk-arrow" aria-hidden="true"></span>';
+    html += '</div>';
 
     // Rebuilding the card drops the focused button, so put focus back on the same action, or on Save
     // when that action is gone (after following the phrase the tutor named).
@@ -424,7 +453,6 @@
       void card.offsetWidth;
       card.classList.add('is-in');
     }
-    place();
   }
 
   function setStatus(status) {
@@ -456,39 +484,6 @@
       speechSynthesis.speak(u);
     }
   });
-
-  // ---------- placing the card over the video ----------
-  function place() {
-    if (card.hidden || !state.sel) return;
-    const docked = player.clientWidth < 640;
-    demo.classList.toggle('is-docked', docked);
-    if (docked) {
-      card.style.left = card.style.top = '';
-      card.style.removeProperty('--lk-max');
-      return;
-    }
-    const box = demo.getBoundingClientRect();
-    const frame = player.getBoundingClientRect();
-    const picked = buttons.slice(state.sel[0], state.sel[1] + 1).map((b) => b.getBoundingClientRect());
-    const top = Math.min(...picked.map((r) => r.top));
-    const left = Math.min(...picked.map((r) => r.left));
-    const right = Math.max(...picked.map((r) => r.right));
-    const centre = (left + right) / 2;
-
-    card.style.setProperty('--lk-max', `${Math.max(140, top - frame.top - 24)}px`);
-    const w = card.offsetWidth;
-    const h = card.offsetHeight;
-    const minX = frame.left + 10;
-    const maxX = frame.right - w - 10;
-    const x = Math.min(Math.max(centre - w / 2, minX), maxX);
-    card.style.left = `${x - box.left}px`;
-    card.style.top = `${top - box.top - h - 12}px`;
-    card.style.setProperty('--ax', `${Math.min(Math.max(centre - x, 18), w - 18)}px`);
-  }
-
-  if ('ResizeObserver' in window) new ResizeObserver(place).observe(player);
-  else window.addEventListener('resize', place);
-  if (document.fonts?.ready) document.fonts.ready.then(place);
 
   // ---------- selecting: click, drag, Shift+click ----------
   let anchor = null;
@@ -547,21 +542,41 @@
   });
 
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && !card.hidden) close();
+    if (!ev.defaultPrevented && ev.key === 'Escape' && !card.hidden) close();
+  });
+
+  // Compare two possible subtitle setups. The extension exposes these settings independently.
+  modes.hidden = false;
+  const modeButtons = modes.querySelectorAll('[data-mode]');
+  modeButtons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (btn.dataset.mode === state.mode) return;
+      state.mode = btn.dataset.mode;
+      modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      close();
+      if (live) live.textContent = trLine.hidden ? (gloss.hidden ? '' : gloss.textContent) : trLine.textContent;
+    }),
+  );
+  gloss.addEventListener('click', () => {
+    const d = getPack()[state.lang];
+    const { range } = d.phrases[d.startPhrase];
+    anchor = range[0];
+    open(range);
   });
 
   // ---------- demo language switch (Spanish / Japanese sample line) ----------
   const seg = document.querySelectorAll('.seg [data-lang]');
-  seg.forEach((btn) =>
+  seg.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === state.lang));
     btn.addEventListener('click', () => {
       if (btn.dataset.lang === state.lang) return;
+      close();
       state.lang = btn.dataset.lang;
       seg.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       anchor = null;
-      renderLine();
-      start();
-    }),
-  );
+      showSample();
+    });
+  });
 
   // ---------- site UI language switch ----------
   window.addEventListener('captionary:langchange', () => {
@@ -572,14 +587,15 @@
     }
   });
 
-  // Open on a word whose meaning changes inside a phrase, with the tutor's answer already in, so the
-  // page shows the point before anyone clicks.
-  function start() {
-    const i = getPack()[state.lang].start;
-    anchor = i;
-    open([i, i], { explain: true, quiet: true });
+  // Start with a bilingual lookup. The optional hints view leaves the original line unobstructed.
+  function showSample() {
+    renderLine();
+    if (state.mode !== 'full') return;
+    const sample = getPack()[state.lang];
+    const { range } = sample.phrases[sample.startPhrase];
+    anchor = range[0];
+    open(range, { quiet: true });
   }
 
-  renderLine();
-  start();
+  showSample();
 })();

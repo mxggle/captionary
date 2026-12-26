@@ -1,5 +1,7 @@
 # Captionary — Chrome Web Store listing draft
 
+> The October demo below is historical. See the [current multilingual listing and artwork](storefront/README.md) for the 0.2.4 storefront refresh.
+
 Prepared October 18, 2026. The description, Education category, English language, and existing icon have now been saved to the Captionary demo draft in the dashboard. Nothing has been submitted for review or published. Recheck the final build before release.
 
 ## Basic information

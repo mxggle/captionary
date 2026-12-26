@@ -1,15 +1,14 @@
 # Captionary site
 
-The landing page: plain HTML, CSS and a small script for the hero demo, with no build step. Deploy the
-folder as it is (GitHub Pages, Cloudflare Pages, Netlify, Vercel).
+The homepage and privacy policy are static HTML, CSS and JavaScript. Serve the entire folder,
+including `fonts/` and `media/`. No build step is needed.
 
 ## Production
 
 - Homepage: https://captionary.nihongo.day/
 - Privacy policy: https://captionary.nihongo.day/privacy.html
 - Vercel project: `mxggles-projects/captionary`
-- Git source root: `site`; framework Other; no install/build command; output `.`.
-- The initial production deployment includes local canonical/Open Graph URL updates. Commit those changes when ready so subsequent Git-based deployments retain them.
+- The Git source root is `site`. Vercel uses the Other preset with no install or build command and `.` as the output directory.
 
 Preview locally:
 
@@ -17,12 +16,12 @@ Preview locally:
 python3 -m http.server 4178 --directory site
 ```
 
-## Before launch
+## Release checks
 
 - **Store link.** Every "Add to Chrome" button points to
   `https://chromewebstore.google.com/detail/captionary/imcclapmlgkhceckdmnhhcchmgjkcbci` (`data-cta`
-  marks them). The item is private until it's published, so the link 404s until then.
-- **Domain.** Canonical, Open Graph URL, and the absolute share-image URL now use `captionary.nihongo.day`.
+  marks them). Check the item ID on both pages.
+- **Domain.** Canonical, Open Graph URL, and the absolute share-image URL use `captionary.nihongo.day`.
   The homepage and `privacy.html` URLs are saved in the Chrome Web Store submission.
 - **Privacy policy.** Keep `docs/chrome-web-store/privacy-policy.md`, the English fallback in `privacy.html`,
   and all translations in `privacy.js` in sync. Change the date in each version when data practices change.
@@ -35,24 +34,31 @@ adds security headers and long caching for fonts.
 
 ## Share image
 
-`og.png` (1200 × 630) is a capture of the hero: the headline and the demo player with the starting
-look-up open, laid out side by side. It was taken in headless Chrome for Testing with the page at
-1600 × 840 CSS pixels and a device scale of 0.75, so the real fonts and the real card are drawn at the
-final size. Take it again when the headline or the demo changes.
+`og.png` is a 1200 × 630 graphic rendered locally with WebKit. It combines the homepage headline,
+brand, supported platforms and demo player with a bilingual subtitle and an open phrase lookup. Refresh it when the
+headline or the demo changes. Keep `og:image:alt` and its translations aligned with the image.
 
 ## Keeping the comparison honest
 
-Every Language Reactor claim in `#compare` was checked against its own pages on October 18, 2026, and
-each one has a numbered source. Recheck them before launch and whenever Language Reactor ships an update
-(its update history is at https://www.languagereactor.com/help/updates), and change the date in the
-section intro when you do. Captionary claims follow the main README; update both together.
+The comparison in the final FAQ item reflects the sources reviewed on October 18, 2026.
+Recheck the linked sources and [Language Reactor updates](https://www.languagereactor.com/help/updates)
+when revising the table. Update the date after checking. Keep Captionary claims in sync with the
+main README.
 
 ## Hero demo
 
-`demo.js` uses Spanish and Japanese samples with hand-written glosses and explanations from `i18n.js`. It
-mirrors the extension's native look-up card: Save / Known / Explain, the "Phrase" suggestion the tutor
-makes, and saving under the dictionary form. Keep it in step with `src/content/ui/LookupCard.tsx` when
-the card changes.
+`demo.js` uses Spanish and Japanese samples with hand-written glosses and explanations from `i18n.js`.
+The two original scene illustrations in `media/` are static WebP images. Each sample starts in bilingual mode with the lookup for `startPhrase` open. The demo also offers
+a word hints view, which hides the translation and shows one short gloss under the phrase. The extension controls these independently. Clicking a hint opens the phrase.
+Marking it Known hides the hint until that action is undone. The visitor can also select any word
+or phrase, try Save and Explain, and follow the suggested dictionary form. Demo selections last only
+for this page visit. The sample does not call an AI provider. Keep it in step with
+`src/ui/TokenizedText.tsx` and `src/content/ui/LookupCard.tsx`.
+
+Check the demo at desktop and phone widths. At 540 px of player width or less, the card moves
+below the scene to keep the captions visible. Check click, drag, Shift+click, keyboard selection,
+Escape and both sample languages. Check the compact menu on both pages below 1041 px. Escape
+should return focus to its toggle. Direct links to `#compare` and `#privacy` open their FAQ items.
 
 ## Localization
 

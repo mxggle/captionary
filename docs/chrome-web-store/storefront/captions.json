@@ -1,0 +1,79 @@
+{
+  "en": [
+    ["Learn a language ", "as you watch", "Dual subtitles, phrase lookups and vocabulary review. Bring your own AI service."],
+    ["Click a", "word.", "Hear the pronunciation and see the definition. Drag to look up a whole phrase."],
+    ["Missed a line?", "Play it again.", "Click a timestamp to jump back.\nPress S to repeat the line."],
+    ["Save the word ", "and the line.", "Words you’re learning appear underlined the next time you see them."],
+    ["Review with ", "flashcards.", "Practice with the original lines or export your words for Anki."]
+  ],
+  "zh_CN": [
+    ["看喜欢的视频，", "学一门外语", "双语字幕、划词查询、生词复习，还能接入自己的 AI 服务。"],
+    ["点一下", "就能查词", "点单词看释义、听发音。\n遇到短语，\n划选整段一起查。"],
+    ["没听清？", "再听一遍", "点击时间跳回那一句，按 S 键就能重听。"],
+    ["存下生词，", "也留住原句", "正在学的词再次出现时，会自动加上下划线。"],
+    ["用单词卡", "重温原句", "在生词本里复习，也可以导出到 Anki。"]
+  ],
+  "zh_TW": [
+    ["看喜歡的影片，", "學一門外語", "雙語字幕、選字查詢、單字複習，也能串接自己的 AI 服務。"],
+    ["點一下", "就能查字", "點單字看解釋、聽發音。\n遇到片語，\n反白整段一起查。"],
+    ["沒聽清楚？", "再聽一次", "點選時間跳回那一句，按 S 鍵就能重聽。"],
+    ["存下單字，", "也保留原句", "正在學的單字再次出現時，會自動加上底線。"],
+    ["用字卡", "複習原句", "在單字本裡複習，也能匯出到 Anki。"]
+  ],
+  "ja": [
+    ["好きな動画で", "語学学習", "二言語字幕でフレーズを調べ、単語を復習。お使いの AI サービスも接続できます。"],
+    ["単語を", "クリック", "意味と発音を確認。\nドラッグすれば、\nフレーズ全体の意味も\n調べられます。"],
+    ["聞き逃したら", "もう一度", "字幕の時刻をクリックしてその場面へ。\nS キーで繰り返し聞けます。"],
+    ["気になる単語を", "セリフごと保存", "学習中の単語には、次に出てきたときも下線が付きます。"],
+    ["単語カードで", "復習", "セリフと一緒に振り返って、Anki に書き出すこともできます。"]
+  ],
+  "es": [
+    ["Aprende idiomas ", "con vídeos", "Subtítulos dobles, consultas y repaso de vocabulario con la opción de conectar tu propia IA."],
+    ["Pulsa una", "palabra", "Consulta su significado y escucha cómo se pronuncia. También puedes seleccionar una expresión entera."],
+    ["¿Te has perdido", "una frase?", "Haz clic en la marca de tiempo para volver atrás. Pulsa S para repetir la frase."],
+    ["Guarda la palabra ", "con su frase", "Las palabras que aprendes se subrayan cuando vuelves a verlas."],
+    ["Repasa con ", "tarjetas", "Practica con las frases originales o exporta tus palabras para Anki."]
+  ],
+  "fr": [
+    ["Apprenez les langues ", "en vidéo", "Sous-titres bilingues, dictionnaire et révisions. Connectez votre propre service d’IA."],
+    ["Cliquez sur", "un mot", "Trouvez son sens et écoutez sa prononciation. Vous pouvez aussi sélectionner une expression entière."],
+    ["Une réplique", "vous échappe ?", "Cliquez sur l’horodatage pour revenir en arrière. Appuyez sur S pour réécouter."],
+    ["Gardez le mot ", "et sa phrase", "Les mots que vous apprenez sont soulignés quand vous les retrouvez."],
+    ["Révisez avec ", "des fiches", "Retrouvez les répliques d’origine ou exportez vos mots pour Anki."]
+  ],
+  "de": [
+    ["Sprachen lernen ", "mit Videos", "Zweisprachige Untertitel, Wörterbuch und Lernkarten. Verbinde deine eigene KI."],
+    ["Ein Klick", "aufs Wort", "Schlag ein Wort nach und hör dir die Aussprache an. Du kannst auch ganze Ausdrücke markieren."],
+    ["Etwas verpasst?", "Noch mal hören.", "Klicke auf die Zeitangabe, um zurückzuspringen. Mit S hörst du die Zeile noch mal."],
+    ["Speichere das Wort ", "mit dem Satz", "Wörter, die du lernst, sind beim nächsten Mal unterstrichen."],
+    ["Übe mit ", "Lernkarten", "Wiederhole die Originalsätze oder exportiere deine Wörter für Anki."]
+  ],
+  "pt_BR": [
+    ["Aprenda idiomas ", "com vídeos", "Legendas duplas, dicionário e revisão de vocabulário. Conecte seu próprio serviço de IA."],
+    ["Clique na", "palavra", "Veja o significado e ouça a pronúncia. Para consultar uma expressão, selecione o trecho inteiro."],
+    ["Perdeu uma fala?", "Ouça de novo.", "Clique no tempo para voltar à cena. Pressione S para repetir a fala."],
+    ["Salve a palavra ", "com a frase", "As palavras que você está aprendendo ficam sublinhadas quando reaparecem."],
+    ["Revise com ", "cartões", "Pratique com as frases originais ou exporte suas palavras para o Anki."]
+  ],
+  "ko": [
+    ["좋아하는 영상으로 ", "외국어 공부", "이중 자막, 표현 검색, 단어 복습까지. 쓰던 AI 서비스도 연결할 수 있어요."],
+    ["단어를", "클릭하세요", "뜻과 발음을 확인하세요.\n여러 단어를 드래그하면\n표현 전체의 뜻도\n찾아볼 수 있어요."],
+    ["놓친 대사가", "있나요?", "시간을 클릭해 그 장면으로 돌아가세요.\nS 키를 누르면 대사를 다시 들을 수 있어요."],
+    ["단어를 ", "대사와 함께 저장하세요", "학습 중인 단어가 다시 나오면 밑줄로 표시돼요."],
+    ["카드로 ", "복습하세요", "원문과 함께 복습하거나 단어장을 Anki용으로 내보내세요."]
+  ],
+  "it": [
+    ["Impara le lingue ", "con i video", "Sottotitoli doppi, dizionario e ripasso delle parole. Collega il tuo servizio di IA."],
+    ["Clicca sulla", "parola", "Cerca il significato e ascolta la pronuncia. Puoi anche selezionare un’espressione intera."],
+    ["Hai perso", "una battuta?", "Fai clic sul minutaggio per tornare indietro. Premi S per riascoltare la battuta."],
+    ["Salva la parola ", "con la frase", "Le parole che stai imparando sono sottolineate quando le ritrovi."],
+    ["Ripassa con ", "le schede", "Esercitati con le battute originali o esporta le parole per Anki."]
+  ],
+  "id": [
+    ["Belajar bahasa ", "lewat video", "Subtitel dua bahasa, kamus, dan latihan kosakata. Hubungkan layanan AI pilihanmu."],
+    ["Klik satu", "kata", "Cari artinya dan dengarkan pelafalannya. Anda juga bisa menyorot seluruh frasa untuk mencari artinya."],
+    ["Dialog terlewat?", "Dengarkan lagi.", "Klik penanda waktu untuk kembali ke adegan itu. Tekan S untuk mengulangi dialog."],
+    ["Simpan kata ", "beserta kalimatnya", "Kata yang sedang Anda pelajari akan digarisbawahi saat muncul lagi."],
+    ["Berlatih dengan ", "kartu kosakata", "Ulangi kalimat asli atau ekspor daftar kata untuk Anki."]
+  ]
+}

@@ -7,14 +7,14 @@
     <title>Captionary: learn languages from YouTube, Netflix and Apple TV+</title>
     <meta
       name="description"
-      content="Free Chrome extension with dual subtitles, phrase look-up and an AI tutor you choose: your ChatGPT plan, your own API key or a local model."
+      content="Learn with dual subtitles on YouTube, Netflix and Apple TV+. Look up phrases, review words and connect your own AI."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Captionary" />
-    <meta property="og:title" content="Captionary: look up whole phrases in the shows you watch" />
+    <meta property="og:title" content="Captionary · Learn languages with videos." />
     <meta
       property="og:description"
-      content="Dual subtitles on YouTube, Netflix and Apple TV+, phrase look-up, and an AI tutor that runs on your ChatGPT plan, your own API key or a local model. Free."
+      content="Learn with dual subtitles on YouTube, Netflix and Apple TV+. Look up phrases, review words and connect your own AI."
     />
     <link rel="canonical" href="https://captionary.nihongo.day/" />
     <link rel="alternate" hreflang="en" href="https://captionary.nihongo.day/" />
@@ -45,10 +45,7 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="The headline “Look up whole phrases in the shows you watch” beside a video player whose look-up card explains “cuenta” in a Spanish subtitle."
-    />
+    <meta property="og:image:alt" content="Captionary shows the meaning of “se dio cuenta” in a Spanish subtitle." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -56,6 +53,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preload" href="fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/AtkinsonHyperlegibleNext-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="media/spanish.webp" />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
       {
@@ -63,59 +61,46 @@
         "@type": "SoftwareApplication",
         "name": "Captionary",
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Chrome",
-        "description": "Chrome extension for learning languages on YouTube, Netflix and Apple TV+: dual subtitles, phrase look-up, saved words with Anki export, and an AI tutor that uses your ChatGPT plan, your own API key or a local model.",
+        "url": "https://captionary.nihongo.day/",
+        "installUrl": "https://chromewebstore.google.com/detail/captionary/imcclapmlgkhceckdmnhhcchmgjkcbci",
+        "image": "https://captionary.nihongo.day/og.png",
+        "softwareRequirements": "Google Chrome for desktop",
+        "description": "Learn with dual subtitles on YouTube, Netflix and Apple TV+. Look up phrases, review words and connect your own AI.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
   </head>
   <body>
     <svg class="sprite" aria-hidden="true" focusable="false">
-      <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8V4Z" fill="currentColor" /></symbol>
-      <symbol id="i-next" viewBox="0 0 24 24">
-        <path d="m5 4 10 8-10 8V4Z" fill="currentColor" />
-        <path d="M19 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <symbol id="i-chrome" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="12" fill="#fff" />
+        <path fill="#ea4335" d="M1.6 6a12 12 0 0 1 20.8 0H12a6 6 0 0 0-5.2 9Z" />
+        <path fill="#34a853" d="M12 24A12 12 0 0 1 1.6 6l5.2 9a6 6 0 0 0 10.4 0Z" />
+        <path fill="#fbbc05" d="M22.4 6A12 12 0 0 1 12 24l5.2-9A6 6 0 0 0 12 6Z" />
+        <circle cx="12" cy="12" r="4.5" fill="#4285f4" />
       </symbol>
-      <symbol id="i-volume" viewBox="0 0 24 24">
-        <path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor" />
-        <path
-          d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        />
+      <symbol id="i-pointer" viewBox="0 0 24 24">
+        <path d="m9 9 12.5 4.5-5.3 2.7-2.7 5.3z" fill="currentColor" />
+        <path d="M3 3l2.5 2.5M2 11l3-1M11 2l-1 3M16 5l-2 1.5M5 16l1.5-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
       </symbol>
-      <symbol id="i-glyph" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="16" rx="4" />
-          <path d="M7 10h3M7 15h10" />
-        </g>
-        <rect x="12.5" y="8.8" width="4.5" height="2.4" rx="1.2" fill="currentColor" />
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M9 5h12M9 12h9M9 19h12M3 5h.5M3 12h.5M3 19h.5" />
       </symbol>
-      <symbol id="i-cc" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-          <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
-          <path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17.5 10.2a2.4 2.4 0 1 0 0 3.6" stroke-linecap="round" />
-        </g>
+      <symbol id="i-readings" viewBox="0 0 24 24">
+        <path d="M3 19 8 6l5 13M5 15h6m5-10h6m-3 0v4m-3 9v-4a2.5 2.5 0 0 1 5 0v5m-5-2h5" />
       </symbol>
-      <symbol id="i-gear" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3" />
-          <path
-            d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"
-          />
-        </g>
+      <symbol id="i-repeat" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h6M10 9v6l5-3Z" />
       </symbol>
-      <symbol id="i-full" viewBox="0 0 24 24">
-        <path
-          d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+      <symbol id="i-frequency" viewBox="0 0 24 24">
+        <path d="M4 20v-5m5 5V9m6 11V4m5 16V8" />
+      </symbol>
+      <symbol id="i-reader" viewBox="0 0 24 24">
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+      </symbol>
+      <symbol id="i-local" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="M10 9v6l5-3Z" />
       </symbol>
       <symbol id="i-speaker" viewBox="0 0 24 24">
         <path d="M11 5 6 9H2v6h4l5 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
@@ -174,492 +159,297 @@
           </svg>
           <span>Captionary</span>
         </a>
-        <nav class="head-nav" aria-label="Sections" data-i18n-aria="navAria">
-          <a href="#phrases" data-i18n="navPhrases">Phrases</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="sections"
+          aria-expanded="false"
+          aria-label="Sections"
+          data-i18n-aria="navAria"
+          hidden
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.9"
+          >
+            <path class="menu-open" d="M3 6h18M3 12h18M3 18h18" />
+            <path class="menu-close" d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
+        <nav id="sections" class="head-nav" aria-label="Sections" data-i18n-aria="navAria">
+          <a href="#phrases" data-i18n="navPhrases">How it works</a>
           <a href="#ai" data-i18n="navAi">AI tutor</a>
-          <a href="#compare" data-i18n="navCompare">vs Language Reactor</a>
+          <a href="#toolkit" data-i18n="navTools">Tools</a>
           <a href="#faq" data-i18n="navFaq">FAQ</a>
         </nav>
         <div class="head-end">
-          <select class="lang-select" data-site-lang-select aria-label="Page language" data-i18n-aria="langAria">
-            <option value="en" lang="en">English</option>
-            <option value="zh-CN" lang="zh-CN">简体中文</option>
-            <option value="zh-TW" lang="zh-TW">繁體中文</option>
-            <option value="ja" lang="ja">日本語</option>
-            <option value="es" lang="es">Español</option>
-            <option value="fr" lang="fr">Français</option>
-            <option value="de" lang="de">Deutsch</option>
-            <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
-            <option value="ko" lang="ko">한국어</option>
-            <option value="it" lang="it">Italiano</option>
-            <option value="id" lang="id">Bahasa Indonesia</option>
-          </select>
+          <div class="language">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9.5" />
+              <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+              <path d="M2.5 12h19" />
+            </svg>
+            <select class="lang-select" data-site-lang-select aria-label="Page language" data-i18n-aria="langAria">
+              <option value="en" lang="en">English</option>
+              <option value="zh-CN" lang="zh-CN">简体中文</option>
+              <option value="zh-TW" lang="zh-TW">繁體中文</option>
+              <option value="ja" lang="ja">日本語</option>
+              <option value="es" lang="es">Español</option>
+              <option value="fr" lang="fr">Français</option>
+              <option value="de" lang="de">Deutsch</option>
+              <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+              <option value="ko" lang="ko">한국어</option>
+              <option value="it" lang="it">Italiano</option>
+              <option value="id" lang="id">Bahasa Indonesia</option>
+            </select>
+          </div>
           <a
             class="btn btn-primary btn-sm"
             href="https://chromewebstore.google.com/detail/captionary/imcclapmlgkhceckdmnhhcchmgjkcbci"
             data-cta="header"
-            data-i18n="ctaHeader"
-            >Add to Chrome</a
           >
+            <span data-i18n="ctaHeader">Add to Chrome</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 16 16 4M5 4h11v11" />
+            </svg>
+          </a>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" id="top">
-        <div class="wrap hero-text">
-          <h1 data-i18n-html="heroH1">Look up <mark class="hl">whole phrases</mark> in the shows you watch.</h1>
+      <section class="hero wrap" id="top">
+        <div class="hero-text">
+          <a class="source-link" href="https://github.com/mxggle/captionary"
+            ><span data-i18n="sourceLink">Chrome extension · Source on GitHub</span
+            ><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3.5 12.5 12 4M4.5 4H12v7.5" /></svg
+          ></a>
+          <h1 data-i18n-html="heroH1">Learn languages<br />with <mark class="hl">videos.</mark></h1>
           <p class="lead" data-i18n="heroLead">
-            Captionary is a free Chrome extension for YouTube, Netflix and Apple TV+. It puts a translation under the original subtitle.
-            Click a word or drag across a phrase, and a tutor explains it in context using the AI you choose: your ChatGPT plan, your own
-            API key, or a model on your own computer.
+            Watch with dual subtitles, look up phrases and save lines for review. Connect your own AI service or run a model on your
+            computer.
           </p>
           <div class="cta-row">
             <a
-              class="btn btn-primary btn-lg"
+              class="btn btn-lg"
               href="https://chromewebstore.google.com/detail/captionary/imcclapmlgkhceckdmnhhcchmgjkcbci"
               data-cta="hero"
-              data-i18n="ctaHero"
-              >Add to Chrome, it’s free</a
             >
-            <a class="btn btn-quiet btn-lg" href="#compare" data-i18n="ctaCompare">Compare with Language Reactor</a>
+              <svg aria-hidden="true"><use href="#i-chrome" /></svg>
+              <span data-i18n="ctaHero">Add to Chrome, it’s free</span>
+            </a>
+            <span class="cta-note" data-i18n="ctaNote">No account required</span>
           </div>
-          <p class="cta-note" data-i18n="ctaNote">
-            No account needed. Your saved words stay in your browser. Works on youtube.com, netflix.com and tv.apple.com.
-          </p>
           <p class="phone-note" data-i18n="phoneNote">Captionary runs in Chrome on a computer. Open this page there to install it.</p>
+          <ul class="platforms">
+            <li class="youtube" lang="en">
+              <svg viewBox="0 0 30 21" aria-hidden="true">
+                <rect width="30" height="21" rx="5.75" fill="#ff0033" />
+                <path fill="white" d="M12 5.5v10l8.5-5Z" />
+              </svg>
+              YouTube
+            </li>
+            <li class="netflix" lang="en">Netflix</li>
+            <li class="apple" lang="en" aria-label="Apple TV+">
+              <svg viewBox="0 0 24 28" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M17.4.3c.1 3-2 5.9-5.5 6.1C11.8 3.5 14.4.6 17.4.3ZM22 9.5c-5.3 3.4-3.8 9.1.9 10.7-1 2.8-3.7 7.2-6.1 7.2-1.7 0-2.7-1.2-4.8-1.2s-3.4 1.2-4.8 1.2c-2.7 0-7-6.4-7-12.6C.2 9.9 3.2 7 7.1 7c1.7 0 3.7 1.3 4.8 1.3 1.1 0 3.6-1.5 5.2-1.5 2.4 0 4.1 1.1 4.9 2.7Z"
+                />
+              </svg>
+              tv+
+            </li>
+          </ul>
         </div>
 
-        <div class="wrap">
-          <figure class="demo" id="demo">
-            <div class="demo-bar">
-              <p class="demo-hint" id="demo-hint">Try it. Click a word in the top line, or drag across a few words.</p>
-              <div class="seg" role="group" aria-label="Demo language" data-i18n-aria="demoLangAria">
-                <button type="button" aria-pressed="true" data-lang="es" id="demo-lang-es" data-i18n="demoEs">Spanish</button>
-                <button type="button" aria-pressed="false" data-lang="ja" id="demo-lang-ja" data-i18n="demoJa">Japanese</button>
-              </div>
+        <figure class="demo" id="demo">
+          <div class="player" id="player">
+            <div class="scene" aria-hidden="true"></div>
+            <div class="demo-modes" role="group" aria-label="Subtitle display" data-i18n-aria="demoModes" hidden>
+              <button type="button" data-mode="full" aria-pressed="true" data-i18n="demoFull">Dual subtitles</button>
+              <button type="button" data-mode="hints" aria-pressed="false" data-i18n="demoHints">Word hints</button>
             </div>
-            <div class="player" id="player">
-              <div class="scene" aria-hidden="true">
-                <span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span><span class="bokeh b4"></span>
+            <div class="captions">
+              <div class="cap cap-orig" id="cap-orig" lang="es" aria-describedby="demo-hint">
+                Al final, mi hermano se dio cuenta de que yo tenía razón.
               </div>
-              <div class="captions">
-                <div class="cap cap-orig" id="cap-orig" lang="es">Al final, mi hermano se dio cuenta de que yo tenía razón.</div>
-                <div class="cap cap-tr" id="cap-tr">In the end, my brother realized I was right.</div>
-              </div>
-              <div class="controls" aria-hidden="true">
-                <div class="scrub"><span class="scrub-fill"></span><span class="scrub-knob"></span></div>
-                <div class="ctl-row">
-                  <svg class="ctl"><use href="#i-play" /></svg>
-                  <svg class="ctl"><use href="#i-next" /></svg>
-                  <svg class="ctl"><use href="#i-volume" /></svg>
-                  <span class="ctl-time">12:04 / 41:30</span>
-                  <span class="ctl-gap"></span>
-                  <svg class="ctl ctl-on"><use href="#i-glyph" /></svg>
-                  <svg class="ctl"><use href="#i-cc" /></svg>
-                  <svg class="ctl"><use href="#i-gear" /></svg>
-                  <svg class="ctl"><use href="#i-full" /></svg>
-                </div>
-              </div>
+              <div class="cap cap-tr" id="cap-tr">In the end, my brother realized I was right.</div>
+            </div>
+            <div class="controls" aria-hidden="true">
+              <span>12:04</span>
+              <span class="scrub"></span>
+              <span>41:30</span>
             </div>
             <div class="lk" id="lk" role="region" aria-label="Look-up" hidden></div>
-            <p class="sr" id="lk-live" aria-live="polite"></p>
-            <figcaption data-i18n="demoFigcaption">
-              A working copy of the look-up card with sample answers. In the extension, the AI you connect writes them.
-            </figcaption>
-          </figure>
-        </div>
+          </div>
+          <p class="sr" id="lk-live" aria-live="polite"></p>
+          <figcaption class="demo-bar">
+            <span class="demo-hint">
+              <svg aria-hidden="true"><use href="#i-pointer" /></svg>
+              <span data-i18n="demoPrompt">Demo · Click a word or drag across a phrase.</span>
+            </span>
+            <span class="seg" role="group" aria-label="Demo language" data-i18n-aria="demoLangAria">
+              <button type="button" aria-pressed="true" data-lang="es" id="demo-lang-es" data-i18n="demoEs">Spanish</button>
+              <button type="button" aria-pressed="false" data-lang="ja" id="demo-lang-ja" data-i18n="demoJa">Japanese</button>
+            </span>
+            <span class="sr" id="demo-hint"></span>
+            <span class="sr" data-i18n="demoFigcaption"
+              >A working copy of the look-up card with sample answers. In the extension, the AI you connect writes them.</span
+            >
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="band" id="phrases" aria-labelledby="phrases-h">
-        <div class="wrap split">
-          <div class="split-text">
-            <h2 id="phrases-h" data-i18n-html="phrasesH2">Some meanings only exist as phrases</h2>
-            <p data-i18n-html="phrasesP">
-              Look up <i lang="es">cuenta</i> and you get “bill”. In <i lang="es">se dio cuenta</i> it means “realized”, and no single word
-              in the line tells you that. Phrasal verbs, idioms and set expressions work the same way in every language.
-            </p>
-            <ul class="ticks">
-              <li data-i18n="phrasesLi1">Drag across the words, or click one and Shift+click another.</li>
-              <li data-i18n="phrasesLi2">
-                With a tutor connected, click a single word and it names the phrase the word belongs to. One more click looks up the phrase
-                instead.
-              </li>
-              <li data-i18n-html="phrasesLi3">
-                Phrases are saved in dictionary form. <i lang="es">Se dio cuenta</i> goes into your list as <i lang="es">darse cuenta</i>.
-              </li>
-              <li data-i18n="phrasesLi4">Works in Chinese, Japanese and Thai too, where words aren’t separated by spaces.</li>
-            </ul>
-          </div>
-          <div class="gloss" role="group" aria-label="Word by word versus as a phrase" data-i18n-aria="glossAria">
-            <p class="gloss-line" lang="es">mi hermano <mark class="hl">se dio cuenta</mark> de que…</p>
-            <dl class="gloss-rows">
-              <div>
-                <dt data-i18n="glossDt1">Word by word</dt>
-                <dd data-i18n="glossDd1">himself · gave · bill</dd>
-              </div>
-              <div>
-                <dt data-i18n="glossDt2">As a phrase</dt>
-                <dd data-i18n-html="glossDd2"><b lang="es">darse cuenta</b> · to realize</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="ai" aria-labelledby="ai-h">
-        <div class="wrap split split-flip">
-          <div class="split-text">
-            <h2 id="ai-h" data-i18n-html="aiH2">Bring the AI you already pay for</h2>
-            <p data-i18n="aiP">
-              Captionary doesn’t sell AI credits or lock you to one model. Connect what you have and switch whenever you like.
-            </p>
-            <dl class="ways">
-              <div>
-                <dt data-i18n="aiDt1">Sign in with ChatGPT</dt>
-                <dd data-i18n="aiDd1">
-                  Use your ChatGPT Plus, Pro or Business plan. No API key and nothing extra to pay; requests count toward your plan’s Codex
-                  usage limits.
-                </dd>
-              </div>
-              <div>
-                <dt data-i18n="aiDt2">Use your own API key</dt>
-                <dd data-i18n="aiDd2">
-                  OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI, or any OpenAI-compatible endpoint.
-                  You pay the provider directly, at their prices.
-                </dd>
-              </div>
-              <div>
-                <dt data-i18n="aiDt3">Run it on your computer</dt>
-                <dd data-i18n="aiDd3">Ollama, LM Studio, or Chrome’s built-in Gemini Nano. Nothing leaves your machine.</dd>
-              </div>
-            </dl>
-            <p class="small" data-i18n="aiSmall">
-              Give each job its own model: a fast, cheap one for word look-ups and a stronger one for sentence breakdowns. Add a fallback
-              for outages and rate limits. Answers are cached, and an optional daily cap stops runaway spending.
-            </p>
-          </div>
-          <figure class="panel-fig">
-            <div class="panel">
-              <div class="panel-head" data-i18n="aiPanelHead">AI providers</div>
-              <ul class="prov">
-                <li><span class="prov-name">ChatGPT</span><span class="prov-state is-ok" data-i18n="aiProvState1">Signed in</span></li>
-                <li>
-                  <span class="prov-name">Anthropic (Claude)</span><span class="prov-state" data-i18n="aiProvState2">API key ••••3f9a</span>
-                </li>
-                <li><span class="prov-name">Ollama</span><span class="prov-state" data-i18n="aiProvState3">On this computer</span></li>
-              </ul>
-              <div class="panel-label" data-i18n="aiPanelLabel">Model for each task</div>
-              <dl class="route">
-                <div>
-                  <dt data-i18n="aiRouteDt1">Word look-up</dt>
-                  <dd>Ollama · Qwen 2.5</dd>
-                </div>
-                <div>
-                  <dt data-i18n="aiRouteDt2">Sentence breakdown</dt>
-                  <dd>ChatGPT · GPT-5.5</dd>
-                </div>
-                <div>
-                  <dt data-i18n="aiRouteDt3">Follow-up chat</dt>
-                  <dd>Claude Sonnet 5.5</dd>
-                </div>
-                <div>
-                  <dt data-i18n="aiRouteDt4">Subtitle translation</dt>
-                  <dd>Claude Haiku 5.5</dd>
-                </div>
-                <div>
-                  <dt data-i18n="aiRouteDt5">If a provider fails</dt>
-                  <dd data-i18n="aiRouteDd5">Try ChatGPT</dd>
-                </div>
-              </dl>
-            </div>
-            <figcaption data-i18n="aiFigcaption">Example settings: three providers, a model picked for each task.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="band" id="words" aria-labelledby="words-h">
-        <div class="wrap split">
-          <div class="split-text">
-            <h2 id="words-h" data-i18n-html="wordsH2">Your word list is free, and it stays yours</h2>
-            <p data-i18n="wordsP">
-              Save a word or phrase as learning or known. Captionary keeps the sentence, its translation, the video and the timestamp it
-              came from. Learning words get a dotted underline wherever they turn up again: in subtitles, the subtitle list and the reader.
-            </p>
-            <ul class="ticks">
-              <li data-i18n="wordsLi1">Review with flashcards.</li>
-              <li data-i18n="wordsLi2">Export to Anki or CSV, or keep a JSON backup.</li>
-              <li data-i18n="wordsLi3">No account and no subscription. The list lives in your browser.</li>
-            </ul>
-          </div>
-          <figure class="panel-fig">
-            <div class="panel">
-              <div class="panel-head" data-i18n-html="wordsPanelHead">Saved words <span class="panel-count">3</span></div>
-              <ul class="vocab">
-                <li>
-                  <div class="v-top">
-                    <b lang="es">darse cuenta</b><span class="v-tag is-learn" data-i18n="wordsTagLearn1">Learning</span>
-                  </div>
-                  <div class="v-mean" data-i18n="wordsMean1">to realize</div>
-                  <div class="v-ctx" lang="es">Al final, mi hermano <u>se dio cuenta</u> de que yo tenía razón.</div>
-                </li>
-                <li>
-                  <div class="v-top"><b lang="ja">気がつく</b><span class="v-tag is-learn" data-i18n="wordsTagLearn2">Learning</span></div>
-                  <div class="v-mean" data-i18n-html="wordsMean2">to notice; <i lang="ja">気がついたら</i>, before I knew it</div>
-                  <div class="v-ctx" lang="ja"><u>気がついたら</u>、もう朝になっていた。</div>
-                </li>
-                <li>
-                  <div class="v-top"><b lang="es">tener razón</b><span class="v-tag" data-i18n="wordsTagKnown">Known</span></div>
-                  <div class="v-mean" data-i18n="wordsMean3">to be right</div>
-                </li>
-              </ul>
-              <div class="panel-actions">
-                <span class="fake-btn" data-i18n="wordsBtnReview">Review</span
-                ><span class="fake-btn" data-i18n="wordsBtnAnki">Export to Anki</span>
-              </div>
-            </div>
-            <figcaption data-i18n="wordsFigcaption">Example list. Each entry keeps the line it came from.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="band" id="compare" aria-labelledby="compare-h">
+      <section class="band workflow" id="phrases" aria-labelledby="phrases-h">
         <div class="wrap">
-          <div class="section-head">
-            <h2 id="compare-h" data-i18n-html="compareH2">Captionary and Language Reactor compared</h2>
-            <p data-i18n="compareP">
-              Language Reactor is the best-known tool for learning from Netflix and YouTube, with two million Chrome users, and it does a
-              lot well. This is where the two differ. We checked every Language Reactor detail against its own pages on October 18, 2026.
-            </p>
-          </div>
-
-          <div class="table-scroll" role="region" aria-label="Comparison table" data-i18n-aria="compareTableAria" tabindex="0">
-            <table class="compare">
-              <thead>
-                <tr>
-                  <th scope="col"><span class="sr" data-i18n="compareFeatureSr">Feature</span></th>
-                  <th scope="col" class="col-us">Captionary</th>
-                  <th scope="col">Language Reactor</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row" data-i18n="compareR1Th">Look up several words at once</th>
-                  <td class="col-us" data-label="Captionary" data-i18n-html="compareR1Us">
-                    <span class="mark yes">Yes</span>Drag across them, or Shift+click
-                  </td>
-                  <td data-label="Language Reactor" data-i18n-html="compareR1Lr">
-                    <span class="mark no">No</span>One word at a time. Its team said in June 2026 that it’s under consideration.<a
-                      class="fn"
-                      href="#src-1"
-                      aria-label="Source 1"
-                      >1</a
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="compareR2Th">Save words and phrases</th>
-                  <td class="col-us" data-label="Captionary" data-i18n-html="compareR2Us">
-                    <span class="mark yes">Free</span>Flashcards, Anki and CSV export included
-                  </td>
-                  <td data-label="Language Reactor" data-i18n-html="compareR2Lr">
-                    <span class="mark part">Pro</span>Free only inside its PhrasePump drills<a
-                      class="fn"
-                      href="#src-2"
-                      aria-label="Source 2"
-                      >2</a
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="compareR3Th">AI explanations</th>
-                  <td class="col-us" data-label="Captionary" data-i18n-html="compareR3Us">
-                    <span class="mark yes">You set the cap</span>Word explanations, sentence breakdowns and follow-up chat, up to your
-                    provider’s limits and a daily cap you can change (300 requests by default)
-                  </td>
-                  <td data-label="Language Reactor" data-i18n-html="compareR3Lr">
-                    <span class="mark part">5 a day</span>Lexa AI: five free questions a day when signed in, unlimited with Pro<a
-                      class="fn"
-                      href="#src-3"
-                      aria-label="Source 3"
-                      >3</a
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="compareR4Th">Choose the AI model</th>
-                  <td class="col-us" data-label="Captionary" data-i18n-html="compareR4Us">
-                    <span class="mark yes">Yes</span>ChatGPT sign-in, 8 cloud providers with your own key, any OpenAI-compatible endpoint,
-                    or local models
-                  </td>
-                  <td data-label="Language Reactor" data-i18n-html="compareR4Lr">
-                    <span class="mark no">No</span>Language Reactor’s own AI
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="compareR5Th">Translation on Netflix when there’s no subtitle in your language</th>
-                  <td class="col-us" data-label="Captionary" data-i18n-html="compareR5Us">
-                    <span class="mark yes">Free</span>Chrome’s on-device translator, or your AI
-                  </td>
-                  <td data-label="Language Reactor" data-i18n-html="compareR5Lr">
-                    <span class="mark part">Pro</span>Machine translation, about 5 hours of new content a day<a
-                      class="fn"
-                      href="#src-4"
-                      aria-label="Source 4"
-                      >4</a
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="compareR6Th">Apple TV+</th>
-                  <td class="col-us" data-label="Captionary" data-i18n-html="compareR6Us">
-                    <span class="mark yes">Yes</span>Plus YouTube and Netflix
-                  </td>
-                  <td data-label="Language Reactor" data-i18n-html="compareR6Lr">
-                    <span class="mark no">No</span>YouTube and Netflix<a class="fn" href="#src-5" aria-label="Source 5">5</a>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="compareR7Th">Account</th>
-                  <td class="col-us" data-label="Captionary" data-i18n-html="compareR7Us">
-                    <span class="mark yes">None</span>Everything is stored in your browser
-                  </td>
-                  <td data-label="Language Reactor" data-i18n-html="compareR7Lr">
-                    <span class="mark part">Needed</span>For Pro, Lexa questions and sync
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="compareR8Th">Price</th>
-                  <td class="col-us" data-label="Captionary" data-i18n-html="compareR8Us">
-                    <span class="mark yes">Free</span>Your AI provider bills you for what you use, if anything
-                  </td>
-                  <td data-label="Language Reactor" data-i18n-html="compareR8Lr">
-                    <span class="mark part">Freemium</span>Pro is a monthly, 3-month or yearly subscription<a
-                      class="fn"
-                      href="#src-2"
-                      aria-label="Source 2"
-                      >2</a
-                    >
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="fair">
-            <div class="fair-col">
-              <h3 data-i18n-html="fairH3Ahead">Where Language Reactor is ahead</h3>
-              <ul class="plain">
-                <li data-i18n="fairLi1">Its website works on phones and tablets. Captionary is desktop Chrome only.</li>
-                <li data-i18n="fairLi2">
-                  Settings, saved words and chats live in your account and follow you across devices. Captionary has no sync; you move a
-                  JSON backup yourself.
-                </li>
-                <li data-i18n="fairLi3">With Pro, it makes subtitles by speech recognition, including for dubbed Netflix audio.</li>
-                <li data-i18n="fairLi4">
-                  It has a catalog of videos, books and podcasts, a chat partner called Aria, and an English course in beta.
-                </li>
-                <li data-i18n="fairLi5">
-                  Its Anki export includes images and audio. Captionary exports text: the word, its meaning and the sentence.
-                </li>
-              </ul>
-            </div>
-            <div class="fair-col">
-              <h3 data-i18n-html="fairH3Both">What both do</h3>
-              <p data-i18n="fairPBoth">
-                Dual subtitles, a subtitle list, auto-pause and line repeat, keyboard shortcuts, transliteration, word-frequency colors, a
-                text reader, local video files with your own subtitles, and Anki export.
-              </p>
-              <h3 data-i18n-html="fairH3Pick">Which to pick</h3>
-              <p data-i18n="fairPPick">
-                Pick Captionary if you want to look up phrases, choose your own AI, or keep a word list without paying. Pick Language
-                Reactor if you study on your phone, want your words in an online account, or watch dubbed Netflix shows that have no
-                subtitles.
-              </p>
-            </div>
-          </div>
-
-          <ol class="sources">
-            <li id="src-1" data-i18n-html="src1">
-              Language Reactor forum, staff reply of June 26, 2026:
-              <a href="https://forum.languagelearningwithnetflix.com/t/how-to-select-multiple-word-definitions/41477"
-                >How to select multiple word definitions?</a
-              >
+          <h2 id="phrases-h" data-i18n="navPhrases">How it works</h2>
+          <ol class="steps">
+            <li>
+              <div class="illustration bilingual">
+                <p lang="ja">
+                  <ruby>気<rt>き</rt></ruby
+                  >がついたら、もう<ruby>朝<rt>あさ</rt></ruby
+                  >になっていた。
+                </p>
+                <p id="example-translation">Before I knew it, it was already morning.</p>
+              </div>
+              <h3 data-i18n="dualH3">Watch in two languages</h3>
+              <p data-i18n="dualP">See the translation below the original. Blur it while you listen, then hover to check what you heard.</p>
             </li>
-            <li id="src-2" data-i18n-html="src2"><a href="https://www.languagereactor.com/pro-mode">Language Reactor Pro page</a></li>
-            <li id="src-3" data-i18n-html="src3">
-              <a href="https://www.languagereactor.com/help/updates">Language Reactor update history</a>, September 2026
+            <li>
+              <div class="illustration gloss" role="group" aria-label="Word by word versus as a phrase" data-i18n-aria="glossAria">
+                <p lang="es">se dio cuenta</p>
+                <p>
+                  <span class="sr" data-i18n="glossDt1">Word by word</span>
+                  <s data-i18n="glossDd1">himself · gave · bill</s>
+                </p>
+                <p>
+                  <span class="sr" data-i18n="glossDt2">As a phrase</span>
+                  <mark class="hl" data-i18n-html="glossDd2"><b lang="es">darse cuenta</b> · to realize</mark>
+                </p>
+              </div>
+              <h3 data-i18n="phrasesH2">Look up the whole phrase</h3>
+              <p data-i18n-html="phrasesP">
+                In Spanish, <i lang="es">cuenta</i> can mean “bill.” Select <i lang="es">se dio cuenta</i> and the meaning changes to “he
+                realized.”
+              </p>
             </li>
-            <li id="src-4" data-i18n-html="src4"><a href="https://www.languagereactor.com/help/faq">Language Reactor FAQ</a></li>
-            <li id="src-5" data-i18n-html="src5">
-              <a href="https://chromewebstore.google.com/detail/language-reactor/hoombieeljmmljlkjmnheibnpciblicm"
-                >Language Reactor on the Chrome Web Store</a
-              >
+            <li id="words">
+              <div class="illustration stack">
+                <div class="flashcard">
+                  <div class="flash-head">
+                    <svg aria-hidden="true"><use href="#i-bookmark-on" /></svg>
+                    <span data-i18n="wordsTagLearn1">Learning</span>
+                    <span class="time">12:04</span>
+                  </div>
+                  <b lang="es">darse cuenta</b>
+                  <span data-i18n="wordsMean1">to realize</span>
+                  <p lang="es">Al final, mi hermano <u>se dio cuenta</u> de que yo tenía razón.</p>
+                </div>
+              </div>
+              <h3 data-i18n="wordsH2">Save it with the scene</h3>
+              <p data-i18n="wordsP">
+                Keep the original line, translation and timestamp. Review with flashcards or export your words to Anki or CSV.
+              </p>
             </li>
           </ol>
-          <p class="fine" data-i18n-html="compareFine">
-            Language Reactor is made by Dioco. Captionary is independent and not affiliated with it. If something here is out of date,
-            <a href="https://github.com/mxggle/captionary/issues">open an issue</a> and we’ll correct it.
-          </p>
+        </div>
+      </section>
+
+      <section class="band tutor" id="ai" aria-labelledby="ai-h">
+        <div class="wrap split">
+          <div class="intro">
+            <svg class="spark" viewBox="0 0 56 56" aria-hidden="true" fill="currentColor">
+              <path d="M22 7Q23 27 43 28Q23 29 22 50Q21 29 1 28Q21 27 22 7ZM45 0Q46 10 56 11Q46 12 45 22Q44 12 34 11Q44 10 45 0Z" />
+            </svg>
+            <h2 id="ai-h" data-i18n-html="aiH2">Ask your own AI tutor</h2>
+            <p data-i18n="aiP">
+              Why this tense? Is that an idiom? Connect an AI service to explain the line and ask follow-up questions. Subtitles, look-ups
+              and review work without it.
+            </p>
+          </div>
+          <div class="ways">
+            <details>
+              <summary data-i18n="aiDt1">Sign in with ChatGPT</summary>
+              <p data-i18n="aiDd1">
+                Use your ChatGPT Plus, Pro or Business plan. No API key needed. Requests count toward your plan’s Codex usage limits.
+              </p>
+            </details>
+            <details open>
+              <summary data-i18n="aiDt2">Use your own API key</summary>
+              <p data-i18n="aiDd2">
+                OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI, or any OpenAI-compatible endpoint. You
+                pay the provider directly, at their prices.
+              </p>
+            </details>
+            <details>
+              <summary data-i18n="aiDt3">Run it on your computer</summary>
+              <p data-i18n="aiDd3">Use Ollama, LM Studio or Chrome’s built-in Gemini Nano to process requests on your computer.</p>
+            </details>
+            <details>
+              <summary data-i18n="aiPanelLabel">Model for each task</summary>
+              <p data-i18n="aiSmall">
+                Give each job its own model: a fast, cheap one for word look-ups and a stronger one for sentence breakdowns. Add a fallback
+                for outages and rate limits. Answers are cached, and an optional daily cap stops runaway spending.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 
       <section class="band" id="toolkit" aria-labelledby="toolkit-h">
         <div class="wrap">
-          <div class="section-head">
-            <h2 id="toolkit-h" data-i18n-html="toolkitH2">The rest of the toolkit</h2>
-          </div>
-          <dl class="grid3">
+          <h2 id="toolkit-h" data-i18n-html="toolkitH2">Tools for a closer listen</h2>
+          <dl class="tools">
             <div>
-              <dt data-i18n="tkDt1">Fits each player</dt>
-              <dd data-i18n="tkDd1">
-                Captionary’s button sits in the player’s own control bar, and its menus and look-up card take the site’s look and font.
-              </dd>
-            </div>
-            <div>
-              <dt data-i18n="tkDt2">Translation from the best source</dt>
-              <dd data-i18n="tkDd2">
-                A human subtitle track when there is one, then YouTube’s auto-translate, then Chrome’s on-device translator, then your AI.
-                Blur it until you hover, to test yourself.
-              </dd>
-            </div>
-            <div>
-              <dt data-i18n="tkDt3">Subtitle list</dt>
-              <dd data-i18n="tkDd3">Follows playback. Search it, jump to any line, copy it, or download an .srt with both languages.</dd>
-            </div>
-            <div>
-              <dt data-i18n="tkDt4">Romanization</dt>
-              <dd data-i18n="tkDd4">
-                Pinyin with tone marks, romaji for kana, and romanized Korean, Russian, Greek and more, under the original line.
-              </dd>
-            </div>
-            <div>
-              <dt data-i18n="tkDt5">Sentence breakdown</dt>
-              <dd data-i18n-html="tkDd5">
-                Press <kbd>E</kbd> for the current line’s translation, a literal gloss, its chunks and its grammar points.
-              </dd>
-            </div>
-            <div>
-              <dt data-i18n="tkDt6">Playback for study</dt>
+              <dt>
+                <svg aria-hidden="true"><use href="#i-repeat" /></svg><span data-i18n="tkDt6">Playback for study</span>
+              </dt>
               <dd data-i18n-html="tkDd6">
                 Pause after every line, repeat it, step back or forward, change speed. <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> by default,
                 and every shortcut can be remapped.
               </dd>
             </div>
             <div>
-              <dt data-i18n="tkDt7">Word frequency</dt>
+              <dt>
+                <svg aria-hidden="true"><use href="#i-list" /></svg><span data-i18n="tkDt3">Subtitle list</span>
+              </dt>
+              <dd data-i18n="tkDd3">Follows playback. Search it, jump to any line, copy it, or download an .srt with both languages.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg aria-hidden="true"><use href="#i-readings" /></svg><span data-i18n="tkDt4">Romanization</span>
+              </dt>
+              <dd data-i18n="tkDd4">
+                Pinyin with tone marks, romaji for kana, and romanized Korean, Russian, Greek and more, under the original line.
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <svg aria-hidden="true"><use href="#i-frequency" /></svg><span data-i18n="tkDt7">Word frequency</span>
+              </dt>
               <dd data-i18n="tkDd7">
                 Optional underlines show how rare a word is in film and TV subtitles, so you know which ones are worth saving.
               </dd>
             </div>
             <div>
-              <dt data-i18n="tkDt8">Reader</dt>
+              <dt>
+                <svg aria-hidden="true"><use href="#i-reader" /></svg><span data-i18n="tkDt8">Reader</span>
+              </dt>
               <dd data-i18n="tkDd8">
                 Paste text, open .txt, .srt or .vtt files, or right-click any web page to read it with clickable words.
               </dd>
             </div>
             <div>
-              <dt data-i18n="tkDt9">Your own videos</dt>
+              <dt>
+                <svg aria-hidden="true"><use href="#i-local" /></svg><span data-i18n="tkDt9">Your own videos</span>
+              </dt>
               <dd data-i18n="tkDd9">
                 Play a video file from your disk with its subtitle file and get the same overlay, list and look-ups.
               </dd>
@@ -668,37 +458,14 @@
         </div>
       </section>
 
-      <section class="band" id="privacy" aria-labelledby="privacy-h">
+      <section class="band questions" id="faq" aria-labelledby="faq-h">
         <div class="wrap split">
-          <div class="split-text">
-            <h2 id="privacy-h" data-i18n-html="privacyH2">Your keys and your words stay in your browser</h2>
-            <p data-i18n-html="privacyP">
-              There’s no Captionary account, no analytics and no ads. The code is
-              <a href="https://github.com/mxggle/captionary">on GitHub</a>, so you can check all of this yourself.
-            </p>
+          <div class="intro">
+            <h2 id="faq-h" data-i18n-html="faqH2">Questions</h2>
+            <a class="policy-link" href="privacy.html" data-preserve-lang>
+              <span data-i18n="navPrivacy">Privacy policy</span> <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <ul class="ticks ticks-wide">
-            <li data-i18n="privacyLi1">
-              API keys and ChatGPT sign-in tokens are kept in the extension’s local storage on your computer. They’re never synced or
-              exported, they go only to the service they belong to, and web pages can’t read them.
-            </li>
-            <li data-i18n="privacyLi2">
-              Chrome asks your permission for each AI service when you add it, one site at a time, and Captionary gives the access back when
-              you remove the service. ChatGPT sign-in also needs localhost for a moment, to read the result of OpenAI’s sign-in page; that
-              access is given back as soon as you’re signed in.
-            </li>
-            <li data-i18n="privacyLi3">
-              You choose how much context goes with a request: just the word, the sentence, or a couple of lines around it, and whether the
-              video title is included.
-            </li>
-            <li data-i18n="privacyLi4">Subtitle text is marked as untrusted in every prompt, and answers can’t load images or HTML.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="band" id="faq" aria-labelledby="faq-h">
-        <div class="wrap faq-wrap">
-          <h2 id="faq-h" data-i18n-html="faqH2">Questions</h2>
           <div class="faq">
             <details>
               <summary data-i18n="faqQ1">Is Captionary really free?</summary>
@@ -748,6 +515,214 @@
                 depends on the video.
               </p>
             </details>
+            <details id="hints">
+              <summary data-i18n="hintQ">How do I show hints without translating the whole line?</summary>
+              <p data-i18n="hintA">
+                In the player menu, keep the original subtitles on, hide the translation and turn on Definition hints. Set your vocabulary
+                level to choose which words get a hint. Words marked as known are skipped. Hints use Chrome’s on-device translator where
+                available, or an AI tutor you connect.
+              </p>
+            </details>
+            <details id="privacy">
+              <summary data-i18n-html="privacyH2">Your keys and your words stay in your browser</summary>
+              <p data-i18n="wordsLi3">No account and no subscription. The list lives in your browser.</p>
+              <p data-i18n-html="privacyP">
+                There’s no Captionary account, no analytics and no ads. The code is
+                <a href="https://github.com/mxggle/captionary">on GitHub</a>, so you can check all of this yourself.
+              </p>
+              <ul class="ticks ticks-wide">
+                <li data-i18n="privacyLi1">
+                  API keys and ChatGPT sign-in tokens are kept in the extension’s local storage on your computer. They’re never synced or
+                  exported, they go only to the service they belong to, and web pages can’t read them.
+                </li>
+                <li data-i18n="privacyLi2">
+                  Chrome asks your permission for each AI service when you add it, one site at a time, and Captionary gives the access back
+                  when you remove the service. ChatGPT sign-in also needs localhost for a moment, to read the result of OpenAI’s sign-in
+                  page; that access is given back as soon as you’re signed in.
+                </li>
+                <li data-i18n="privacyLi3">
+                  You choose how much context goes with a request: just the word, the sentence, or a couple of lines around it, and whether
+                  the video title is included.
+                </li>
+                <li data-i18n="privacyLi4">Subtitle text is marked as untrusted in every prompt, and answers can’t load images or HTML.</li>
+              </ul>
+            </details>
+            <details id="compare">
+              <summary data-i18n-html="compareH2">Captionary and Language Reactor compared</summary>
+              <p data-i18n="compareP">
+                Language Reactor is the best-known tool for learning from Netflix and YouTube, with two million Chrome users, and it does a
+                lot well. This is where the two differ. We checked every Language Reactor detail against its own pages on October 18, 2026.
+              </p>
+
+              <div class="table-scroll" role="region" aria-label="Comparison table" data-i18n-aria="compareTableAria" tabindex="0">
+                <table class="compare">
+                  <thead>
+                    <tr>
+                      <th scope="col"><span class="sr" data-i18n="compareFeatureSr">Feature</span></th>
+                      <th scope="col" class="col-us">Captionary</th>
+                      <th scope="col">Language Reactor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" data-i18n="compareR1Th">Look up several words at once</th>
+                      <td class="col-us" data-label="Captionary" data-i18n-html="compareR1Us">
+                        <span class="mark yes">Yes</span>Drag across them, or Shift+click
+                      </td>
+                      <td data-label="Language Reactor" data-i18n-html="compareR1Lr">
+                        <span class="mark no">No</span>One word at a time. Its team said in June 2026 that it’s under consideration.<a
+                          class="fn"
+                          href="#src-1"
+                          aria-label="Source 1"
+                          >1</a
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="compareR2Th">Save words and phrases</th>
+                      <td class="col-us" data-label="Captionary" data-i18n-html="compareR2Us">
+                        <span class="mark yes">Free</span>Flashcards, Anki and CSV export included
+                      </td>
+                      <td data-label="Language Reactor" data-i18n-html="compareR2Lr">
+                        <span class="mark part">Pro</span>Free only inside its PhrasePump drills<a
+                          class="fn"
+                          href="#src-2"
+                          aria-label="Source 2"
+                          >2</a
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="compareR3Th">AI explanations</th>
+                      <td class="col-us" data-label="Captionary" data-i18n-html="compareR3Us">
+                        <span class="mark yes">You set the cap</span>Word explanations, sentence breakdowns and follow-up chat, up to your
+                        provider’s limits and a daily cap you can change (300 requests by default)
+                      </td>
+                      <td data-label="Language Reactor" data-i18n-html="compareR3Lr">
+                        <span class="mark part">5 a day</span>Lexa AI: five free questions a day when signed in, unlimited with Pro<a
+                          class="fn"
+                          href="#src-3"
+                          aria-label="Source 3"
+                          >3</a
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="compareR4Th">Choose the AI model</th>
+                      <td class="col-us" data-label="Captionary" data-i18n-html="compareR4Us">
+                        <span class="mark yes">Yes</span>ChatGPT sign-in, 8 cloud providers with your own key, any OpenAI-compatible
+                        endpoint, or local models
+                      </td>
+                      <td data-label="Language Reactor" data-i18n-html="compareR4Lr">
+                        <span class="mark no">No</span>Language Reactor’s own AI
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="compareR5Th">Translation on Netflix when there’s no subtitle in your language</th>
+                      <td class="col-us" data-label="Captionary" data-i18n-html="compareR5Us">
+                        <span class="mark yes">Free</span>Chrome’s on-device translator, or your AI
+                      </td>
+                      <td data-label="Language Reactor" data-i18n-html="compareR5Lr">
+                        <span class="mark part">Pro</span>Machine translation, about 5 hours of new content a day<a
+                          class="fn"
+                          href="#src-4"
+                          aria-label="Source 4"
+                          >4</a
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="compareR6Th">Apple TV+</th>
+                      <td class="col-us" data-label="Captionary" data-i18n-html="compareR6Us">
+                        <span class="mark yes">Yes</span>Plus YouTube and Netflix
+                      </td>
+                      <td data-label="Language Reactor" data-i18n-html="compareR6Lr">
+                        <span class="mark no">No</span>YouTube and Netflix<a class="fn" href="#src-5" aria-label="Source 5">5</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="compareR7Th">Account</th>
+                      <td class="col-us" data-label="Captionary" data-i18n-html="compareR7Us">
+                        <span class="mark yes">None</span>Everything is stored in your browser
+                      </td>
+                      <td data-label="Language Reactor" data-i18n-html="compareR7Lr">
+                        <span class="mark part">Needed</span>For Pro, Lexa questions and sync
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="compareR8Th">Price</th>
+                      <td class="col-us" data-label="Captionary" data-i18n-html="compareR8Us">
+                        <span class="mark yes">Free</span>Your AI provider bills you for what you use, if anything
+                      </td>
+                      <td data-label="Language Reactor" data-i18n-html="compareR8Lr">
+                        <span class="mark part">Freemium</span>Pro is a monthly, 3-month or yearly subscription<a
+                          class="fn"
+                          href="#src-2"
+                          aria-label="Source 2"
+                          >2</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="fair">
+                <div class="fair-col">
+                  <h3 data-i18n-html="fairH3Ahead">Where Language Reactor is ahead</h3>
+                  <ul class="plain">
+                    <li data-i18n="fairLi1">Its website works on phones and tablets. Captionary is desktop Chrome only.</li>
+                    <li data-i18n="fairLi2">
+                      Settings, saved words and chats live in your account and follow you across devices. Captionary has no sync; you move a
+                      JSON backup yourself.
+                    </li>
+                    <li data-i18n="fairLi3">With Pro, it makes subtitles by speech recognition, including for dubbed Netflix audio.</li>
+                    <li data-i18n="fairLi4">
+                      It has a catalog of videos, books and podcasts, a chat partner called Aria, and an English course in beta.
+                    </li>
+                    <li data-i18n="fairLi5">
+                      Its Anki export includes images and audio. Captionary exports text: the word, its meaning and the sentence.
+                    </li>
+                  </ul>
+                </div>
+                <div class="fair-col">
+                  <h3 data-i18n-html="fairH3Both">What both do</h3>
+                  <p data-i18n="fairPBoth">
+                    Dual subtitles, a subtitle list, auto-pause and line repeat, keyboard shortcuts, transliteration, word-frequency colors,
+                    a text reader, local video files with your own subtitles, and Anki export.
+                  </p>
+                  <h3 data-i18n-html="fairH3Pick">Which to pick</h3>
+                  <p data-i18n="fairPPick">
+                    Pick Captionary if you want to look up phrases, choose your own AI, or keep a word list without paying. Pick Language
+                    Reactor if you study on your phone, want your words in an online account, or watch dubbed Netflix shows that have no
+                    subtitles.
+                  </p>
+                </div>
+              </div>
+
+              <ol class="sources">
+                <li id="src-1" data-i18n-html="src1">
+                  Language Reactor forum, staff reply of June 26, 2026:
+                  <a href="https://forum.languagelearningwithnetflix.com/t/how-to-select-multiple-word-definitions/41477"
+                    >How to select multiple word definitions?</a
+                  >
+                </li>
+                <li id="src-2" data-i18n-html="src2"><a href="https://www.languagereactor.com/pro-mode">Language Reactor Pro page</a></li>
+                <li id="src-3" data-i18n-html="src3">
+                  <a href="https://www.languagereactor.com/help/updates">Language Reactor update history</a>, September 2026
+                </li>
+                <li id="src-4" data-i18n-html="src4"><a href="https://www.languagereactor.com/help/faq">Language Reactor FAQ</a></li>
+                <li id="src-5" data-i18n-html="src5">
+                  <a href="https://chromewebstore.google.com/detail/language-reactor/hoombieeljmmljlkjmnheibnpciblicm"
+                    >Language Reactor on the Chrome Web Store</a
+                  >
+                </li>
+              </ol>
+              <p class="fine" data-i18n-html="compareFine">
+                Language Reactor is made by Dioco. Captionary is independent and not affiliated with it. If something here is out of date,
+                <a href="https://github.com/mxggle/captionary/issues">open an issue</a> and we’ll correct it.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -759,12 +734,13 @@
             A short setup guide asks which language you’re learning and helps you connect a tutor, or skip that for now.
           </p>
           <a
-            class="btn btn-primary btn-lg"
+            class="btn btn-lg"
             href="https://chromewebstore.google.com/detail/captionary/imcclapmlgkhceckdmnhhcchmgjkcbci"
             data-cta="footer"
-            data-i18n="ctaFooter"
-            >Add to Chrome, it’s free</a
           >
+            <svg aria-hidden="true"><use href="#i-chrome" /></svg>
+            <span data-i18n="ctaFooter">Add to Chrome, it’s free</span>
+          </a>
         </div>
       </section>
     </main>
@@ -783,6 +759,7 @@
     </footer>
 
     <script src="i18n.js" defer></script>
+    <script src="navigation.js" defer></script>
     <script src="demo.js" defer></script>
   </body>
 </html>

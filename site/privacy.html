@@ -22,7 +22,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Captionary" />
     <meta property="og:title" content="Privacy policy · Captionary" />
-    <meta property="og:description" content="How the Captionary Chrome extension handles subtitles, your study data and optional AI requests." />
+    <meta
+      property="og:description"
+      content="How the Captionary Chrome extension handles subtitles, your study data and optional AI requests."
+    />
     <meta property="og:url" content="https://captionary.nihongo.day/privacy.html" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
@@ -39,10 +42,7 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="The headline “Look up whole phrases in the shows you watch” beside a video player whose look-up card explains “cuenta” in a Spanish subtitle."
-    />
+    <meta property="og:image:alt" content="Captionary shows the meaning of “se dio cuenta” in a Spanish subtitle." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -68,39 +68,82 @@
           </svg>
           <span>Captionary</span>
         </a>
-        <nav class="head-nav" aria-label="Sections" data-i18n-aria="navAria">
-          <a href="index.html#phrases" data-preserve-lang data-i18n="navPhrases">Phrases</a>
-          <a href="index.html#ai" data-preserve-lang data-i18n="navAi">AI tutor</a>
-          <a href="index.html#compare" data-preserve-lang data-i18n="navCompare">vs Language Reactor</a>
-          <a href="index.html#faq" data-preserve-lang data-i18n="navFaq">FAQ</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="sections"
+          aria-expanded="false"
+          aria-label="Sections"
+          data-i18n-aria="navAria"
+          hidden
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.9"
+          >
+            <path class="menu-open" d="M3 6h18M3 12h18M3 18h18" />
+            <path class="menu-close" d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
+        <nav id="sections" class="head-nav" aria-label="Sections" data-i18n-aria="navAria">
+          <a data-preserve-lang href="index.html#phrases" data-i18n="navPhrases">How it works</a>
+          <a data-preserve-lang href="index.html#ai" data-i18n="navAi">AI tutor</a>
+          <a data-preserve-lang href="index.html#toolkit" data-i18n="navTools">Tools</a>
+          <a data-preserve-lang href="index.html#faq" data-i18n="navFaq">FAQ</a>
         </nav>
         <div class="head-end">
-          <select class="lang-select" data-site-lang-select aria-label="Page language" data-i18n-aria="langAria">
-            <option value="en" lang="en">English</option>
-            <option value="zh-CN" lang="zh-CN">简体中文</option>
-            <option value="zh-TW" lang="zh-TW">繁體中文</option>
-            <option value="ja" lang="ja">日本語</option>
-            <option value="es" lang="es">Español</option>
-            <option value="fr" lang="fr">Français</option>
-            <option value="de" lang="de">Deutsch</option>
-            <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
-            <option value="ko" lang="ko">한국어</option>
-            <option value="it" lang="it">Italiano</option>
-            <option value="id" lang="id">Bahasa Indonesia</option>
-          </select>
+          <div class="language">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9.5" />
+              <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+              <path d="M2.5 12h19" />
+            </svg>
+            <select class="lang-select" data-site-lang-select aria-label="Page language" data-i18n-aria="langAria">
+              <option value="en" lang="en">English</option>
+              <option value="zh-CN" lang="zh-CN">简体中文</option>
+              <option value="zh-TW" lang="zh-TW">繁體中文</option>
+              <option value="ja" lang="ja">日本語</option>
+              <option value="es" lang="es">Español</option>
+              <option value="fr" lang="fr">Français</option>
+              <option value="de" lang="de">Deutsch</option>
+              <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+              <option value="ko" lang="ko">한국어</option>
+              <option value="it" lang="it">Italiano</option>
+              <option value="id" lang="id">Bahasa Indonesia</option>
+            </select>
+          </div>
           <a
             class="btn btn-primary btn-sm"
             href="https://chromewebstore.google.com/detail/captionary/imcclapmlgkhceckdmnhhcchmgjkcbci"
             data-cta="header"
-            data-i18n="ctaHeader"
-            >Add to Chrome</a
           >
+            <span data-i18n="ctaHeader">Add to Chrome</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 16 16 4M5 4h11v11" />
+            </svg>
+          </a>
         </div>
       </div>
     </header>
 
-    <main id="main">
-      <article class="wrap legal">
+    <main id="main" class="wrap policy">
+      <nav class="legal-toc" aria-label="Sections" data-i18n-aria="navAria">
+        <a href="#stored" data-i18n-html="storedH2">Data stored in your browser</a>
+        <a href="#content" data-i18n-html="contentH2">Video and reading content</a>
+        <a href="#requests" data-i18n-html="requestsH2">Requests to other services</a>
+        <a href="#ai" data-i18n-html="aiH2">Optional AI features</a>
+        <a href="#chatgpt" data-i18n-html="chatgptH2">Optional ChatGPT account sign-in</a>
+        <a href="#purpose" data-i18n-html="purposeH2">Purpose and sharing</a>
+        <a href="#retention" data-i18n-html="retentionH2">Retention and your controls</a>
+        <a href="#contact" data-i18n-html="contactH2">Changes and contact</a>
+      </nav>
+      <article class="legal">
         <h1 data-i18n-html="h1">Captionary Privacy Policy</h1>
 
         <p class="updated" data-i18n="updated">Last updated December 19, 2026.</p>
@@ -134,9 +177,9 @@
           or imported reading material.
         </p>
         <p data-i18n="contentP2">
-          When you save a word or line from a local video, Captionary stores the file name, size and modification time
-          locally to match it to that video. Captionary does not upload the video file as part of
-          playback. If you use cloud AI on text or subtitles from a local file, that text can be sent to the configured AI service.
+          When you save a word or line from a local video, Captionary stores the file name, size and modification time locally to match it
+          to that video. Captionary does not upload the video file as part of playback. If you use cloud AI on text or subtitles from a
+          local file, that text can be sent to the configured AI service.
         </p>
         <h2 id="requests" data-i18n-html="requestsH2">Requests to other services</h2>
         <ul class="plain">
@@ -167,9 +210,9 @@
           sentence, subtitle text, prompt, or chat to that provider. Requests can also contain your selected languages and learning level.
           Depending on the task and your privacy settings, requests may include nearby subtitle lines, an existing translation, or the media
           title. Title sharing is on by default; in the reader, the title is the web page’s title. The “In the show” tab is off by default;
-          if you turn it on and open it for a name or term in a video, that request also includes the episode’s subtitle lines that
-          mention it (only lines up to where you are watching, unless you allow spoilers). Follow-up chat includes recent conversation
-          turns; subtitle translation sends batches of subtitle lines.
+          if you turn it on and open it for a name or term in a video, that request also includes the episode’s subtitle lines that mention
+          it (only lines up to where you are watching, unless you allow spoilers). Follow-up chat includes recent conversation turns;
+          subtitle translation sends batches of subtitle lines.
         </p>
         <p data-i18n="aiP2">
           If you choose a fallback provider, a request the main provider cannot answer (for example during an outage, a rate limit, or a
@@ -180,11 +223,10 @@
           service, unless another configured service uses the same site.
         </p>
         <p data-i18n="aiP4">
-          Automatic explanations, AI translation and AI definition hints can send requests automatically.
-          AI hints send batches of subtitle lines, including upcoming lines, to your selected provider.
-          In local video mode, automatic AI requests require your permission for each file.
-          Review your settings before studying private material. Avoid sending sensitive personal information to a provider unless you
-          intend to do so.
+          Automatic explanations, AI translation and AI definition hints can send requests automatically. AI hints send batches of subtitle
+          lines, including upcoming lines, to your selected provider. In local video mode, automatic AI requests require your permission for
+          each file. Review your settings before studying private material. Avoid sending sensitive personal information to a provider
+          unless you intend to do so.
         </p>
         <p data-i18n="aiP5">
           You can change the explanation context scope and title-sharing setting, choose another provider, disable automatic explanations,
@@ -280,5 +322,6 @@
 
     <script src="privacy.js" defer></script>
     <script src="i18n.js" defer></script>
+    <script src="navigation.js" defer></script>
   </body>
 </html>

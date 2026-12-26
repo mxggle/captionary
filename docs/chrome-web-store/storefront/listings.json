@@ -1,0 +1,189 @@
+{
+  "en": {
+    "summary": "Learn with dual subtitles on YouTube, Netflix and Apple TV+. Look up phrases, review words and connect your own AI.",
+    "intro": "Captionary is a free Chrome extension for learning languages with videos. Read both subtitle tracks, replay a line, look up a phrase and save it for review. The source is on GitHub. For explanations, connect your own AI service, an OpenAI-compatible endpoint or a local model.",
+    "features": [
+      "Watch with dual subtitles on YouTube, Netflix and Apple TV+. Hide the translation until you hover to test yourself.",
+      "Click a timestamp to jump back, press S to repeat a line or pause automatically after each line.",
+      "Prefer reading in the original language? Hide the translation and turn on short hints for difficult words and phrases at your level.",
+      "Listen to a word, see Japanese readings or Chinese pinyin, and spot words you’re learning when they appear again.",
+      "Review with flashcards or export your vocabulary to CSV or an Anki-compatible file.",
+      "Open an article, paste text or play a local video with SRT or VTT subtitles."
+    ],
+    "notes": [
+      "Start for free without an account. Your words are saved in your browser by default. Online dictionary searches send the term to the dictionary. Wiktionary definitions are in English.",
+      "The optional AI tutor explains phrases in context and answers follow-up questions. Connect a local model or a cloud provider. Cloud services receive the text and context you choose and may charge for use.",
+      "Subtitles and translations vary by video, platform and browser. Streaming subscriptions are separate."
+    ]
+  },
+  "zh_CN": {
+    "summary": "在 YouTube、Netflix 和 Apple TV+ 看视频学外语。双语字幕、划词查询、单句重听、生词复习，支持接入自己的 AI 服务和本地模型。源码公开。",
+    "intro": "Captionary 是一款免费、源码公开的 Chrome 外语学习插件。在视频里对照双语字幕，点单词或划选短语就能查意思，没听清的那句可以反复听。收藏时，原句也会一起存进生词本。\n\n想知道一句台词为什么这么说？可以接入自己的 AI 服务、兼容 OpenAI 的接口或本地模型。不接 AI 也能查词和复习。",
+    "features": [
+      "在 YouTube、Netflix 和 Apple TV+ 网页版看双语字幕。想先自己听懂？把译文藏起来，移上鼠标再看。",
+      "点击字幕列表里的时间跳回那一句，按 S 重听，也可以设置每句结束后自动暂停。",
+      "想练习看原文？可以隐藏整句翻译，按自己的词汇水平，只在难词和短语下方显示简短提示。",
+      "点单词听发音，看日语注音或中文拼音。正在学的词再次出现时，会带上下划线。",
+      "用单词卡复习，或把生词本导出为 CSV 文件或 Anki 可导入的文本文件。",
+      "打开网页文章、粘贴文字，或给本地视频配上 SRT、VTT 字幕。"
+    ],
+    "notes": [
+      "免费使用，无需注册。生词默认保存在浏览器里。查询在线词典时，所查的词会发给对应服务。Wiktionary 提供英文释义。",
+      "需要解释时，可以接入本地模型或云端服务，让 AI 结合原句讲解，还能接着追问。云端服务会收到你选择的文字和上下文，可能另行收费。",
+      "字幕和翻译是否可用取决于视频、平台和浏览器。付费视频服务需另行订阅。"
+    ]
+  },
+  "zh_TW": {
+    "summary": "在 YouTube、Netflix 和 Apple TV+ 看影片學外語。雙語字幕、選字查詢、單句重播、單字複習，支援串接自己的 AI 服務或本機模型。原始碼公開。",
+    "intro": "Captionary 是免費、原始碼公開的 Chrome 外語學習擴充功能。對照雙語字幕，點選單字或反白片語查意思，沒聽清楚的那句可以重播。收藏時，原句也會一起存進單字本。\n\n想了解一句台詞為什麼這麼說？可以串接自己的 AI 服務、相容於 OpenAI 的 API 或本機模型。不接 AI 也能查單字和複習。",
+    "features": [
+      "在 YouTube、Netflix 和 Apple TV+ 網頁版看雙語字幕。想先練聽力？隱藏譯文，滑鼠移上去再看。",
+      "點選字幕清單中的時間跳回那一句，按 S 再聽一次，也能設定每句結束時自動暫停。",
+      "想練習看原文？可以隱藏整句翻譯，依你的詞彙程度，只在難字和片語下方顯示簡短提示。",
+      "點選單字聽發音，查看日文讀音或中文拼音。正在學的單字再次出現時，會加上底線。",
+      "用字卡複習，或將單字本匯出為 CSV 檔或 Anki 可匯入的文字檔。",
+      "開啟網頁文章、貼上文字，或替電腦裡的影片載入 SRT 或 VTT 字幕。"
+    ],
+    "notes": [
+      "免費使用，無須註冊。單字預設儲存在瀏覽器中。查詢線上字典時，查詢的詞會傳送給該服務。Wiktionary 提供英文釋義。",
+      "需要說明時，可以連接本機模型或雲端服務，請 AI 根據原句解釋，還能接著提問。雲端服務會收到你選擇的文字和上下文，可能另行收費。",
+      "字幕和翻譯功能會依影片、平台和瀏覽器而異。付費影音服務需另行訂閱。"
+    ]
+  },
+  "ja": {
+    "summary": "YouTube、Netflix、Apple TV+ で語学学習。二言語字幕、フレーズ検索、リピート再生、単語の復習に対応。お使いの AI サービスやローカルモデルも接続できます。",
+    "intro": "Captionary は動画で外国語を学ぶための無料の Chrome 拡張機能です。原文と訳を見比べ、単語をクリックしたりフレーズをドラッグしたりして意味を調べ、セリフごと保存して復習できます。ソースコードは GitHub で公開しています。\n\n詳しい解説がほしいときは、普段使う AI サービスや OpenAI 互換 API、ローカルモデルを接続できます。",
+    "features": [
+      "YouTube、Netflix、Apple TV+ のウェブ版で原文と訳を同時に表示。まずは耳で聞いて、マウスを重ねたときだけ訳を表示することもできます。",
+      "字幕一覧の時刻をクリックして、聞き逃したセリフに戻れます。S キーで繰り返し再生したり、一文ごとに自動で止めたりできます。",
+      "原語字幕で挑戦したいときは、全文訳を隠し、語彙レベルに合わせて難しい単語や表現にだけ短いヒントを表示できます。",
+      "単語の発音を聞いたり、日本語のふりがなや中国語のピンインを表示したりできます。学習中の単語には次に出てきたときも下線が付きます。",
+      "単語カードで復習。CSV や Anki に取り込めるテキスト形式で書き出せます。",
+      "ウェブ記事や貼り付けた文章のほか、手元の動画に SRT・VTT 字幕を付けて学習できます。"
+    ],
+    "notes": [
+      "アカウント登録なしで無料で使えます。単語は初期設定ではブラウザに保存されます。オンライン辞書を使うと、検索語がその辞書に送信されます。Wiktionary の語義は英語で表示されます。",
+      "必要に応じて、ローカルモデルやクラウドサービスを接続できます。AI に文脈に沿った解説を頼んだり、追加の質問をしたりできます。クラウドサービスには選択したテキストと文脈が送信され、利用料がかかる場合があります。",
+      "字幕や翻訳の対応状況は動画、サービス、ブラウザによって異なります。有料の動画配信サービスには別途契約が必要です。"
+    ]
+  },
+  "es": {
+    "summary": "Aprende con subtítulos dobles en YouTube, Netflix y Apple TV+. Consulta expresiones, repasa palabras y conecta tu propia IA.",
+    "intro": "Captionary es una extensión gratuita de Chrome para aprender idiomas con vídeos. Compara el original con la traducción, busca palabras y expresiones en los subtítulos y guárdalas para repasar. El código está en GitHub. Para obtener explicaciones puedes conectar tu servicio de IA, una API compatible con OpenAI o un modelo local.",
+    "features": [
+      "Lee los subtítulos originales y la traducción en YouTube, Netflix y Apple TV+. Puedes ocultar la traducción hasta que pases el cursor.",
+      "Haz clic en una marca de tiempo para volver a una frase. Pulsa S para repetirla o activa la pausa automática después de cada frase.",
+      "Si prefieres leer el original, oculta la traducción y activa pistas breves bajo las palabras y expresiones difíciles para tu nivel.",
+      "Escucha la pronunciación, consulta las lecturas en japonés o el pinyin en chino. Las palabras que estás aprendiendo aparecen subrayadas cuando vuelves a verlas.",
+      "Repasa con tarjetas o exporta tu vocabulario en CSV o en un archivo compatible con Anki.",
+      "Abre un artículo, pega un texto o reproduce un vídeo local con subtítulos SRT o VTT."
+    ],
+    "notes": [
+      "Puedes empezar gratis y sin cuenta. Por defecto, las palabras se guardan en el navegador. Al usar un diccionario en línea, se le envía el término que buscas. Las definiciones de Wiktionary están en inglés.",
+      "El tutor de IA es opcional. Explica expresiones en contexto y responde a tus preguntas. Puedes conectar un modelo local o un servicio en la nube. Los servicios en la nube reciben el texto y el contexto que elijas y pueden cobrar por el uso.",
+      "Los subtítulos y la traducción dependen del vídeo, la plataforma y el navegador. Las suscripciones a servicios de vídeo se pagan aparte."
+    ]
+  },
+  "fr": {
+    "summary": "Sous-titres bilingues sur YouTube, Netflix et Apple TV+. Cherchez des expressions, révisez vos mots et connectez votre IA.",
+    "intro": "Captionary est une extension Chrome gratuite pour apprendre les langues avec des vidéos. Comparez les sous-titres, réécoutez une réplique et enregistrez vos expressions pour les réviser. Le code est sur GitHub. Pour les explications, vous pouvez connecter votre service d’IA, une API compatible avec OpenAI ou un modèle local.",
+    "features": [
+      "Affichez les sous-titres et leur traduction sur YouTube, Netflix et Apple TV+. Pour tester votre compréhension, ne révélez la traduction qu’au survol.",
+      "Cliquez sur un horodatage pour revenir à une réplique. Appuyez sur S pour la réécouter ou activez la pause automatique après chaque réplique.",
+      "Pour lire en version originale, masquez la traduction et affichez de courts indices sous les mots et expressions difficiles à votre niveau.",
+      "Écoutez la prononciation, affichez les furigana en japonais ou le pinyin en chinois. Les mots que vous apprenez sont soulignés quand vous les retrouvez.",
+      "Révisez avec des fiches ou exportez votre vocabulaire au format CSV ou dans un fichier compatible avec Anki.",
+      "Ouvrez un article, collez un texte ou lisez une vidéo locale avec des sous-titres SRT ou VTT."
+    ],
+    "notes": [
+      "Commencez gratuitement, sans compte. Vos mots sont enregistrés par défaut dans le navigateur. Un dictionnaire en ligne reçoit le terme recherché. Les définitions de Wiktionary sont en anglais.",
+      "Le tuteur IA est facultatif. Il explique les expressions en contexte et répond à vos questions. Connectez un modèle local ou un service en ligne. Ce dernier reçoit le texte et le contexte que vous choisissez et peut facturer son utilisation.",
+      "Les sous-titres et les traductions dépendent de la vidéo, de la plateforme et du navigateur. Les abonnements aux plateformes vidéo sont à souscrire séparément."
+    ]
+  },
+  "de": {
+    "summary": "Zweisprachige Untertitel auf YouTube, Netflix und Apple TV+. Schlag Wörter nach, übe Vokabeln und verbinde deine eigene KI.",
+    "intro": "Captionary ist eine kostenlose Chrome-Erweiterung zum Sprachenlernen mit Videos. Vergleiche Original und Übersetzung, hör einzelne Sätze noch einmal und speichere Ausdrücke zum Üben. Den Quellcode findest du auf GitHub. Für Erklärungen kannst du deinen KI-Dienst, eine OpenAI-kompatible API oder ein lokales Modell anbinden.",
+    "features": [
+      "Lies auf YouTube, Netflix und Apple TV+ das Original und die Übersetzung zusammen. Zum Üben kannst du die Übersetzung erst einblenden, wenn du mit der Maus darüberfährst.",
+      "Klicke auf eine Zeitangabe, um zurückzuspringen. Mit S hörst du die Zeile noch einmal. Du kannst auch nach jeder Zeile automatisch pausieren.",
+      "Du liest lieber im Original? Blende die Übersetzung aus und lass dir kurze Hinweise zu schwierigen Wörtern und Wendungen auf deinem Niveau anzeigen.",
+      "Hör dir die Aussprache an und blende japanische Lesungen oder chinesisches Pinyin ein. Wörter, die du gerade lernst, sind beim nächsten Mal unterstrichen.",
+      "Übe mit Lernkarten oder exportiere deine Wörter als CSV oder als Datei für Anki.",
+      "Öffne einen Artikel, füge einen Text ein oder spiele ein lokales Video mit SRT- oder VTT-Untertiteln ab."
+    ],
+    "notes": [
+      "Du kannst kostenlos und ohne Konto loslegen. Deine Wörter werden standardmäßig im Browser gespeichert. Online-Wörterbücher erhalten den gesuchten Begriff. Die Definitionen aus Wiktionary sind auf Englisch.",
+      "Der optionale KI-Tutor erklärt Ausdrücke im Zusammenhang und beantwortet Rückfragen. Du kannst ein lokales Modell oder einen Cloud-Dienst verbinden. Cloud-Dienste erhalten den ausgewählten Text und Kontext und können Gebühren berechnen.",
+      "Untertitel und Übersetzungen hängen von Video, Plattform und Browser ab. Streaming-Abos sind separat erhältlich."
+    ]
+  },
+  "pt_BR": {
+    "summary": "Aprenda com legendas duplas no YouTube, na Netflix e no Apple TV+. Consulte expressões, revise palavras e conecte sua IA.",
+    "intro": "O Captionary é uma extensão gratuita do Chrome para aprender idiomas com vídeos. Compare a fala original e a tradução, repita trechos e salve expressões para revisar. O código está no GitHub. Para receber explicações, conecte seu serviço de IA, uma API compatível com a OpenAI ou um modelo local.",
+    "features": [
+      "Leia o original e a tradução no YouTube, na Netflix e no Apple TV+. Para testar sua compreensão, mostre a tradução só quando passar o mouse.",
+      "Clique no tempo indicado para voltar a uma fala. Pressione S para ouvir de novo ou ative a pausa automática depois de cada fala.",
+      "Prefere ler no idioma original? Oculte a tradução e ative dicas curtas embaixo das palavras e expressões difíceis para o seu nível.",
+      "Ouça a pronúncia, veja as leituras em japonês ou o pinyin em chinês. As palavras que você está aprendendo ficam sublinhadas quando aparecem de novo.",
+      "Revise com cartões ou exporte seu vocabulário em CSV ou em um arquivo compatível com o Anki.",
+      "Abra um artigo, cole um texto ou reproduza um vídeo do computador com legendas SRT ou VTT."
+    ],
+    "notes": [
+      "Comece de graça, sem criar conta. Por padrão, suas palavras ficam salvas no navegador. Ao consultar um dicionário on-line, você envia a ele o termo pesquisado. As definições do Wiktionary estão em inglês.",
+      "O tutor de IA é opcional. Ele explica expressões no contexto e responde às suas perguntas. Conecte um modelo local ou um serviço em nuvem. Os serviços em nuvem recebem o texto e o contexto que você escolher e podem cobrar pelo uso.",
+      "As legendas e traduções dependem do vídeo, da plataforma e do navegador. As assinaturas de streaming são cobradas à parte."
+    ]
+  },
+  "ko": {
+    "summary": "YouTube, Netflix, Apple TV+에서 이중 자막으로 외국어를 공부하세요. 표현 검색, 구간 반복, 단어 복습과 원하는 AI 서비스 연결을 지원해요.",
+    "intro": "Captionary는 영상으로 외국어를 배우는 무료 Chrome 확장 프로그램이에요. 원문과 번역을 비교하고, 단어나 표현을 찾아 대사와 함께 저장하고 복습하세요. 소스 코드는 GitHub에서 볼 수 있어요. 자세한 설명이 필요할 때는 쓰던 AI 서비스, OpenAI 호환 API 또는 로컬 모델을 연결할 수 있어요.",
+    "features": [
+      "YouTube, Netflix, Apple TV+에서 원문 자막과 번역을 함께 보세요. 먼저 듣고 이해해 보고 싶다면 마우스를 올릴 때만 번역이 보이도록 설정하세요.",
+      "자막 목록에서 시간을 클릭해 원하는 대사로 돌아가세요. S 키를 누르면 다시 들을 수 있고, 한 줄마다 자동으로 멈추도록 설정할 수도 있어요.",
+      "원문으로 읽고 싶다면 전체 번역을 숨기고 내 어휘 수준에 맞춰 어려운 단어나 표현 아래에만 짧은 힌트를 켜세요.",
+      "단어의 발음을 듣고 일본어 후리가나나 중국어 병음을 확인하세요. 학습 중인 단어가 다시 나오면 밑줄로 표시돼요.",
+      "카드로 복습하거나 단어장을 CSV 또는 Anki용 파일로 내보내세요.",
+      "웹 문서를 열거나 글을 붙여 넣으세요. 컴퓨터에 저장된 영상에 SRT 또는 VTT 자막을 불러올 수도 있어요."
+    ],
+    "notes": [
+      "가입 없이 무료로 시작할 수 있어요. 단어는 기본적으로 브라우저에 저장돼요. 온라인 사전을 사용하면 검색어가 해당 서비스로 전송돼요. Wiktionary의 뜻풀이는 영어로 제공돼요.",
+      "원할 때만 로컬 모델이나 클라우드 서비스를 연결해 AI 튜터를 사용하세요. 문맥에 맞는 설명을 듣고 추가 질문도 할 수 있어요. 클라우드 서비스에는 선택한 텍스트와 문맥이 전송되며 요금이 부과될 수 있어요.",
+      "자막과 번역은 영상, 플랫폼, 브라우저에 따라 달라요. 유료 스트리밍 서비스는 별도로 구독해야 해요."
+    ]
+  },
+  "it": {
+    "summary": "Sottotitoli doppi su YouTube, Netflix e Apple TV+. Cerca espressioni, ripassa le parole e collega il tuo servizio di IA.",
+    "intro": "Captionary è un’estensione gratuita di Chrome per imparare le lingue con i video. Confronta originale e traduzione, riascolta una battuta e salva le espressioni da ripassare. Il codice è su GitHub. Per le spiegazioni puoi collegare il tuo servizio di IA, un’API compatibile con OpenAI o un modello locale.",
+    "features": [
+      "Leggi i sottotitoli originali e la traduzione su YouTube, Netflix e Apple TV+. Per metterti alla prova, mostra la traduzione solo quando ci passi sopra con il mouse.",
+      "Fai clic sul minutaggio per tornare a una battuta. Premi S per riascoltarla o attiva la pausa automatica dopo ogni battuta.",
+      "Vuoi leggere in lingua originale? Nascondi la traduzione e attiva brevi indizi sotto le parole e le espressioni difficili per il tuo livello.",
+      "Ascolta la pronuncia e visualizza i furigana per il giapponese o il pinyin per il cinese. Le parole che stai imparando sono sottolineate quando le incontri di nuovo.",
+      "Ripassa con le schede o esporta il vocabolario in CSV o in un file compatibile con Anki.",
+      "Apri un articolo, incolla un testo o riproduci un video locale con sottotitoli SRT o VTT."
+    ],
+    "notes": [
+      "Inizia gratis, senza creare un account. Per impostazione predefinita le parole vengono salvate nel browser. I dizionari online ricevono il termine cercato. Le definizioni di Wiktionary sono in inglese.",
+      "Il tutor IA è facoltativo. Spiega le espressioni nel contesto e risponde alle tue domande. Puoi collegare un modello locale o un servizio cloud. I servizi cloud ricevono il testo e il contesto che scegli e possono essere a pagamento.",
+      "I sottotitoli e le traduzioni dipendono dal video, dalla piattaforma e dal browser. Gli abbonamenti ai servizi di streaming sono separati."
+    ]
+  },
+  "id": {
+    "summary": "Belajar lewat subtitel dua bahasa di YouTube, Netflix, dan Apple TV+. Cari arti frasa, ulangi kosakata, dan hubungkan AI pilihanmu.",
+    "intro": "Captionary adalah ekstensi Chrome gratis untuk belajar bahasa lewat video. Bandingkan teks asli dan terjemahan, putar ulang dialog, lalu simpan kata dan frasa untuk diulas. Kode sumber tersedia di GitHub. Untuk penjelasan, hubungkan layanan AI pilihanmu, API yang kompatibel dengan OpenAI, atau model lokal.",
+    "features": [
+      "Baca subtitel asli dan terjemahannya di YouTube, Netflix, dan Apple TV+. Untuk menguji pemahaman, tampilkan terjemahan hanya saat Anda mengarahkan kursor ke subtitel.",
+      "Klik penanda waktu untuk kembali ke dialog tertentu. Tekan S untuk mendengarkannya lagi atau aktifkan jeda otomatis setelah setiap baris.",
+      "Ingin membaca teks asli? Sembunyikan terjemahan dan aktifkan petunjuk singkat di bawah kata dan frasa yang sulit untuk tingkat kosakatamu.",
+      "Dengarkan pelafalan dan tampilkan furigana untuk bahasa Jepang atau pinyin untuk bahasa Mandarin. Kata yang sedang Anda pelajari akan digarisbawahi saat muncul lagi.",
+      "Berlatihlah dengan kartu kosakata atau ekspor daftar kata ke CSV atau berkas yang bisa diimpor ke Anki.",
+      "Buka artikel, tempel teks, atau putar video dari komputer dengan subtitel SRT atau VTT."
+    ],
+    "notes": [
+      "Mulai gratis tanpa akun. Secara default, kosakata Anda disimpan di peramban. Kamus daring menerima istilah yang Anda cari. Definisi dari Wiktionary tersedia dalam bahasa Inggris.",
+      "Tutor AI bersifat opsional. Tutor menjelaskan frasa sesuai konteks dan menjawab pertanyaan lanjutan. Hubungkan model lokal atau layanan cloud. Layanan cloud menerima teks dan konteks yang Anda pilih dan mungkin mengenakan biaya.",
+      "Ketersediaan subtitel dan terjemahan bergantung pada video, platform, dan peramban. Langganan layanan streaming dibayar terpisah."
+    ]
+  }
+}

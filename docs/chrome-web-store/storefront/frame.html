@@ -1,0 +1,467 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Captionary • Chrome Web Store artwork</title>
+<link rel="stylesheet" href="../../../src/ui/tokens.css" />
+<link rel="stylesheet" href="../../../src/ui/components.css" />
+<style>
+  @font-face {
+    font-family: Head;
+    font-weight: 500 800;
+    src: url('../../../site/fonts/BricolageGrotesque-latin.woff2');
+  }
+  @font-face {
+    font-family: Body;
+    font-weight: 400 700;
+    src: url('../../../site/fonts/AtkinsonHyperlegibleNext-latin.woff2');
+  }
+  @font-face {
+    font-family: Counter;
+    src: url('../../../site/fonts/AtkinsonHyperlegibleMono-latin.woff2');
+  }
+  :root {
+    --paper: #fbf8ee;
+    --lime: #d9f54a;
+    --ink: #171914;
+    --font: system-ui;
+  }
+  :lang(zh-CN) {
+    --font: 'PingFang SC';
+  }
+  :lang(zh-TW) {
+    --font: 'PingFang TC';
+  }
+  :lang(ja) {
+    --font: 'Hiragino Sans';
+  }
+  :lang(ko) {
+    --font: 'Apple SD Gothic Neo';
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    height: 800px;
+    overflow: hidden;
+  }
+  body[data-slide='1'],
+  body[data-slide='5'] {
+    background: var(--lime);
+  }
+  body[data-slide='2'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    inset: 33px 55px auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font: 730 32px/1 Head;
+    letter-spacing: -0.012em;
+  }
+  .brand img {
+    width: 43px;
+  }
+  [data-slide='2'] .brand img {
+    box-shadow: inset 0 0 0 2px var(--lime);
+    border-radius: 12px;
+  }
+  .counter {
+    font: 500 21px/1 Counter;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .counter i {
+    width: 29px;
+    height: 6px;
+    background: currentColor;
+    opacity: 0.19;
+    border-radius: 2px;
+  }
+  .counter i:first-child {
+    margin-left: 9px;
+  }
+  .counter i.on {
+    opacity: 1;
+  }
+  [data-slide='2'] .counter i.on,
+  [data-slide='2'] .accent {
+    color: var(--lime);
+  }
+  main {
+    position: absolute;
+    left: 46px;
+    top: 91px;
+    text-align: center;
+    width: 1188px;
+  }
+  h1 {
+    font:
+      700 81px/1.11 Head,
+      var(--font),
+      sans-serif;
+    margin: 0;
+    white-space: nowrap;
+    letter-spacing: -0.004em;
+  }
+  .cjk h1 {
+    font-size: 74px;
+    line-height: 1.26;
+    letter-spacing: -0.038em;
+  }
+  p {
+    margin: 17px auto 0;
+    font:
+      410 31px/1.26 Body,
+      var(--font),
+      sans-serif;
+    letter-spacing: -0.005em;
+  }
+  .cjk p {
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.42;
+    word-break: keep-all;
+  }
+  .cjk:not(:lang(ko)) p {
+    word-break: normal;
+    line-break: strict;
+  }
+  .accent {
+    position: relative;
+  }
+  h1 svg {
+    position: absolute;
+    left: -3%;
+    top: 93%;
+    width: 107%;
+    height: 15px;
+  }
+  .cjk h1 svg {
+    top: 102%;
+  }
+  .side main {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: left;
+    left: 45px;
+    top: 115px;
+    height: 549px;
+    width: 320px;
+  }
+  .side h1 {
+    line-height: 1.02;
+  }
+  .side.cjk h1 {
+    line-height: 1.18;
+  }
+  .side p {
+    white-space: pre-line;
+    text-wrap: balance;
+    margin: 30px 0 0;
+    font-size: 29px;
+  }
+  .side.cjk p {
+    font-size: 27px;
+  }
+  .side .accent {
+    display: block;
+  }
+  .side p:lang(ja),
+  .side p:lang(zh-CN),
+  .side p:lang(zh-TW) {
+    white-space: pre;
+  }
+  figure {
+    position: absolute;
+    margin: 0;
+    overflow: hidden;
+    box-shadow:
+      0 18px 35px #17210030,
+      0 4px 8px #17210012;
+  }
+  figure img {
+    width: 1280px;
+    position: absolute;
+  }
+  aside {
+    position: absolute;
+    pointer-events: none;
+  }
+  [data-slide='1'] figure {
+    background: #000;
+    border-radius: 16px;
+  }
+  [data-slide='1'] figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  [data-slide='1'] .cap-captions {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 100px 0 42px;
+    background: linear-gradient(transparent, #0008);
+  }
+  [data-slide='1'] .cap-cap {
+    font-size: 43px;
+  }
+  [data-slide='1'] .cap-cap--tr {
+    font-size: 32px;
+  }
+  [data-slide='2'] figure {
+    border-radius: 8px;
+    outline: 1px solid #ffffff28;
+  }
+  [data-slide='3'] main {
+    top: 121px;
+    width: 675px;
+    left: 66px;
+    height: 330px;
+  }
+  [data-slide='3'] h1 {
+    font-size: 94px;
+  }
+  [data-slide='3'] main p {
+    max-width: 615px;
+    font-size: 31px;
+  }
+  [data-slide='3'] figure {
+    border-radius: 7px;
+  }
+  .key {
+    display: block;
+    position: absolute;
+    top: 536px;
+    left: 80px;
+    height: 138px;
+    width: 148px;
+    border-radius: 32px;
+    background: var(--lime);
+    border: 4px solid var(--ink);
+    box-shadow: 0 12px var(--ink);
+    text-align: center;
+    font: 730 92px/127px Head;
+    transform: rotate(-8deg);
+  }
+  [data-slide='4'] main {
+    top: 88px;
+  }
+  [data-slide='4'] h1 {
+    font-size: 79px;
+  }
+  [data-slide='4'] p {
+    margin-top: 6px;
+  }
+  [data-slide='4'] {
+    background: #1d241e;
+    color: var(--paper);
+  }
+  [data-slide='4'] .brand img {
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 2px var(--lime);
+  }
+  [data-slide='4'] .accent,
+  [data-slide='4'] .counter i.on {
+    color: var(--lime);
+  }
+  [data-slide='4'] figure {
+    border-radius: 15px 15px 0 0;
+  }
+  [data-slide='5'] figure {
+    border-radius: 6px;
+    outline: 2px solid var(--ink);
+  }
+  .deck {
+    width: 760px;
+    height: 286px;
+    background: var(--paper);
+    position: absolute;
+    top: 386px;
+    left: 260px;
+    border: 2px solid;
+    border-radius: 7px;
+    box-shadow: 0 7px 0 var(--ink);
+  }
+</style>
+<header>
+  <div class="brand"><img src="../../../site/favicon.svg" alt="" />Captionary</div>
+  <div class="counter"></div>
+</header>
+<main>
+  <h1></h1>
+  <p></p>
+</main>
+<script>
+  const ink = '#171914',
+    lime = '#d9f54a';
+  const at = (left, top, width, height, graphic) => {
+    const art = document.body.appendChild(document.createElement('aside'));
+    art.style.cssText = 'left:' + left + 'px;top:' + top + 'px;width:' + width + 'px;height:' + height + 'px;';
+    art.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 ' + width + ' ' + height + '" fill="none">' + graphic + '</svg>';
+  };
+  const star = (x, y, size, color = ink) =>
+    at(
+      x,
+      y,
+      size,
+      size,
+      '<path fill="' +
+        color +
+        '" transform="scale(' +
+        size / 100 +
+        ')" d="M50 0C54 38 61 46 100 50C61 54 54 62 50 100C46 62 39 54 0 50C39 46 46 38 50 0Z"/>',
+    );
+  const arrow = (x, y) =>
+    at(
+      x,
+      y,
+      60,
+      68,
+      '<path d="M5 5L11 55L24 43L35 64L46 58L34 38L53 35Z" fill="' +
+        lime +
+        '" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M5 5L11 55L24 43L35 64L46 58L34 38L53 35Z" fill="' +
+        lime +
+        '" stroke="' +
+        ink +
+        '" stroke-width="4" stroke-linejoin="round"/>',
+    );
+  const underline =
+    '<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path fill="currentColor" d="M3 13 Q138 -7 385 7 Q402 10 398 14 Q397 16 380 14 Q193 5 14 20 Q0 20 3 13Z"/></svg>';
+  function fit(element, minSize) {
+    while (element.scrollWidth > element.clientWidth + 1) {
+      const size = parseFloat(getComputedStyle(element).fontSize);
+      if (size <= minSize) throw Error('Title too wide: ' + element.innerText);
+      element.style.fontSize = size - 1 + 'px';
+    }
+  }
+  async function draw({ locale, index, text, source, example, translation }) {
+    document.documentElement.lang = locale.replace('_', '-');
+    document.body.dataset.slide = index;
+    document.body.classList.toggle('cjk', /^(ja|ko|zh)/.test(locale));
+    document.body.classList.toggle('side', index === 2 || index === 3);
+    document.querySelector('.counter').innerHTML = '0' + index + '<i class="on"></i>'.repeat(index) + '<i></i>'.repeat(5 - index);
+    const heading = document.querySelector('h1'),
+      subtitle = document.querySelector('p');
+    heading.textContent = text[0];
+    const accent = heading.appendChild(document.createElement('span'));
+    accent.className = 'accent';
+    accent.textContent = text[1];
+    if (index === 1 || index === 5) accent.insertAdjacentHTML('beforeend', underline);
+    subtitle.textContent = text[2];
+    const screenshot = (left, top, w, h, cropX, cropY) => {
+      const shot = document.body.appendChild(document.createElement('figure'));
+      shot.style.cssText = 'left:' + left + 'px;top:' + top + 'px;width:' + w + 'px;height:' + h + 'px;';
+      const image = shot.appendChild(new Image());
+      image.style.cssText = 'left:-' + cropX + 'px;top:-' + cropY + 'px;';
+      image.src = source;
+      return shot;
+    };
+    if (index === 1) {
+      at(
+        -140,
+        305,
+        1560,
+        440,
+        '<ellipse cx="780" cy="220" rx="770" ry="123" stroke="' +
+          ink +
+          '" stroke-width="2.6" transform="rotate(-7 780 220)"/><ellipse cx="780" cy="220" rx="718" ry="112" stroke="' +
+          ink +
+          '" stroke-width="1.2" transform="rotate(-11 780 220)"/>',
+      );
+      star(98, 374, 46);
+      star(151, 350, 19);
+      star(1132, 644, 60);
+      star(1101, 701, 23);
+      const still = screenshot(180, 266, 920, 505, 0, 0);
+      const line = still.appendChild(document.createElement('div'));
+      line.className = 'cap-captions';
+      const caption = line.appendChild(document.createElement('div'));
+      caption.className = 'cap-cap';
+      caption.innerHTML = example;
+      const translated = line.appendChild(document.createElement('div'));
+      translated.className = 'cap-cap cap-cap--tr';
+      translated.textContent = translation;
+      translated.lang = document.documentElement.lang;
+    }
+    if (index === 2) {
+      screenshot(382, 164, 856, 481, 32, 158);
+      arrow(1151, locale === 'zh_TW' ? 560 : 529);
+      at(
+        49,
+        656,
+        201,
+        70,
+        '<path d="M8 36C15 -5 61 12 49 45S-12 54 40 34S102 6 89 46S20 60 69 42S140 6 130 45S76 61 108 44S157 31 187 36" stroke="' +
+          lime +
+          '" stroke-width="5" stroke-linecap="round"/>',
+      );
+    }
+    if (index === 3) {
+      screenshot(825, 131, 340, 560, 908, 158);
+      const key = document.body.appendChild(document.createElement('div'));
+      key.textContent = 'S';
+      key.className = 'key';
+      at(
+        269,
+        406,
+        557,
+        268,
+        '<path d="M9 209C124 264 311 193 303 110C298 48 221 68 250 131C283 207 456 138 550 9M503 24L551 7L546 54" stroke="' +
+          ink +
+          '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+      );
+      star(647, 595, 55);
+      star(609, 646, 24);
+    }
+    if (index === 4) {
+      const crop = ['zh_CN', 'zh_TW', 'es', 'ko', 'it'].includes(locale) ? 110 : 132;
+      screenshot(127, 249, 1026, 551, 238, crop);
+    }
+    if (index === 5) {
+      at(
+        -45,
+        300,
+        1370,
+        500,
+        '<ellipse cx="685" cy="250" rx="650" ry="150" stroke="' + ink + '" stroke-width="2.6" transform="rotate(-10 685 250)"/>',
+      );
+      for (const angle of [-8, 6]) {
+        const deck = document.body.appendChild(document.createElement('div'));
+        deck.className = 'deck';
+        deck.style.transform = 'rotate(' + angle + 'deg)';
+      }
+      const h = locale === 'zh_TW' ? 258 : locale === 'id' ? 306 : 282;
+      screenshot(260, Math.floor(529 - h / 2), 760, h, 261, 118);
+      star(108, 372, 61);
+      star(175, 362, 24);
+      star(1114, 630, 58);
+    }
+    await Promise.all(Array.from(document.images, (img) => img.decode()));
+    await document.fonts.ready;
+    if (Array.from(document.fonts).some((f) => f.status !== 'loaded')) throw Error('Missing font');
+    fit(heading, 44);
+    if (!document.body.classList.contains('side')) {
+      subtitle.style.whiteSpace = 'nowrap';
+      fit(subtitle, 24);
+    }
+    const box = (el) => el.getBoundingClientRect();
+    const content = box(subtitle);
+    const limit = [0, 250, 636, 475, 236, 306][index];
+    if (content.bottom > limit || subtitle.scrollWidth > subtitle.clientWidth + 1) {
+      throw Error('Copy overflow ' + content.bottom + ' / ' + limit + ': ' + text.join(' '));
+    }
+    return [heading, subtitle].map((element) => parseFloat(getComputedStyle(element).fontSize));
+  }
+</script>
