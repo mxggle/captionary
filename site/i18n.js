@@ -1465,7 +1465,7 @@
         langAria: 'Page language',
         ctaHeader: 'Add to Chrome',
         footLinks:
-          'Captionary · <a href="https://github.com/mxggle/captionary">Code on GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Report a problem</a> · <a href="privacy.html" data-preserve-lang>Privacy</a>',
+          'Captionary · <a href="https://github.com/mxggle/captionary">Code on GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Report a problem</a> · <a href="privacy.html" data-preserve-lang>Privacy</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine:
           'Captionary is independent and is not affiliated with or endorsed by YouTube, Netflix, Apple or Dioco (Language Reactor). Product names are trademarks of their owners.',
       },
@@ -1637,7 +1637,7 @@
         langAria: '界面语言',
         ctaHeader: '添加到 Chrome',
         footLinks:
-          'Captionary · <a href="https://github.com/mxggle/captionary">GitHub 源码</a> · <a href="https://github.com/mxggle/captionary/issues">反馈问题</a> · <a href="privacy.html" data-preserve-lang>隐私政策</a>',
+          'Captionary · <a href="https://github.com/mxggle/captionary">GitHub 源码</a> · <a href="https://github.com/mxggle/captionary/issues">反馈问题</a> · <a href="privacy.html" data-preserve-lang>隐私政策</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine:
           'Captionary 是独立开发的扩展，与 YouTube、Netflix、Apple 或 Dioco（Language Reactor）无隶属或合作关系。相关产品名称均为各自所有者的商标。',
       },
@@ -1805,7 +1805,7 @@
         langAria: '介面語言',
         ctaHeader: '加到 Chrome',
         footLinks:
-          'Captionary · <a href="https://github.com/mxggle/captionary">GitHub 原始碼</a> · <a href="https://github.com/mxggle/captionary/issues">回報問題</a> · <a href="privacy.html" data-preserve-lang>隱私權政策</a>',
+          'Captionary · <a href="https://github.com/mxggle/captionary">GitHub 原始碼</a> · <a href="https://github.com/mxggle/captionary/issues">回報問題</a> · <a href="privacy.html" data-preserve-lang>隱私權政策</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine:
           'Captionary 是獨立開發的擴充功能，與 YouTube、Netflix、Apple 或 Dioco（Language Reactor）無隸屬或合作關係。相關產品名稱皆為各自所有者的商標。',
       },
@@ -1971,7 +1971,7 @@
         langAria: '表示言語',
         ctaHeader: 'Chrome に追加',
         footLinks:
-          'Captionary · <a href="https://github.com/mxggle/captionary">GitHub のソースコード</a> · <a href="https://github.com/mxggle/captionary/issues">問題を報告</a> · <a href="privacy.html" data-preserve-lang>プライバシー</a>',
+          'Captionary · <a href="https://github.com/mxggle/captionary">GitHub のソースコード</a> · <a href="https://github.com/mxggle/captionary/issues">問題を報告</a> · <a href="privacy.html" data-preserve-lang>プライバシー</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine:
           'Captionary は独立した拡張機能であり、YouTube、Netflix、Apple、または Dioco（Language Reactor）とは提携・関係していません。製品名は各所有者の商標です。',
       },
@@ -2144,7 +2144,7 @@
         navFaq: 'Preguntas',
         langAria: 'Idioma de la página',
         ctaHeader: 'Añadir a Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Código en GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Informar de un problema</a> · <a href="privacy.html" data-preserve-lang>Privacidad</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Código en GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Informar de un problema</a> · <a href="privacy.html" data-preserve-lang>Privacidad</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine: 'Captionary es independiente. No tiene relación con YouTube, Netflix, Apple ni Dioco (Language Reactor), ni cuenta con su respaldo. Las marcas pertenecen a sus titulares.',
       },
       index: {
@@ -2288,7 +2288,7 @@
         navFaq: 'FAQ',
         langAria: 'Langue de la page',
         ctaHeader: 'Ajouter à Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Code sur GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Signaler un problème</a> · <a href="privacy.html" data-preserve-lang>Confidentialité</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Code sur GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Signaler un problème</a> · <a href="privacy.html" data-preserve-lang>Confidentialité</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine: 'Captionary est indépendant, sans affiliation ni parrainage de YouTube, Netflix, Apple ou Dioco (Language Reactor). Les marques appartiennent à leurs propriétaires respectifs.',
       },
       index: {
@@ -2432,7 +2432,7 @@
         navFaq: 'FAQ',
         langAria: 'Seitensprache',
         ctaHeader: 'Für Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Code auf GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Problem melden</a> · <a href="privacy.html" data-preserve-lang>Datenschutz</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Code auf GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Problem melden</a> · <a href="privacy.html" data-preserve-lang>Datenschutz</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine: 'Captionary ist unabhängig und wird weder von YouTube, Netflix, Apple noch von Dioco (Language Reactor) unterstützt oder betrieben. Alle Marken gehören ihren jeweiligen Inhabern.',
       },
       index: {
@@ -2576,7 +2576,7 @@
         navFaq: 'Dúvidas',
         langAria: 'Idioma da página',
         ctaHeader: 'Usar no Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Código no GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Relatar problema</a> · <a href="privacy.html" data-preserve-lang>Privacidade</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Código no GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Relatar problema</a> · <a href="privacy.html" data-preserve-lang>Privacidade</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine: 'O Captionary é independente e não tem vínculo nem apoio do YouTube, Netflix, Apple ou Dioco (Language Reactor). As marcas pertencem aos respectivos titulares.',
       },
       index: {
@@ -2720,7 +2720,7 @@
         navFaq: '자주 묻는 질문',
         langAria: '페이지 언어',
         ctaHeader: 'Chrome에 추가',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">GitHub 코드</a> · <a href="https://github.com/mxggle/captionary/issues">문제 신고</a> · <a href="privacy.html" data-preserve-lang>개인정보 처리방침</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">GitHub 코드</a> · <a href="https://github.com/mxggle/captionary/issues">문제 신고</a> · <a href="privacy.html" data-preserve-lang>개인정보 처리방침</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine: 'Captionary는 독립적인 확장 프로그램으로 YouTube, Netflix, Apple, Dioco(Language Reactor)와 제휴하거나 이들의 후원을 받지 않습니다. 상표권은 각 소유자에게 있습니다.',
       },
       index: {
@@ -2864,7 +2864,7 @@
         navFaq: 'FAQ',
         langAria: 'Lingua della pagina',
         ctaHeader: 'Aggiungi a Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Codice su GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Segnala un problema</a> · <a href="privacy.html" data-preserve-lang>Privacy</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Codice su GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Segnala un problema</a> · <a href="privacy.html" data-preserve-lang>Privacy</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine: 'Captionary è un progetto indipendente, senza affiliazioni né sponsorizzazioni da parte di YouTube, Netflix, Apple o Dioco (Language Reactor). I marchi appartengono ai rispettivi titolari.',
       },
       index: {
@@ -3008,7 +3008,7 @@
         navFaq: 'Tanya jawab',
         langAria: 'Bahasa halaman',
         ctaHeader: 'Tambahkan ke Chrome',
-        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Kode di GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Laporkan masalah</a> · <a href="privacy.html" data-preserve-lang>Privasi</a>',
+        footLinks: 'Captionary · <a href="https://github.com/mxggle/captionary">Kode di GitHub</a> · <a href="https://github.com/mxggle/captionary/issues">Laporkan masalah</a> · <a href="privacy.html" data-preserve-lang>Privasi</a> · <a href="https://x.com/szyproto" target="_blank" rel="noopener noreferrer">X (@szyproto)</a>',
         footFine: 'Captionary adalah proyek independen yang tidak berafiliasi dengan atau disponsori oleh YouTube, Netflix, Apple, maupun Dioco (Language Reactor). Setiap merek dagang adalah milik pemegangnya.',
       },
       index: {
